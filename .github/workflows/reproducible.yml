@@ -108,7 +108,10 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/out"
           cp "target/$TARGET/release/hidane$ext" "$archive" "$RUNNER_TEMP/out/"
-          echo "Built in $PWD with CARGO_HOME=${CARGO_HOME:-$HOME/.cargo}"
+          # The runner image, for when two builds differ: its compilers and linkers are part of
+          # what a build is made with.
+          printf '%s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}" > "$RUNNER_TEMP/out/runner-image.txt"
+          echo "Built in $PWD with CARGO_HOME=${CARGO_HOME:-$HOME/.cargo} on $(cat "$RUNNER_TEMP/out/runner-image.txt")"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.target }}-${{ matrix.copy }}
@@ -138,8 +141,11 @@ jobs:
               status=1
               continue
             fi
+            # The runner images may differ, and the builds must not: they are listed, not compared.
+            echo "| $target | runner images | $(cat "$first/runner-image.txt"), $(cat "$second/runner-image.txt") |" >> "$GITHUB_STEP_SUMMARY"
             for path in "$first"/*; do
               file=$(basename "$path")
+              [[ "$file" == runner-image.txt ]] && continue
               a=$(sha256sum < "$first/$file" | cut -d' ' -f1)
               b=$(sha256sum < "$second/$file" | cut -d' ' -f1)
               if [[ "$a" == "$b" ]]; then
