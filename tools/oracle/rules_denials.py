@@ -42,6 +42,8 @@ BATCH = lambda b: ("POST", f"{b}:commit", {"writes": [
     {"update": {"name": f"{b[4:]}/c/b", "fields": {"n": I(1)}}}]})
 BATCH_ONE = lambda b: ("POST", f"{b}:commit", {"writes": [
     {"update": {"name": f"{b[4:]}/c/b", "fields": {"n": I(1)}}}]})
+TRANSFORM = lambda b: ("POST", f"{b}:commit", {"writes": [{"transform": {"document": f"{b[4:]}/c/d", "fieldTransforms": [
+    {"fieldPath": "t", "minimum": I(5)}, {"fieldPath": "s", "setToServerValue": "REQUEST_TIME"}]}}]})
 
 CASES = [
     ("false", "match /c/{d} {\n  allow read: if false;\n}", GET),
@@ -66,6 +68,11 @@ CASES = [
     ("upsert of a new document, update before create",
      "match /c/{d} {\n  allow update: if true;\n  allow create: if false;\n}", UPSERT_NEW),
     ("upsert, the other method's condition fails", "match /c/{d} {\n  allow create: if int('a') == 1;\n}", UPDATE),
+    # An upsert's create statement is evaluated in the first pass alone, without the document a
+    # write with transforms leaves (D008): its left side fails there, but not in one evaluation.
+    ("upsert with transforms, create fails in the first pass alone",
+     "match /c/{d} {\n  allow create: if (request.query.limit <= 5 && request.resource.data.keys().hasOnly(['n']))"
+     " || request.resource.data.s.size() < 5;\n  allow update: if false;\n}", TRANSFORM),
 ]
 
 for i, (name, body, op) in enumerate(CASES):

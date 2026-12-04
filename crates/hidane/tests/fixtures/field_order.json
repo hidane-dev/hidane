@@ -7073,5 +7073,701 @@
     }
    }
   ]
+ },
+ {
+  "name": "one commit: new fields by transforms, then a mask and a transform put one back",
+  "steps": [
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-back/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-back/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "c": {
+          "integerValue": "3"
+         }
+        }
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-back/databases/(default)/documents/c/d",
+        "fields": {}
+       },
+       "updateMask": {
+        "fieldPaths": []
+       },
+       "updateTransforms": [
+        {
+         "fieldPath": "y",
+         "minimum": {
+          "integerValue": "0"
+         }
+        },
+        {
+         "fieldPath": "_",
+         "minimum": {
+          "integerValue": "0"
+         }
+        }
+       ]
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-back/databases/(default)/documents/c/d",
+        "fields": {
+         "y": {
+          "integerValue": "7"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "y"
+        ]
+       },
+       "updateTransforms": [
+        {
+         "fieldPath": "y",
+         "minimum": {
+          "integerValue": "0"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.183087Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.183087Z",
+       "transformResults": [
+        {
+         "integerValue": "0"
+        },
+        {
+         "integerValue": "0"
+        }
+       ]
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.183087Z",
+       "transformResults": [
+        {
+         "integerValue": "0"
+        }
+       ]
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.183087Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-back/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-back/databases/(default)/documents/c/d",
+     "fields": {
+      "a": {
+       "integerValue": "1"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "_": {
+       "integerValue": "0"
+      },
+      "y": {
+       "integerValue": "0"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.183087Z",
+     "updateTime": "2026-12-04T17:29:53.183087Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "one commit: new fields by transforms, then a mask sets one",
+  "steps": [
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-mask/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-mask/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "c": {
+          "integerValue": "3"
+         }
+        }
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-mask/databases/(default)/documents/c/d",
+        "fields": {}
+       },
+       "updateMask": {
+        "fieldPaths": []
+       },
+       "updateTransforms": [
+        {
+         "fieldPath": "y",
+         "minimum": {
+          "integerValue": "0"
+         }
+        },
+        {
+         "fieldPath": "_",
+         "minimum": {
+          "integerValue": "0"
+         }
+        }
+       ]
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-mask/databases/(default)/documents/c/d",
+        "fields": {
+         "y": {
+          "integerValue": "7"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "y"
+        ]
+       }
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.192562Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.192562Z",
+       "transformResults": [
+        {
+         "integerValue": "0"
+        },
+        {
+         "integerValue": "0"
+        }
+       ]
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.192562Z"
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.192562Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-mask/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-mask/databases/(default)/documents/c/d",
+     "fields": {
+      "a": {
+       "integerValue": "1"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "_": {
+       "integerValue": "0"
+      },
+      "y": {
+       "integerValue": "7"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.192562Z",
+     "updateTime": "2026-12-04T17:29:53.192562Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "one commit: a set, then the same values in another order",
+  "steps": [
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-reordered/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-reordered/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "c": {
+          "integerValue": "3"
+         }
+        }
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-reordered/databases/(default)/documents/c/d",
+        "fields": {
+         "c": {
+          "integerValue": "3"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "a": {
+          "integerValue": "1"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.201787Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.201787Z"
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.201787Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-reordered/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-reordered/databases/(default)/documents/c/d",
+     "fields": {
+      "c": {
+       "integerValue": "3"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "a": {
+       "integerValue": "1"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.201787Z",
+     "updateTime": "2026-12-04T17:29:53.201787Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "a commit that puts a field back and moves it, on a stored document",
+  "steps": [
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-stored/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "c": {
+          "integerValue": "3"
+         }
+        }
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+        "fields": {}
+       },
+       "updateMask": {
+        "fieldPaths": []
+       },
+       "updateTransforms": [
+        {
+         "fieldPath": "y",
+         "minimum": {
+          "integerValue": "0"
+         }
+        },
+        {
+         "fieldPath": "_",
+         "minimum": {
+          "integerValue": "0"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.211736Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.211736Z",
+       "transformResults": [
+        {
+         "integerValue": "0"
+        },
+        {
+         "integerValue": "0"
+        }
+       ]
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.211736Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+     "fields": {
+      "a": {
+       "integerValue": "1"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "y": {
+       "integerValue": "0"
+      },
+      "_": {
+       "integerValue": "0"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.211736Z",
+     "updateTime": "2026-12-04T17:29:53.211736Z"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-stored/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+        "fields": {
+         "y": {
+          "integerValue": "7"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "y"
+        ]
+       },
+       "updateTransforms": [
+        {
+         "fieldPath": "y",
+         "minimum": {
+          "integerValue": "0"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.211736Z",
+       "transformResults": [
+        {
+         "integerValue": "0"
+        }
+       ]
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.221165Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+     "fields": {
+      "a": {
+       "integerValue": "1"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "y": {
+       "integerValue": "0"
+      },
+      "_": {
+       "integerValue": "0"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.211736Z",
+     "updateTime": "2026-12-04T17:29:53.211736Z"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-stored/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "5"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "a"
+        ]
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "a"
+        ]
+       }
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.211736Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.211736Z"
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.228223Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-stored/databases/(default)/documents/c/d",
+     "fields": {
+      "a": {
+       "integerValue": "1"
+      },
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "y": {
+       "integerValue": "0"
+      },
+      "_": {
+       "integerValue": "0"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.211736Z",
+     "updateTime": "2026-12-04T17:29:53.211736Z"
+    }
+   }
+  ]
+ },
+ {
+  "name": "one commit: a mask moves a field, then another sets a new one",
+  "steps": [
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-two-masks/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-two-masks/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "b": {
+          "integerValue": "2"
+         },
+         "c": {
+          "integerValue": "3"
+         }
+        }
+       }
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.236282Z"
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.236282Z"
+    }
+   },
+   {
+    "method": "POST",
+    "path": "projects/fo-commit-two-masks/databases/(default)/documents:commit",
+    "body": {
+     "writes": [
+      {
+       "update": {
+        "name": "projects/fo-commit-two-masks/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "5"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "a"
+        ]
+       }
+      },
+      {
+       "update": {
+        "name": "projects/fo-commit-two-masks/databases/(default)/documents/c/d",
+        "fields": {
+         "a": {
+          "integerValue": "1"
+         },
+         "d": {
+          "integerValue": "4"
+         }
+        }
+       },
+       "updateMask": {
+        "fieldPaths": [
+         "a",
+         "d"
+        ]
+       }
+      }
+     ]
+    },
+    "status": 200,
+    "response": {
+     "writeResults": [
+      {
+       "updateTime": "2026-12-04T17:29:53.240436Z"
+      },
+      {
+       "updateTime": "2026-12-04T17:29:53.240436Z"
+      }
+     ],
+     "commitTime": "2026-12-04T17:29:53.240436Z"
+    }
+   },
+   {
+    "method": "GET",
+    "path": "projects/fo-commit-two-masks/databases/(default)/documents/c/d",
+    "body": null,
+    "status": 200,
+    "response": {
+     "name": "projects/fo-commit-two-masks/databases/(default)/documents/c/d",
+     "fields": {
+      "b": {
+       "integerValue": "2"
+      },
+      "c": {
+       "integerValue": "3"
+      },
+      "a": {
+       "integerValue": "1"
+      },
+      "d": {
+       "integerValue": "4"
+      }
+     },
+     "createTime": "2026-12-04T17:29:53.236282Z",
+     "updateTime": "2026-12-04T17:29:53.240436Z"
+    }
+   }
+  ]
  }
 ]

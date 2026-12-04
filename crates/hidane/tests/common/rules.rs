@@ -45,10 +45,24 @@ pub fn same_denial(hidane: &str, official: &str) -> bool {
         .filter(|r| !r.starts_with("false for '"))
         .filter_map(|r| statement(r))
         .collect();
+    // An upsert's create statement the official emulator lists once, with an error, was
+    // evaluated in its first pass alone, without the document a write with a mask or transforms
+    // leaves: its error stands for any reason hidane gives it (#552).
+    let upsert = official.iter().any(|r| r.contains(" for 'update' @ L"));
+    let alone = |s: &String| {
+        upsert
+            && s.starts_with(" for 'create' @ L")
+            && official
+                .iter()
+                .filter(|r| statement(r).as_ref() == Some(s))
+                .count()
+                == 1
+    };
     reasons(hidane).iter().all(|r| {
         official.contains(r)
             || statement(r).is_some_and(|s| {
-                failed_first.contains(&s) || (r.starts_with("false for '") && errors.contains(&s))
+                failed_first.contains(&s)
+                    || (errors.contains(&s) && (r.starts_with("false for '") || alone(&s)))
             })
     })
 }

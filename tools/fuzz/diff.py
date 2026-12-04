@@ -405,14 +405,20 @@ def hidane_reasons_subset(official, hidane):
     'create' @ L6`, which stands for any reason of that statement, as in the tests'
     `same_denial`: hidane evaluates once, with what that pass lacked. Where it failed on another
     error, the second pass's `false` may be missing (a batch the first pass decided on a later
-    target, an upsert's create statement): the error stands for hidane's `false` there."""
+    target, an upsert's create statement): the error stands for hidane's `false` there. An
+    upsert's create statement it lists once, with an error, was evaluated in its first pass
+    alone, without the document a write with a mask or transforms leaves: that error stands for
+    any reason hidane gives it (#552)."""
     mine = reasons(hidane.get("message"))
     theirs = reasons(official.get("message"))
     statement = lambda r: r[r.rindex(" for '"):]
     failed_first = {statement(r) for r in theirs if r.startswith("evaluation error at L")}
     errors = {statement(r) for r in theirs if not r.startswith("false for '")}
+    upsert = any(" for 'update' @ L" in r for r in theirs)
+    alone = lambda s: upsert and s.startswith(" for 'create' @ L") and sum(statement(r) == s for r in theirs) == 1
     return bool(mine) and all(r in theirs or statement(r) in failed_first
-                              or (r.startswith("false for '") and statement(r) in errors) for r in mine)
+                              or (statement(r) in errors and (r.startswith("false for '") or alone(statement(r))))
+                              for r in mine)
 
 
 RELATIONS = {"hidane-reasons-subset": hidane_reasons_subset}

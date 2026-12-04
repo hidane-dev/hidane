@@ -4,7 +4,7 @@
   {
    "id": "rules-denial-reasons",
    "exception": "D008",
-   "why": "The official emulator evaluates conditions in two passes and lists the reasons of both (a first pass where resource.data or a lookup fails, its evaluation error standing for whatever that statement's reason is, or the same reason twice); hidane evaluates once and lists only its own. D018 and D019 (reasons listed as false for allowed ways and writes) follow from the same.",
+   "why": "The official emulator evaluates conditions in two passes and lists the reasons of both (a first pass where resource.data or a lookup fails, its evaluation error standing for whatever that statement's reason is, or the same reason twice; an upsert's create statement, evaluated in the first pass alone without request.resource, its error standing for any reason); hidane evaluates once and lists only its own. D018 and D019 (reasons listed as false for allowed ways and writes) follow from the same.",
    "kinds": ["message"],
    "official": {"status": 403, "code": "^PERMISSION_DENIED$"},
    "hidane": {"status": 403, "code": "^PERMISSION_DENIED$"},

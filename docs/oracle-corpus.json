@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:74d3293cb3c6b5397dcc1a284b6b95233c343f8bf7776031bfe6393e2e2d2062",
+ "digest": "sha256:9bb50d124eb638561f7038de73f9aed40bf03bc0184b042a9b5dff48cbfead83",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -17,13 +17,13 @@
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55325,
-  "bytes": 39661533,
+  "answers": 55343,
+  "bytes": 39677302,
   "levels": {
    "full": 43969,
-   "reasons": 4344,
-   "part": 1517,
-   "status": 5197,
+   "reasons": 4345,
+   "part": 1524,
+   "status": 5207,
    "codes": 96,
    "none": 7,
    "differs": 195
@@ -32,7 +32,7 @@
    "documents": {
     "fixtures": 9,
     "transcripts": 6,
-    "answers": 10509
+    "answers": 10524
    },
    "queries": {
     "fixtures": 9,
@@ -62,7 +62,7 @@
    "rules": {
     "fixtures": 23,
     "transcripts": 2,
-    "answers": 15366
+    "answers": 15369
    },
    "export": {
     "fixtures": 1,
@@ -89,7 +89,7 @@
    "v1.22.0": {
     "fixtures": 78,
     "transcripts": 60,
-    "answers": 55325
+    "answers": 55343
    }
   },
   "by_release_source": {
@@ -275,19 +275,19 @@
     "release": "v1.22.0",
     "jar_sha256": "9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c",
     "source": "git history",
-    "evidence": "no header; tools/oracle/ names only cloud-firestore-emulator v1.22.0 at the commit that last changed it, as at the earlier commit that changed it"
+    "evidence": "no header; tools/oracle/ names only cloud-firestore-emulator v1.22.0 in the working tree, where it changed, as at the 2 earlier commits that changed it"
    },
    "recorded": {
     "first_recorded": "2026-10-11",
-    "last_changed": "2026-10-15"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 144279,
-   "sha256": "7c60fd248bec2be920084600170894273a7120994e1a4f94ec59b09d3670fdfc",
-   "answers": 157,
+   "bytes": 158584,
+   "sha256": "da667b1d6d1500e091868a515dcb54c6956a2445e4ce59bbc08ceb2692b156f7",
+   "answers": 172,
    "levels": {
     "full": 1,
-    "part": 85,
-    "status": 71
+    "part": 92,
+    "status": 79
    },
    "replayed_over": [
     "REST"
@@ -1427,18 +1427,18 @@
     "release": "v1.22.0",
     "jar_sha256": "9b6498b7f62714d67f48f59b3818883cd682dbcd46b9f59511de81c97bb5166c",
     "source": "git history",
-    "evidence": "no header; tools/oracle/ names only cloud-firestore-emulator v1.22.0 at the commit that last changed it, as at the earlier commit that changed it"
+    "evidence": "no header; tools/oracle/ names only cloud-firestore-emulator v1.22.0 in the working tree, where it changed, as at the 2 earlier commits that changed it"
    },
    "recorded": {
     "first_recorded": "2026-10-11",
-    "last_changed": "2026-10-12"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 22982,
-   "sha256": "b4ce584670bd76baa4e013c7e7b4103dffa22b4e185edfc603795a719b8cccf0",
-   "answers": 65,
+   "bytes": 24446,
+   "sha256": "8eb8f46678c6cc98c1d3dd0af846c495a79178d93bebd9bc29f1519f6b124fbe",
+   "answers": 68,
    "levels": {
-    "reasons": 21,
-    "status": 44
+    "reasons": 22,
+    "status": 46
    },
    "replayed_over": [
     "REST"
