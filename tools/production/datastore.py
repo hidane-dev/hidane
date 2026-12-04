@@ -31,6 +31,13 @@ What production does its own way, and how a request and its answer are put:
   and are read back as the official emulator's in what production answers.
 - A query production refuses for want of a composite index, which the emulator never asks for,
   is counted apart (D070), the index it recommends kept in the report.
+- A case that sends what an earlier case hands out (`defines`), when production did not hand it
+  out (it refused the earlier case, or asked an index for it), is not sent.
+- Production keeps statistics of a database in entities of its own (`__Stat_Total__`,
+  `__Stat_Kind__` and the like), at times of its own: a query of no kind finds them,
+  `__kind__` and `__property__` list their kinds, and `__namespace__` their namespace (D121). They are left out of production's
+  results, and out of the counts of an aggregation of no kind, by how many of them the namespace
+  held when the database was last emptied (`Database.statistics`).
 
 Answers are compared as in `replay.py`: the status, the media type and the body as JSON, a
 recording's placeholders matching any value, and differences the parity exceptions record
@@ -61,6 +68,8 @@ NEEDS_INDEX = re.compile(r"^(?:no matching index found\. recommended index is:|O
                          r"The query requires multiple indexes\. The recommended indexes are:)")
 # A kind with a reserved name, of which production makes no index (D132).
 RESERVED_KIND = re.compile(r"__.*__")
+# The kinds production keeps a database's statistics in (D121).
+STATISTICS = re.compile(r"__Stat_\w*__")
 INDEX_LINE = re.compile(r"\s*(-?)\s*(kind|ancestor|name|direction):\s*(.*?)\s*")
 
 # In `datastore_sequences.json`: the labels of the times and versions of an answer, which the
@@ -98,7 +107,7 @@ KEPT_ALIVE_BY = {"keys": [{"path": [{"kind": "K", "name": "z"}]}]}
 WAIT_TOLERANCE = 5
 LOCK_TIMEOUT = 600
 
-# Differences of Datastore mode that docs/parity-exceptions.md records (D119 to D133), set aside
+# Differences of Datastore mode that docs/parity-exceptions.md records (D107, D119 to D133), set aside
 # before an answer is compared, each counted as known by its entry (`set_aside`).
 #
 # Fields only one side's answers have, where in an answer: (entry, the path, the official
@@ -188,6 +197,15 @@ KNOWN_ERRORS = [
     # indexed values that are all the same.
     ("D133", 400, "INVALID_ARGUMENT", r"^maximum entity size is 1048576 bytes$", 400, "INVALID_ARGUMENT", r"^entity is too big$"),
     ("D133", 400, "INVALID_ARGUMENT", r"^Too many indexed properties$", 200, None, None),
+    # Production answers a query of `__kind__` with an `in` on a property with nothing, an
+    # ancestor too, and asks an index of `__kind__` for one with many filters, whatever the
+    # official emulator refuses it for (an order on `__key__` descending, a projection).
+    ("D122", 400, "INVALID_ARGUMENT", r"^ancestor queries on __kind__ not allowed$", 200, None, None),
+    ("D122", 400, "INVALID_ARGUMENT", r"^Only comparison filters on __key__ supported for __kind__ queries$", 200, None, None),
+    ("D122", None, None, r"", 400, "FAILED_PRECONDITION", NEEDS_INDEX.pattern + r"\s*- kind: __kind__\n"),
+    # Production counts no filters, and has `-0.0` and `0.0` in an `in` as two values.
+    ("D107", 400, "INVALID_ARGUMENT", r"^The query may not have more than 100 filters", None, None, None),
+    ("D107", None, None, None, 400, "INVALID_ARGUMENT", r"^Too many disjunctions after normalization\."),
 ]
 
 
@@ -198,6 +216,9 @@ class Database:
         self.production = production
         self.name = name
         self.base = base.rstrip("/")
+        # How many entities of production's statistics each namespace held when the database was
+        # last emptied (D121).
+        self.statistics = {}
 
     def send(self, method, body=None, raw=None, content_type="application/json", verb="POST", timeout=60, tries=None):
         """A request of the Datastore API (`method`, as `lookup`) to the database: a JSON `body`
@@ -250,11 +271,15 @@ class Database:
     def empty(self):
         """Deletes every entity of the database: in each namespace `__namespace__` lists, what a
         query of no kind finds, but the entities of kinds production keeps for itself
-        (`__Stat_Total__` and the like)."""
+        (`__Stat_Total__` and the like), which `statistics` counts."""
         namespaces = [""] + [k["path"][-1]["name"] for k in self.keys({"kind": [{"name": "__namespace__"}]}, "")
                              if "name" in k["path"][-1]]
-        keys = [k for namespace in namespaces for k in self.keys({}, namespace)
-                if not k["path"][-1]["kind"].startswith("__")]
+        found = [(namespace, k) for namespace in namespaces for k in self.keys({}, namespace)]
+        keys = [k for _, k in found if not k["path"][-1]["kind"].startswith("__")]
+        self.statistics = {}
+        for namespace, key in found:
+            if STATISTICS.fullmatch(key["path"][-1]["kind"]):
+                self.statistics[namespace] = self.statistics.get(namespace, 0) + 1
         log(f"emptying the Datastore-mode database: {len(keys)} entities")
         for start in range(0, len(keys), MUTATIONS):
             self.call("commit", {"mode": "NON_TRANSACTIONAL",
@@ -389,10 +414,103 @@ def matches(error, status, name, message):
             and (message is None or (their_message is not None and re.search(message, their_message) is not None)))
 
 
+def statistical(key):
+    """Whether a key is one of an entity of production's statistics, or names the kind of one,
+    as `__kind__` and `__property__` do (D121)."""
+    path = key.get("path") if isinstance(key, dict) else None
+    if not isinstance(path, list):
+        return False
+    names = [step.get("kind") for step in path if isinstance(step, dict)]
+    names += [step.get("name") for step in path if isinstance(step, dict) and step.get("kind") == "__kind__"]
+    return any(isinstance(name, str) and STATISTICS.fullmatch(name) for name in names)
+
+
+def without_statistics(official, production, known, statistics=None):
+    """Production's answer (`tally`'s: the status, media type and body) without the results of
+    its batch that are entities of its statistics, or their kinds, when the official emulator's
+    has none (D121); and, given how many each namespace holds (`Database.statistics`), without
+    the namespaces `__namespace__` lists for them alone."""
+    def results(answer):
+        body = answer.get("body")
+        batch = body.get("batch") if isinstance(body, dict) else None
+        found = batch.get("entityResults") if isinstance(batch, dict) else None
+        return found if isinstance(found, list) else None
+
+    def key(result):
+        return result.get("entity", {}).get("key") if isinstance(result, dict) else None
+
+    def namespace(key):
+        # The namespace a key of `__namespace__` names: the default one by the ID 1.
+        path = key.get("path") if isinstance(key, dict) else None
+        if not isinstance(path, list) or len(path) != 1 or path[0].get("kind") != "__namespace__":
+            return None
+        return "" if path[0].get("id") == "1" else path[0].get("name")
+
+    held = {name for name, count in (statistics or {}).items() if count}
+
+    def kept_out(result):
+        return statistical(key(result)) or namespace(key(result)) in held
+
+    ours, theirs = results(production), results(official)
+    if not ours or any(kept_out(result) for result in theirs or []):
+        return production
+    kept = [result for result in ours if not kept_out(result)]
+    if len(kept) == len(ours):
+        return production
+    known.add("D121")
+    batch = {k: v for k, v in production["body"]["batch"].items() if k != "entityResults"}
+    if kept:
+        batch["entityResults"] = kept
+    return {**production, "body": {**production["body"], "batch": batch}}
+
+
+def counted(request, official, production, statistics, known):
+    """Production's answer to an aggregation of no kind, its counts without the entities of its
+    statistics the namespace holds (`Database.statistics`, D121): a count of the official
+    emulator's and theirs, or a count's `upTo` when that is less."""
+    theirs, ours = official.get("body"), production.get("body")
+    if not isinstance(theirs, dict) or not isinstance(ours, dict) or not isinstance(request, dict):
+        return production
+    # A GQL aggregation's answer holds the query production read.
+    query = ours.get("query") if "gqlQuery" in request else request.get("aggregationQuery")
+    partition = request.get("partitionId") if isinstance(request.get("partitionId"), dict) else {}
+    held = statistics.get(partition.get("namespaceId", ""), 0)
+    if not isinstance(query, dict) or (query.get("nestedQuery") or {}).get("kind") or not held:
+        return production
+    # Each count's limit, by its alias: one of its own, or `property_<n>`, its place.
+    limits = {a.get("alias") or f"property_{n}": int(a["count"]["upTo"])
+              for n, a in enumerate(query.get("aggregations", []), 1)
+              if isinstance(a, dict) and isinstance(a.get("count"), dict) and str(a["count"].get("upTo", "")).isdigit()}
+    their_rows, our_rows = at(theirs, "batch.aggregationResults"), at(ours, "batch.aggregationResults")
+    if not isinstance(their_rows, list) or not isinstance(our_rows, list) or len(their_rows) != len(our_rows):
+        return production
+    rows, changed = [], False
+    for their_row, our_row in zip(their_rows, our_rows):
+        values = dict(our_row.get("aggregateProperties") or {})
+        for alias, value in values.items():
+            their_value = (their_row.get("aggregateProperties") or {}).get(alias)
+            if not isinstance(value, dict) or not isinstance(their_value, dict):
+                continue
+            ours_n, theirs_n = value.get("integerValue"), their_value.get("integerValue")
+            if not (isinstance(ours_n, str) and isinstance(theirs_n, str) and ours_n.isdigit() and theirs_n.isdigit()):
+                continue
+            ours_n, theirs_n = int(ours_n), int(theirs_n)
+            if ours_n == theirs_n + held or (limits.get(alias) == ours_n and theirs_n < ours_n < theirs_n + held):
+                values[alias] = their_value
+                changed = True
+        rows.append({**our_row, "aggregateProperties": values})
+    if not changed:
+        return production
+    known.add("D121")
+    return {**production, "body": {**ours, "batch": {**ours["batch"], "aggregationResults": rows}}}
+
+
 def set_aside(official, production, known):
     """Two answers to compare (`tally`'s: the status, media type and body) with the differences of
-    `KNOWN_ERRORS`, `KNOWN_FIELDS` and `KNOWN_VALUES` set aside, and a batch of the official
-    emulator's put as production gives it (`batched`); the entries are added to `known`."""
+    `KNOWN_ERRORS`, `KNOWN_FIELDS` and `KNOWN_VALUES` set aside, production's statistics left
+    out of its results (`without_statistics`), and a batch of the official emulator's put as
+    production gives it (`batched`); the entries are added to `known`."""
+    production = without_statistics(official, production, known)
     if same_json(official, production):
         return official, production
     theirs, ours = error_of(official), error_of(production)
@@ -522,6 +640,10 @@ def replay(production, recording, result):
     # What production handed out, by the names the recording gives them, and the IDs it allocated
     # in place of the official emulator's.
     labels, ids = {}, {}
+    # The labels the recording's cases hand out: a case that sends one production did not hand
+    # out, refusing the case that hands it out or asking an index for it, is not sent.
+    handed_out = {label for case in cases for label in
+                  ([case["defines"]] if isinstance(case.get("defines"), str) else list(case.get("defines") or {}))}
     for n, case in enumerate(cases, 1):
         if n % 50 == 0:
             log(f"{result['fixture']}: case {n}, {production.sent} requests so far")
@@ -548,6 +670,10 @@ def replay(production, recording, result):
                 text = text.replace(f'"<{label}>"', json.dumps(value))
             for theirs, ours in ids.items():
                 text = text.replace(f'"id": "{theirs}"', f'"id": "{ours}"')
+            if any(f'"<{label}>"' in text for label in handed_out):
+                why = "what production did not hand out"
+                result["skipped"][why] = result["skipped"].get(why, 0) + 1
+                continue
         headers = {k.lower(): v for k, v in (case.get("headers") or {}).items()}
         content_type = headers.get("content-type", "application/json")
         method = DATASTORE_PATH.fullmatch(case["path"])
@@ -588,9 +714,12 @@ def replay(production, recording, result):
             continue
         theirs = {"status": official["status"], "media": media(official.get("contentType"))}
         ours = {"status": status, "media": media(answer_type)}
+        known = set()
         if case.get("compare", "exact") == "exact":
             theirs["body"], ours["body"] = parsed(expanded(official.get("body") or "")), parsed(answered["body"])
-        known = set()
+            if method and method.group(1) == "runAggregationQuery":
+                ours = counted(parsed(text) if text is not None else None, theirs, ours, database.statistics, known)
+            ours = without_statistics(theirs, ours, known, database.statistics)
         theirs, ours = set_aside(theirs, ours, known)
         tally(result, theirs, ours, lambda: {"name": case["name"], "method": case["method"], "path": case["path"],
                                              "difference": difference(official, answered), "official": official,
@@ -951,7 +1080,7 @@ def filled(text, answers, transactions):
     return STEP_TIME.sub(time_of, text)
 
 
-def compared(step, official, production, times, known, ids=None):
+def compared(step, official, production, times, known, ids=None, statistics=None):
     """A step's answers to compare (`tally`'s), as `set_aside` and `timed` put them, with what
     production does its own way in a sequence set aside:
 
@@ -972,6 +1101,7 @@ def compared(step, official, production, times, known, ids=None):
     emulator's to production's) come in the order of production's IDs: the same results in
     another order are taken for the official emulator's."""
     body = step.get("body") if isinstance(step.get("body"), dict) else {}
+    production = without_statistics(official, production, known, statistics)
     theirs, ours = official.get("body"), production.get("body")
     kinds = [k.get("name") for k in (body.get("query") or {}).get("kind", [])]
     if kinds in (["__kind__"], ["__namespace__"]) and isinstance(theirs, dict) and isinstance(ours, dict):
@@ -1055,7 +1185,7 @@ def replay_sequences(production, recording, result):
                       "body": parsed(official.get("body") or "")}
             ours = {"status": status, "media": media(answer_type), "body": parsed(text)}
             known = set()
-            theirs, ours = compared(step, theirs, ours, times, known, ids)
+            theirs, ours = compared(step, theirs, ours, times, known, ids, database.statistics)
             value = parsed(text)
             answered = {"status": status, "contentType": answer_type, "body": text if isinstance(value, str) else
                         json.dumps(relabelled(value, times), indent=2, ensure_ascii=False)}

@@ -310,6 +310,27 @@ fn normalized_filters(query: &Query) -> Vec<PropertyFilter> {
         .collect()
 }
 
+/// The property filters among `all` as written, in order, an `IN` an equality for each value
+/// (as [`normalized`] reads one): as the queries of kinds and namespaces walk them.
+fn written_filters(all: &[(&Filter, bool)]) -> Vec<PropertyFilter> {
+    properties(all)
+        .flat_map(
+            |(property, _)| match (operator(property), value(property)) {
+                (Some(Operator::In), Some(ValueType::ArrayValue(array))) => array
+                    .values
+                    .iter()
+                    .map(|v| PropertyFilter {
+                        property: property.property.clone(),
+                        op: Operator::Equal as i32,
+                        value: Some(v.clone()),
+                    })
+                    .collect(),
+                _ => vec![property.clone()],
+            },
+        )
+        .collect()
+}
+
 /// The property filters among `all`, in order.
 fn properties<'a>(all: &[(&'a Filter, bool)]) -> impl Iterator<Item = (&'a PropertyFilter, bool)> {
     all.iter()
@@ -660,7 +681,7 @@ fn ancestors_alone(all: &[(&Filter, bool)]) -> Result<(), Status> {
 }
 
 /// A filter's own parts, as `RunQuery` checks them first.
-fn entity_shape(filter: &Filter) -> Result<(), Status> {
+pub(super) fn entity_shape(filter: &Filter) -> Result<(), Status> {
     match &filter.filter_type {
         None => Err(invalid("a filter must have exactly one of its fields set")),
         Some(FilterType::CompositeFilter(composite)) => {
@@ -908,7 +929,14 @@ fn entity_late(
         return Err(invalid(KINDLESS_ORDER));
     }
     projection(query)?;
-    for filter in &normalized_filters(query) {
+    // The queries of kinds and namespaces walk their filters as written, the others in
+    // disjunctive normal form (`tools/oracle/datastore_checks.py`).
+    let walked = if of_metadata {
+        written_filters(all)
+    } else {
+        normalized_filters(query)
+    };
+    for filter in &walked {
         if operator(filter) == Some(Operator::HasAncestor) {
             continue;
         }
@@ -1040,10 +1068,9 @@ pub fn aggregation_query(
     }
     let all = filters(query.filter.as_ref());
     let mut ancestors = Vec::new();
-    for (filter, _) in &all {
-        nested_shape(filter, &mut ancestors)?;
+    if let Some(filter) = &query.filter {
+        shaped(filter, &mut ancestors)?;
     }
-    ancestors_alone(&all)?;
     cursors(query)?;
     read_time?;
     disjunctions(query)?;
@@ -1055,6 +1082,19 @@ pub fn aggregation_query(
         None,
         aggregation_late(aggregation, query, namespace, database, &all).err(),
     ))
+}
+
+/// The shapes of an aggregation's `filter` and of the filters in it, in turn ([`nested_shape`]):
+/// a disjunction of ancestors alone fails once its own are read, before the filters after it
+/// ([`ancestors_alone`], `tools/oracle/datastore_checks.py`).
+fn shaped<'a>(filter: &'a Filter, ancestors: &mut Vec<&'a Value>) -> Result<(), Status> {
+    nested_shape(filter, ancestors)?;
+    if let Some(FilterType::CompositeFilter(composite)) = &filter.filter_type {
+        for child in &composite.filters {
+            shaped(child, ancestors)?;
+        }
+    }
+    ancestors_alone(&[(filter, false)])
 }
 
 /// A filter of an aggregation's query, as its first checks see it.
@@ -1239,6 +1279,11 @@ fn aggregation_late(
             )));
         }
         if name(filter) == "__key__" {
+            for operand in operands(filter) {
+                if let ValueType::KeyValue(key) = operand {
+                    super::values::aggregation_database(key)?;
+                }
+            }
             key_operands(filter, namespace, database)?;
         }
         projected_equality(query, filter)?;
