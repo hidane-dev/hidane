@@ -620,6 +620,34 @@ pub fn check_aggregation_operand_late(name: &str, value: &Value) -> Result<(), S
     Ok(())
 }
 
+/// The database of a key of an aggregation's filter, as the official emulator reads it there,
+/// before it compares it with the request's: at most 100 bytes, not `(default)`, and of a
+/// namespace's characters.
+pub(super) fn aggregation_database(
+    key: &hidane_proto::google::datastore::v1::Key,
+) -> Result<(), Status> {
+    let invalid = |message: String| Err(Status::invalid_argument(message));
+    let database = key
+        .partition_id
+        .as_ref()
+        .map_or("", |p| p.database_id.as_str());
+    if database.len() > 100 {
+        return invalid("The database is longer than 100 bytes.".into());
+    }
+    if database == "(default)" {
+        return invalid(
+            "(default) is not a valid database name for Cloud Datastore, use \"\" instead.".into(),
+        );
+    }
+    if !database
+        .bytes()
+        .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'-' | b'_'))
+    {
+        return invalid(format!("Illegal string \"{database}\" in database."));
+    }
+    Ok(())
+}
+
 /// A key of an aggregation's filter, as the official emulator reads it there: an invalid project
 /// is an internal error.
 fn aggregation_key(key: &hidane_proto::google::datastore::v1::Key) -> Result<(), Status> {
@@ -647,6 +675,8 @@ fn aggregation_key(key: &hidane_proto::google::datastore::v1::Key) -> Result<(),
     if key.path.len() > 100 {
         return invalid("Key path is too long. Cannot exceed 100 elements.".into());
     }
+    // The database, after the path's length, before its elements.
+    aggregation_database(key)?;
     let shown = |path: &[hidane_proto::google::datastore::v1::key::PathElement]| {
         path.iter()
             .map(|e| {

@@ -22,8 +22,8 @@
    "evidence": [
     {
      "kind": "replay",
-     "count": 55343,
-     "description": "55,343 recorded answers of the official emulator v1.22.0 in 78 fixtures, replayed against hidane by cargo test",
+     "count": 55758,
+     "description": "55,758 recorded answers of the official emulator v1.22.0 in 78 fixtures, replayed against hidane by cargo test",
      "where": "docs/parity.md",
      "runs": "every pull request and push to main",
      "last_recorded": null
@@ -49,23 +49,23 @@
  ],
  "oracle_corpus": {
   "where": "docs/oracle-corpus.json",
-  "digest": "sha256:9bb50d124eb638561f7038de73f9aed40bf03bc0184b042a9b5dff48cbfead83",
+  "digest": "sha256:7844491e99f0a76191a7eaa98d56d251784573d331821d2eb3eb9d78589fe6a2",
   "releases": [
    "1.22.0"
   ],
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55343,
-  "bytes": 39677302
+  "answers": 55758,
+  "bytes": 40093292
  },
  "replay": {
   "fixtures": 78,
-  "answers": 55343,
+  "answers": 55758,
   "levels": {
-   "full": 43969,
+   "full": 44383,
    "reasons": 4345,
-   "part": 1524,
+   "part": 1525,
    "status": 5207,
    "codes": 96,
    "none": 7,
@@ -83,8 +83,8 @@
    },
    "queries": {
     "fixtures": 9,
-    "answers": 6163,
-    "full": 5433,
+    "answers": 6205,
+    "full": 5474,
     "transports": [
      "gRPC",
      "REST"
@@ -101,8 +101,8 @@
    },
    "streams": {
     "fixtures": 3,
-    "answers": 1353,
-    "full": 1350,
+    "answers": 1409,
+    "full": 1406,
     "transports": [
      "gRPC"
     ]
@@ -168,8 +168,8 @@
    },
    "datastore": {
     "fixtures": 13,
-    "answers": 19175,
-    "full": 19148,
+    "answers": 19492,
+    "full": 19465,
     "transports": [
      "gRPC",
      "REST"

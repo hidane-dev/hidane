@@ -98,10 +98,13 @@ def masked(text):
     return CURSOR.sub(lambda m: f'"{m.group(1)}": "<cursor>"', text)
 
 
-def key(*path, ns=None):
+def key(*path, ns=None, database=None, project=None):
     k = {"path": [{"kind": kind, "name": name} for kind, name in zip(path[::2], path[1::2])]}
-    if ns is not None:
-        k["partitionId"] = {"namespaceId": ns}
+    partition = {**({"projectId": project} if project is not None else {}),
+                 **({"databaseId": database} if database is not None else {}),
+                 **({"namespaceId": ns} if ns is not None else {})}
+    if partition:
+        k["partitionId"] = partition
     return k
 
 
@@ -483,6 +486,26 @@ AGGREGATION = {
 
 # Problems of an aggregation's query in one part, where the pairs cannot put two.
 AGGREGATION_PARTS = {
+    # A key operand's database: its ID's text, after the key's project, before its namespace.
+    "a key operand of an illegal database": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="Bad!")})},
+    "a key operand of the default database's name": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="(default)")})},
+    "a key operand of an illegal database and namespace": {"filter": pf("a", "EQUAL", {"keyValue": key(
+        "K", "a", ns="Bad!", database="Bad?")})},
+    "a key operand of an invalid project and an illegal database": {"filter": pf("a", "EQUAL", {"keyValue": key(
+        "K", "a", project="Bad", database="Bad!")})},
+    "a key operand of an illegal database and an empty path": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": []}})},
+    "a key operand of another database": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="other")})},
+    "a key operand of a database of 101 characters": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="d" * 101)})},
+    "a key operand of a database of 100 characters": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="d" * 100)})},
+    "a key operand of an illegal database and an empty kind": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": [{"kind": "", "name": "a"}]}})},
+    "a key operand of an illegal database, incomplete": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": [{"kind": "K"}]}})},
+    "IN a key of an illegal database": {"filter": pf("a", "IN", {"arrayValue": {"values": [
+        {"keyValue": key("K", "a", database="Bad!")}]}})},
+    "a key filter of an illegal database": {"filter": pf("__key__", "EQUAL", {"keyValue": key("K", "a", database="Bad!")})},
+    "an ancestor of an illegal database": {"filter": pf("__key__", "HAS_ANCESTOR", {"keyValue": key("K", "a", database="Bad!")})},
     "a composite filter without an operator": {"filter": composite(None, pf("a", "EQUAL", ONE))},
     "an empty composite filter": {"filter": composite("AND")},
     "a composite filter without an operator or filters": {"filter": {"compositeFilter": {}}},
@@ -521,6 +544,22 @@ AGGREGATION_PARTS = {
     "an ancestor and a disjunction without it": {"filter": composite("AND", ANCESTOR, composite(
         "OR", ANCESTOR, pf("a", "EQUAL", ONE)))},
     "a disjunction of the same ancestor alone": {"filter": composite("OR", ANCESTOR, ANCESTOR)},
+    # Where a disjunction of ancestors alone fails among the shapes of the filters around it.
+    "a disjunction of an ancestor alone, then a filter without an operator": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), {})},
+    "a filter without an operator, then a disjunction of an ancestor alone": {"filter": composite(
+        "AND", {}, composite("OR", ANCESTOR))},
+    "a disjunction of an ancestor of an empty path element alone, then a filter without an operator": {
+        "filter": composite("AND", composite("OR", pf("__key__", "HAS_ANCESTOR", {"keyValue": {"path": [{}]}})), {})},
+    "a disjunction of an ancestor alone, then a composite filter without an operator": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), composite(None, pf("a", "EQUAL", ONE)))},
+    "a disjunction of an ancestor alone, then a filter on an empty name": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), pf("", "EQUAL", ONE))},
+    "a disjunction of an ancestor and a filter without an operator": {"filter": composite("OR", ANCESTOR, {})},
+    "a disjunction of an ancestor alone in a disjunction, then a filter without an operator": {"filter": composite(
+        "OR", composite("OR", ANCESTOR), {})},
+    "a disjunction of an ancestor alone, then an ancestor that is not a key": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), pf("__key__", "HAS_ANCESTOR", {"stringValue": "a"}))},
     "the key projected twice": {"projection": [prop("__key__"), prop("__key__")]},
     "a kind of four underscores": {"kind": [{"name": "____"}]},
     "a filter without a property": {"filter": {"propertyFilter": {"op": "EQUAL", "value": ONE}}},
@@ -544,6 +583,26 @@ KIND_KEY = pf("__key__", "EQUAL", {"keyValue": key("__kind__", "K")})
 # Problems in one part of a query, where the pairs above cannot put two: inside one filter, one
 # projection, and the queries of kinds and namespaces.
 PARTS = {
+    # A key operand's database: its ID's text, after the key's project, before its namespace.
+    "a key operand of an illegal database": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="Bad!")})},
+    "a key operand of the default database's name": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="(default)")})},
+    "a key operand of an illegal database and namespace": {"filter": pf("a", "EQUAL", {"keyValue": key(
+        "K", "a", ns="Bad!", database="Bad?")})},
+    "a key operand of an invalid project and an illegal database": {"filter": pf("a", "EQUAL", {"keyValue": key(
+        "K", "a", project="Bad", database="Bad!")})},
+    "a key operand of an illegal database and an empty path": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": []}})},
+    "a key operand of another database": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="other")})},
+    "a key operand of a database of 101 characters": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="d" * 101)})},
+    "a key operand of a database of 100 characters": {"filter": pf("a", "EQUAL", {"keyValue": key("K", "a", database="d" * 100)})},
+    "a key operand of an illegal database and an empty kind": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": [{"kind": "", "name": "a"}]}})},
+    "a key operand of an illegal database, incomplete": {"filter": pf("a", "EQUAL", {"keyValue": {
+        "partitionId": {"databaseId": "Bad!"}, "path": [{"kind": "K"}]}})},
+    "IN a key of an illegal database": {"filter": pf("a", "IN", {"arrayValue": {"values": [
+        {"keyValue": key("K", "a", database="Bad!")}]}})},
+    "a key filter of an illegal database": {"filter": pf("__key__", "EQUAL", {"keyValue": key("K", "a", database="Bad!")})},
+    "an ancestor of an illegal database": {"filter": pf("__key__", "HAS_ANCESTOR", {"keyValue": key("K", "a", database="Bad!")})},
     "a composite filter without an operator or filters": {"filter": {"compositeFilter": {}}},
     "a filter without an operator, on an empty name": {"filter": pf("", None, ONE)},
     "a filter without an operator or a value": {"filter": pf("a", None)},
@@ -619,6 +678,20 @@ PARTS = {
                                                         "distinctOn": [{"name": "__y__"}]},
     "distinct on a projected equality": {"projection": [prop("a")], "distinctOn": [{"name": "a"}],
                                          "filter": pf("a", "EQUAL", ONE)},
+    # The queries of kinds and namespaces walk their filters as written, the others in
+    # disjunctive normal form: which of a disjunction's equality on a projected property and a
+    # key filter of a string after it comes first.
+    **{f"{name} projecting a, a disjunction of b = 1 or a = 1, then a key filter of a string": kind_query(
+        kind, projection=[prop("a")], filter=composite("AND", composite("OR", pf("b", "EQUAL", ONE), pf("a", "EQUAL", ONE)),
+                                                       pf("__key__", "EQUAL", {"stringValue": "a"})))
+       for name, kind in (("a kind query", "__kind__"), ("a namespace query", "__namespace__"),
+                          ("a property query", "__property__"), ("a query", "K"))},
+    **{f"{name} projecting a, a IN [1, 2], then a key filter of a string": kind_query(
+        kind, projection=[prop("a")], filter=composite("AND", pf("a", "IN", numbers(2)), pf("__key__", "EQUAL", {"stringValue": "a"})))
+       for name, kind in (("a kind query", "__kind__"), ("a query", "K"))},
+    **{f"{name} projecting a, a key filter of a string, then a = 1": kind_query(
+        kind, projection=[prop("a")], filter=composite("AND", pf("__key__", "EQUAL", {"stringValue": "a"}), pf("a", "EQUAL", ONE)))
+       for name, kind in (("a kind query", "__kind__"), ("a query", "K"))},
     "a namespace query ordered descending by a property": kind_query(
         "__namespace__", order=[{**prop("a"), "direction": "DESCENDING"}]),
     "a property query ordered descending by a property": kind_query(

@@ -295,16 +295,22 @@ the official emulator's:
   indexes it recommends ("recommended index is", "One possible index to serve the query is", "The
   recommended indexes are") are kept in the report (`datastoreIndexes`), for `indexes.py` (below).
   An index of a reserved kind (`__x__`) production refuses to make, so a query that asks for one
-  is compared, and its refusal is known (D132).
+  is compared, and its refusal is known (D132);
+- a case that sends what an earlier case hands out (a cursor, a transaction), when production
+  did not hand it out (it refused that case, or asked an index for it), is not sent.
 
-What D119 to D133 record of Datastore mode is set aside before an answer is compared, by the
-rules of `datastore.py`, and counts as known: the fields only one side's answers have, where in
-an answer (`KNOWN_FIELDS`, as `commitTime` and `indexUpdates` of a commit); values each side
+What D107 and D119 to D133 record of Datastore mode is set aside before an answer is compared, by
+the rules of `datastore.py`, and counts as known: the fields only one side's answers have, where
+in an answer (`KNOWN_FIELDS`, as `commitTime` and `indexUpdates` of a commit); values each side
 gives (`KNOWN_VALUES`, as `moreResults`); answers that differ as a whole, an error on one side or
 both (`KNOWN_ERRORS`); a batch production cut at 300 entities, or that gives an entity once where
 the emulator gives it for each value of an array its query matched; an array whose values
-excluded from indexes production gives last; and a lookup's results in production's order. The
-cases about the rest are known by their names (`KNOWN_CASES` in `replay.py`).
+excluded from indexes production gives last; a lookup's results in production's order; and the
+entities of a database's statistics production keeps, at times of its own (`__Stat_Total__`,
+`__Stat_Kind__` and the like, D121), which a query of no kind finds, `__kind__` and
+`__property__` list, and `__namespace__` lists the namespace of: they are left out of
+production's results, and out of the counts of an aggregation of no kind, by how many of them
+the namespace held when the database was last emptied. The cases about the rest are known by their names (`KNOWN_CASES` in `replay.py`).
 
 The recorder of `datastore_sequences.json` sent each of its cases, steps in turn, to a project of
 its own: the database is emptied before each, and a case with a request to another database, or

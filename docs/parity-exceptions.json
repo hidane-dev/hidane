@@ -1809,17 +1809,20 @@
    "area": "queries",
    "topic": "The number of filters",
    "kind": "bug-for-bug",
-   "official": "A query with more than 100 filters, orders and ancestor together, each value of an `in` or a `not-in` counted, is refused: `INVALID_ARGUMENT` \"The query may not have more than 100 filters + sort orders + ancestor total. …\" `-0.0` and `0.0` in an `in` are one value: an `or` of `== [-0.0]`, `== [0.0]` and an equality next to an `in` of 11 stays within 30 disjunctions and runs",
+   "official": "A query with more than 100 filters, orders and ancestor together, each value of an `in` or a `not-in` counted, is refused: `INVALID_ARGUMENT` \"The query may not have more than 100 filters + sort orders + ancestor total. …\" `-0.0` and `0.0` in an `in` are one value: an `or` of `== [-0.0]`, `== [0.0]` and an equality next to an `in` of 11 stays within 30 disjunctions and runs. The same in Datastore mode (`tools/oracle/datastore_checks.py`)",
    "firestore": "No such count: those queries run, or ask for an index. `-0.0` and `0.0` are two values: the same query has 33 disjunctions and is refused, \"Too many disjunctions after normalization. Result had 33 disjunctions which is more than the maximum of 30\"",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82). Tests rarely come near either limit",
    "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/47178622557",
     "https://github.com/hidane-dev/hidane/actions/runs/39094418301",
-    "hidane-dev/hidane#82"
+    "hidane-dev/hidane#82",
+    "tools/oracle/datastore_checks.py"
    ],
    "pinned_by": [
     "crates/hidane/tests/queries.rs::queries_answer_like_the_official_emulator",
-    "crates/hidane/tests/aggregations.rs::aggregations_answer_like_the_official_emulator"
+    "crates/hidane/tests/aggregations.rs::aggregations_answer_like_the_official_emulator",
+    "crates/hidane/tests/datastore.rs::checks_come_in_the_official_emulators_order"
    ]
   },
   {
@@ -2081,11 +2084,12 @@
    "area": "queries",
    "topic": "Datastore mode: query results",
    "kind": "bug-for-bug",
-   "official": "A query's results come in one batch, an entity once for each value of an array its filter or order matches. Keys-only and projection results carry `createTime`, `updateTime` and `version`; an array's values keep their order. `endCursor` comes with results only; `moreResults` is `NO_MORE_RESULTS` when an end cursor or a limit stops the query; an aggregation's batch has none, nor does a GQL aggregation's answer hold the query it read; an offset gives no `skippedCursor`. A query's `snapshotVersion` is its first result's version or, with none, its read time in seconds. A property of the entities in an array (`arr.x`) matches nothing and sums to 0. Results in no order the query sets, ties in a descending order among them, come in key order (`tools/oracle/datastore_queries.py`, `tools/oracle/datastore_gql.py`, `tools/oracle/datastore_sequences.py`)",
-   "firestore": "At most 300 entities a batch, then `NOT_FINISHED` and an end cursor to go on from; an entity once, however many values of its arrays match, which also changes what aggregations over such a property add up. No `createTime`, `updateTime` or `version` in keys-only and projection results; an array's indexed values first, then those excluded from indexes. `endCursor` with every batch, `MORE_RESULTS_AFTER_CURSOR` or `MORE_RESULTS_AFTER_LIMIT` when an end cursor or a limit stops the query, `moreResults` in an aggregation's batch, the query in a GQL aggregation's answer, and `skippedCursor` with an offset. `snapshotVersion` is the query's read time, in microseconds. The properties of entities in an array are indexed: `arr.x = 5` finds the entity. Results in no order the query sets come in the order of the index read (`__key__ > k` from the last key back, a projection in its properties' order), and ties of a descending order in key order (#82)",
+   "official": "A query's results come in one batch, an entity once for each value of an array its filter or order matches. Keys-only and projection results carry `createTime`, `updateTime` and `version`; an array's values keep their order. `endCursor` comes with results only; `moreResults` is `NO_MORE_RESULTS` when an end cursor or a limit stops the query; an aggregation's batch has none, nor does a GQL aggregation's answer hold the query it read; an offset gives no `skippedCursor`. A query's `snapshotVersion` is its first result's version or, with none, its read time in seconds. A property of the entities in an array (`arr.x`) matches nothing and sums to 0. Results in no order the query sets, ties in a descending order among them, come in key order. There are no entities of a database's statistics (`tools/oracle/datastore_queries.py`, `tools/oracle/datastore_gql.py`, `tools/oracle/datastore_sequences.py`)",
+   "firestore": "At most 300 entities a batch, then `NOT_FINISHED` and an end cursor to go on from; an entity once, however many values of its arrays match, which also changes what aggregations over such a property add up. No `createTime`, `updateTime` or `version` in keys-only and projection results; an array's indexed values first, then those excluded from indexes. `endCursor` with every batch, `MORE_RESULTS_AFTER_CURSOR` or `MORE_RESULTS_AFTER_LIMIT` when an end cursor or a limit stops the query, `moreResults` in an aggregation's batch, the query in a GQL aggregation's answer, and `skippedCursor` with an offset. `snapshotVersion` is the query's read time, in microseconds. The properties of entities in an array are indexed: `arr.x = 5` finds the entity. Results in no order the query sets come in the order of the index read (`__key__ > k` from the last key back, a projection in its properties' order), and ties of a descending order in key order. Production keeps a database's statistics in entities of its own, written at times of its own (`__Stat_Total__`, `__Stat_Kind__`, `__Stat_Kind_IsRootEntity__` and the like): a query of no kind finds and counts them, `__kind__` and `__property__` list their kinds and properties, and `__namespace__` the namespace they are in (#82)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82). The client libraries go on from `endCursor` while `moreResults` is `NOT_FINISHED`",
    "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/47178622557",
     "https://github.com/hidane-dev/hidane/actions/runs/41286937863",
     "hidane-dev/hidane#82",
     "tools/oracle/datastore_gql.py",
@@ -2105,10 +2109,11 @@
    "topic": "Datastore mode: metadata queries",
    "kind": "bug-for-bug",
    "official": "`__kind__` lists the kinds of every namespace, whichever one the query names, and `__kind__` and `__namespace__` the kinds and namespaces of every key a lookup or a commit named, there or not, even in a write refused; `__property__` finds nothing; in a new read-write transaction, `__kind__` and `__namespace__` find nothing. A key filter on `__kind__` with a key of another kind is refused, `INVALID_ARGUMENT` \"Key filter on __kind__ is invalid (must be a key for __kind__)\", and one with a key by ID, or `!=` or `NOT_IN` on a key, finds nothing; an order on properties is taken or refused (\"Only ascending order on __key__ supported\"), and a filter on a property of `__namespace__` refused (\"Only comparison filters on __key__ supported for __namespace__ queries\"). Their results carry no cursor, and their batches no `snapshotVersion` (`tools/oracle/datastore_queries.py`, `tools/oracle/datastore_gql.py`, `tools/oracle/datastore_gql_errors.py`, `tools/oracle/datastore_sequences.py`)",
-   "firestore": "`__kind__` lists the kinds of the namespace queried, and `__kind__` and `__namespace__` those of what is stored; `__property__` lists each kind's indexed properties (`__kind__:P/__property__:a`, a nested name dotted, `m.x`); a new transaction finds what any read finds. A key of another kind finds nothing in GQL's `IN` and `OR`, and alone in an equality is refused, `INVALID_ARGUMENT` \"Key filter on __kind__ is invalid (must be a named key for __kind__)\", as is a key by ID; `!=` and `NOT_IN` on a key fail, `500` `INTERNAL` \"An internal error occurred.\"; a projection on `__kind__` is refused (\"Projections are not supported for the kind: __kind__\"); an order on a property, or a filter on one, is refused, `INVALID_ARGUMENT` \"Unsupported query for kind __kind__\" (or `__namespace__`, `__property__`). Results carry cursors, and batches `snapshotVersion` and `endCursor` (#82)",
+   "firestore": "`__kind__` lists the kinds of the namespace queried, and `__kind__` and `__namespace__` those of what is stored; `__property__` lists each kind's indexed properties (`__kind__:P/__property__:a`, a nested name dotted, `m.x`); a new transaction finds what any read finds. A key of another kind finds nothing in GQL's `IN` and `OR`, and alone in an equality is refused, `INVALID_ARGUMENT` \"Key filter on __kind__ is invalid (must be a named key for __kind__)\", as is a key by ID; `!=` and `NOT_IN` on a key fail, `500` `INTERNAL` \"An internal error occurred.\"; a projection on `__kind__` is refused (\"Projections are not supported for the kind: __kind__\"); an order on a property, or a filter on one, is refused, `INVALID_ARGUMENT` \"Unsupported query for kind __kind__\" (or `__namespace__`, `__property__`), but an `in` on a property is answered with nothing, with an ancestor too, which alone is refused as by the official emulator (\"ancestor queries on __kind__ not allowed\"); with 110 filters, ordered by `__key__` descending or projected, it asks for an index of `__kind__` (`FAILED_PRECONDITION` \"no matching index found. …\"). Results carry cursors, and batches `snapshotVersion` and `endCursor` (#82)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82)",
    "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/47178622557",
     "https://github.com/hidane-dev/hidane/actions/runs/41286937863",
     "hidane-dev/hidane#82",
     "tools/oracle/datastore_checks.py",
