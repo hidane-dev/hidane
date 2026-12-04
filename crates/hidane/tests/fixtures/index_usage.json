@@ -2817,6 +2817,146 @@
   },
   {
    "kind": "query",
+   "name": "an array-contains twice around an and",
+   "usage": {
+    "status": 200,
+    "body": {
+     "reports": [
+      {
+       "index": {
+        "name": "projects/{project}/databases/d234/collectionGroups/p/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+         {
+          "fieldPath": "b",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "c",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "tags",
+          "arrayConfig": "CONTAINS"
+         },
+         {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+         }
+        ]
+       },
+       "numQueries": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "query",
+   "name": "two ors of one array-contains",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "two ands of one array-contains",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "two ors holding an array-contains, in other orders",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains NaN, an inequality, then array-contains null",
+   "usage": {
+    "status": 200,
+    "body": {
+     "reports": [
+      {
+       "index": {
+        "name": "projects/{project}/databases/d238/collectionGroups/p/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+         {
+          "fieldPath": "tags",
+          "arrayConfig": "CONTAINS"
+         },
+         {
+          "fieldPath": "a",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+         }
+        ]
+       },
+       "numQueries": "1"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains null, then NaN",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains an empty array, then NaN",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains-any [NaN], then [null]",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains-any [NaN, 1], then [null, 1]",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "array-contains-any [NaN, null], then [null]",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
+   "name": "two ors of array-contains NaN and null",
+   "usage": {
+    "status": 200,
+    "body": {}
+   }
+  },
+  {
+   "kind": "query",
    "name": "a > 1, __name__ > p1 and __name__ == p3",
    "usage": {
     "status": 200,
@@ -3064,7 +3204,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d264/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d275/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3096,7 +3236,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d265/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d276/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3128,7 +3268,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d266/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d277/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3160,7 +3300,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d267/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d278/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3192,7 +3332,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d268/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d279/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3224,7 +3364,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d269/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d280/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3245,7 +3385,7 @@
       },
       {
        "index": {
-        "name": "projects/{project}/databases/d269/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d280/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3277,7 +3417,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d270/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d281/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3298,7 +3438,7 @@
       },
       {
        "index": {
-        "name": "projects/{project}/databases/d270/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d281/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3330,7 +3470,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d271/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d282/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3362,7 +3502,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d272/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d283/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3394,7 +3534,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d273/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d284/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3454,7 +3594,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d274/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d285/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3494,7 +3634,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d275/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d286/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3526,7 +3666,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d276/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d287/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3558,7 +3698,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d277/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d288/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3622,7 +3762,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d282/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d293/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3654,7 +3794,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d283/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d294/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3686,7 +3826,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d284/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d295/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -3718,7 +3858,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d285/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d296/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4006,7 +4146,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d294/collectionGroups/p/indexes/_",
+        "name": "projects/{project}/databases/d305/collectionGroups/p/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4382,7 +4522,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d338/collectionGroups/sub/indexes/_",
+        "name": "projects/{project}/databases/d349/collectionGroups/sub/indexes/_",
         "queryScope": "COLLECTION_GROUP",
         "fields": [
          {
@@ -4442,7 +4582,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d343/collectionGroups/mixed/indexes/_",
+        "name": "projects/{project}/databases/d354/collectionGroups/mixed/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4490,7 +4630,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d346/collectionGroups/mixed/indexes/_",
+        "name": "projects/{project}/databases/d357/collectionGroups/mixed/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4626,7 +4766,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d360/collectionGroups/ordered/indexes/_",
+        "name": "projects/{project}/databases/d371/collectionGroups/ordered/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4658,7 +4798,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d361/collectionGroups/ordered/indexes/_",
+        "name": "projects/{project}/databases/d372/collectionGroups/ordered/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4690,7 +4830,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d362/collectionGroups/ordered/indexes/_",
+        "name": "projects/{project}/databases/d373/collectionGroups/ordered/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4722,7 +4862,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d363/collectionGroups/ordered/indexes/_",
+        "name": "projects/{project}/databases/d374/collectionGroups/ordered/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4754,7 +4894,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d364/collectionGroups/ordered/indexes/_",
+        "name": "projects/{project}/databases/d375/collectionGroups/ordered/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4818,7 +4958,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d369/collectionGroups/ints/indexes/_",
+        "name": "projects/{project}/databases/d380/collectionGroups/ints/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4878,7 +5018,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d370/collectionGroups/ints/indexes/_",
+        "name": "projects/{project}/databases/d381/collectionGroups/ints/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -4947,6 +5087,38 @@
    "usage": {
     "status": 200,
     "body": {}
+   }
+  },
+  {
+   "kind": "aggregation",
+   "name": "array-contains NaN, an inequality, then array-contains null",
+   "usage": {
+    "status": 200,
+    "body": {
+     "reports": [
+      {
+       "index": {
+        "name": "projects/{project}/databases/d385/collectionGroups/ints/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+         {
+          "fieldPath": "b",
+          "arrayConfig": "CONTAINS"
+         },
+         {
+          "fieldPath": "v",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "__name__",
+          "order": "ASCENDING"
+         }
+        ]
+       },
+       "numQueries": "1"
+      }
+     ]
+    }
    }
   },
   {
@@ -5158,7 +5330,28 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d377/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d389/collectionGroups/c/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+         {
+          "fieldPath": "a",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "b",
+          "order": "DESCENDING"
+         },
+         {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+         }
+        ]
+       },
+       "numQueries": "1"
+      },
+      {
+       "index": {
+        "name": "projects/{project}/databases/d389/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5179,7 +5372,7 @@
       },
       {
        "index": {
-        "name": "projects/{project}/databases/d377/collectionGroups/d/indexes/_",
+        "name": "projects/{project}/databases/d389/collectionGroups/d/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5193,27 +5386,6 @@
          {
           "fieldPath": "__name__",
           "order": "ASCENDING"
-         }
-        ]
-       },
-       "numQueries": "1"
-      },
-      {
-       "index": {
-        "name": "projects/{project}/databases/d377/collectionGroups/c/indexes/_",
-        "queryScope": "COLLECTION",
-        "fields": [
-         {
-          "fieldPath": "a",
-          "order": "ASCENDING"
-         },
-         {
-          "fieldPath": "b",
-          "order": "DESCENDING"
-         },
-         {
-          "fieldPath": "__name__",
-          "order": "DESCENDING"
          }
         ]
        },
@@ -5340,7 +5512,28 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d378/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d390/collectionGroups/c/indexes/_",
+        "queryScope": "COLLECTION",
+        "fields": [
+         {
+          "fieldPath": "a",
+          "order": "ASCENDING"
+         },
+         {
+          "fieldPath": "b",
+          "order": "DESCENDING"
+         },
+         {
+          "fieldPath": "__name__",
+          "order": "DESCENDING"
+         }
+        ]
+       },
+       "numQueries": "1"
+      },
+      {
+       "index": {
+        "name": "projects/{project}/databases/d390/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5361,7 +5554,7 @@
       },
       {
        "index": {
-        "name": "projects/{project}/databases/d378/collectionGroups/d/indexes/_",
+        "name": "projects/{project}/databases/d390/collectionGroups/d/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5375,27 +5568,6 @@
          {
           "fieldPath": "__name__",
           "order": "ASCENDING"
-         }
-        ]
-       },
-       "numQueries": "1"
-      },
-      {
-       "index": {
-        "name": "projects/{project}/databases/d378/collectionGroups/c/indexes/_",
-        "queryScope": "COLLECTION",
-        "fields": [
-         {
-          "fieldPath": "a",
-          "order": "ASCENDING"
-         },
-         {
-          "fieldPath": "b",
-          "order": "DESCENDING"
-         },
-         {
-          "fieldPath": "__name__",
-          "order": "DESCENDING"
          }
         ]
        },
@@ -5456,7 +5628,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d379/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d391/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION_GROUP",
         "fields": [
          {
@@ -5586,7 +5758,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d381/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d393/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5664,7 +5836,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d382/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d394/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5748,7 +5920,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d383/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d395/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {
@@ -5822,7 +5994,7 @@
      "reports": [
       {
        "index": {
-        "name": "projects/{project}/databases/d384/collectionGroups/c/indexes/_",
+        "name": "projects/{project}/databases/d396/collectionGroups/c/indexes/_",
         "queryScope": "COLLECTION",
         "fields": [
          {

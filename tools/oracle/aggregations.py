@@ -283,6 +283,14 @@ for label, projection, aggs in [
     case(f"{label}", q("ints", select=projection), aggs)
 case("a projection before two array-contains", q("ints", select=sel("v"), where={"compositeFilter": {"op": "AND", "filters": [
     {"fieldFilter": {"field": f("b"), "op": "ARRAY_CONTAINS", "value": i(1)}}, {"fieldFilter": {"field": f("c"), "op": "ARRAY_CONTAINS", "value": i(1)}}]}}), [total("v", "s")])
+# Array-contains of NaN and of null on one field are one filter (`tools/oracle/queries.py`).
+case("array-contains NaN, an inequality, then array-contains null", q("ints", where={"compositeFilter": {"op": "AND", "filters": [
+    {"fieldFilter": {"field": f("b"), "op": "ARRAY_CONTAINS", "value": {"doubleValue": "NaN"}}},
+    {"fieldFilter": {"field": f("v"), "op": "GREATER_THAN", "value": i(0)}},
+    {"fieldFilter": {"field": f("b"), "op": "ARRAY_CONTAINS", "value": NULL}}]}}, limit=1), [total("v", "s")])
+case("an or of an array-contains, and the array-contains", q("ints", where={"compositeFilter": {"op": "AND", "filters": [
+    {"compositeFilter": {"op": "OR", "filters": [{"fieldFilter": {"field": f("b"), "op": "ARRAY_CONTAINS", "value": i(1)}}]}},
+    {"fieldFilter": {"field": f("b"), "op": "ARRAY_CONTAINS", "value": i(1)}}]}}), [total("v", "s")])
 case("an empty projection before duplicate orders", q("ints", select={}, orderBy=[{"field": f("v")}, {"field": f("v")}]), [total("v", "s")])
 case("a projection before an order by the name", q("ints", select=sel("w"), orderBy=[{"field": f("__name__")}]), [total("v", "s")])
 # A sum or an avg orders the query by its field, so a query on the name (ordered by it, or

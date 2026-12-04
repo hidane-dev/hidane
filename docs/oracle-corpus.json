@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:cb48091f29b73f3bd88f7bb5bcb954914cf6eab57ee8b6ac00f3eba4d91bb156",
+ "digest": "sha256:ea9d5773ea779a196acd0aa50e075fdb7b706844da7bdd2a819618a7bb321ddc",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -17,12 +17,12 @@
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55642,
-  "bytes": 39974660,
+  "answers": 55740,
+  "bytes": 40077523,
   "levels": {
-   "full": 44286,
+   "full": 44383,
    "reasons": 4344,
-   "part": 1517,
+   "part": 1518,
    "status": 5197,
    "codes": 96,
    "none": 7,
@@ -37,7 +37,7 @@
    "queries": {
     "fixtures": 9,
     "transcripts": 9,
-    "answers": 6163
+    "answers": 6205
    },
    "transactions": {
     "fixtures": 1,
@@ -47,7 +47,7 @@
    "streams": {
     "fixtures": 3,
     "transcripts": 8,
-    "answers": 1353
+    "answers": 1409
    },
    "rest": {
     "fixtures": 4,
@@ -89,7 +89,7 @@
    "v1.22.0": {
     "fixtures": 78,
     "transcripts": 60,
-    "answers": 55642
+    "answers": 55740
    }
   },
   "by_release_source": {
@@ -472,14 +472,14 @@
    },
    "recorded": {
     "first_recorded": "2026-10-10",
-    "last_changed": "2026-10-15"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 146400,
-   "sha256": "2299272e8514a9da1183311fcef4bc4c137233c69c32ace2512640cc005b8b7e",
-   "answers": 205,
+   "bytes": 148783,
+   "sha256": "315604d8e65a511e5b77b2c50475834fb453fe19c4c834122fddaf2d7e8f1332",
+   "answers": 207,
    "levels": {
-    "full": 124,
-    "part": 81
+    "full": 125,
+    "part": 82
    },
    "replayed_over": [
     "gRPC"
@@ -584,13 +584,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-16",
-    "last_changed": "2026-10-17"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 110918,
-   "sha256": "f102dcf06b6e909678bb07c98f71c8ecdc03406b9dfd4442f1a77479ac26f9a1",
-   "answers": 397,
+   "bytes": 114184,
+   "sha256": "dae0977a676ca6e5d6c5caff1086ab51a677eb633cd4733d4f09d6b132f5bdc8",
+   "answers": 409,
    "levels": {
-    "full": 397
+    "full": 409
    },
    "replayed_over": [
     "REST"
@@ -693,13 +693,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-10",
-    "last_changed": "2026-10-17"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 929812,
-   "sha256": "3f50b59ff41e089e3f59a47caacb809367e73e86da7930420cdd4fd8b0cc0c04",
-   "answers": 651,
+   "bytes": 963005,
+   "sha256": "bb345b82faf7fc055d0c8e9beb0fdf8f0c429dded691b8122c359d36c981c962",
+   "answers": 679,
    "levels": {
-    "full": 651
+    "full": 679
    },
    "replayed_over": [
     "gRPC"
@@ -846,13 +846,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-15",
-    "last_changed": "2026-10-17"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 864620,
-   "sha256": "9c4f2ee076da005fa53ecb892cece3687008f2c4f39700c2624249f4d9c8a925",
-   "answers": 652,
+   "bytes": 896438,
+   "sha256": "998e87452d3a1eccf58f03cef0263558c9fb2f6cf6fb306a2af16657504b2c06",
+   "answers": 680,
    "levels": {
-    "full": 651,
+    "full": 679,
     "status": 1
    },
    "replayed_over": [
@@ -884,13 +884,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-15",
-    "last_changed": "2026-10-17"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 866680,
-   "sha256": "7e63825204a030fc6f010ff169f2044465a9bda1d7fae5d045a961c4480db65a",
-   "answers": 652,
+   "bytes": 898883,
+   "sha256": "bda6b6dedb535ed3281fe48efe585709f5d5a0df923709a3ea9f190d61f0c4fe",
+   "answers": 680,
    "levels": {
-    "full": 651,
+    "full": 679,
     "status": 1
    },
    "replayed_over": [

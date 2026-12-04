@@ -510,7 +510,7 @@ impl Unchecked<'_> {
             ));
         }
         if let Some(filter) = &view {
-            check_filter_late(filter, kindless, database)?;
+            check_filter_late(filter, kindless, database, values)?;
         }
         explicit.iter().try_for_each(|order| order.field.check())?;
         if values {
@@ -915,7 +915,10 @@ impl Query {
                 Field::Name | Field::Indexed(_) => None,
             })
             .collect();
-        let normalized = self.filter.as_ref().map(normalize);
+        let normalized = self
+            .filter
+            .as_ref()
+            .map(|filter| normalize(filter, self.listen_values));
         let conjunctions = normalized
             .as_ref()
             .map_or_else(|| vec![Vec::new()], index_conjunctions);
@@ -1467,7 +1470,7 @@ pub fn check_operators(query: &StructuredQuery) -> Result<(), Status> {
 /// operators were checked first ([`check_operators`]), the rest comes last
 /// ([`check_filter_late`]).
 fn check_filter(filter: &Filter, values: bool) -> Result<(), Status> {
-    if array_filters(&normalize(filter)) > 1 {
+    if array_clauses(filter, values) > 1 {
         return Err(Status::failed_precondition(
             "Only a single array-contains clause is allowed in a query",
         ));
@@ -1535,7 +1538,7 @@ fn check_index(
 
 /// The disjunctions of the filter, normalized: at most 30.
 fn check_disjunctions(filter: &Filter, values: bool) -> Result<(), Status> {
-    let normalized = normalize(filter);
+    let normalized = normalize(filter, values);
     // Past twice the maximum, the official emulator stops counting.
     let Some(disjunctions) = disjunctions(&normalized, values).map(|dnf| dnf.len()) else {
         return Err(Status::invalid_argument(format!(
@@ -1565,7 +1568,7 @@ fn check_terms(
     ancestor: bool,
     values: bool,
 ) -> Result<(), Status> {
-    let normalized = filter.map(normalize);
+    let normalized = filter.map(|filter| normalize(filter, values));
     let filters: usize = normalized
         .as_ref()
         .and_then(|filter| disjunctions(filter, values))
@@ -1607,8 +1610,13 @@ fn check_terms(
 /// disjunctive normal form ([`dnf_leaves`]): what its path may hold ([`Field::check`]), the
 /// size of its values ([`check_value_size`]), whether it needs a collection, then, on
 /// `__name__`, its operator and its values ([`check_key_filter`]).
-fn check_filter_late(filter: &Filter, kindless: bool, database: &str) -> Result<(), Status> {
-    let normalized = normalize(filter);
+fn check_filter_late(
+    filter: &Filter,
+    kindless: bool,
+    database: &str,
+    values: bool,
+) -> Result<(), Status> {
+    let normalized = normalize(filter, values);
     for leaf in dnf_leaves(&normalized).into_iter().flatten() {
         let field = match leaf {
             Filter::Compare { field, .. } | Filter::Unary { field, .. } => field,
@@ -1736,10 +1744,27 @@ fn collect_leaves<'a>(filter: &'a Filter, out: &mut Vec<(&'a Field, Leaf)>) {
 /// The most `array-contains` and `array-contains-any` filters one conjunction of the filter's
 /// disjunctive normal form holds: the branches of an `or` are conjunctions of their own, so two
 /// of them there are allowed (`tools/oracle/queries.py`, #262).
-fn array_filters(filter: &Filter) -> usize {
+/// How many array-contains clauses the official emulator counts in `filter`
+/// (`tools/oracle/queries.py`, #554, #557, #558): a conjunction the sum of its children's, a
+/// disjunction the most of them, over the filter as written, a child the same as one before it
+/// in its composite ([`same_clause`]) left out. Unlike [`normalize`], a composite is not
+/// flattened into its parent first: `and(or(x), x)` and `and(and(x, y), x)` count two.
+fn array_clauses(filter: &Filter, values: bool) -> usize {
     match filter {
-        Filter::Or(filters) => filters.iter().map(array_filters).max().unwrap_or(0),
-        Filter::And(filters) => filters.iter().map(array_filters).sum(),
+        Filter::And(children) | Filter::Or(children) => {
+            let mut distinct: Vec<&Filter> = Vec::with_capacity(children.len());
+            for child in children {
+                if !distinct.iter().any(|seen| same_clause(seen, child, values)) {
+                    distinct.push(child);
+                }
+            }
+            let counts = distinct.iter().map(|child| array_clauses(child, values));
+            if matches!(filter, Filter::And(_)) {
+                counts.sum()
+            } else {
+                counts.max().unwrap_or(0)
+            }
+        }
         Filter::Compare {
             op: Op::ArrayContains | Op::ArrayContainsAny,
             ..
@@ -1748,12 +1773,59 @@ fn array_filters(filter: &Filter) -> usize {
     }
 }
 
-/// The filter as the official emulator normalizes it before counting array-contains filters
-/// and disjunctions (`tools/oracle/queries.py`, #262): an `and` in an `and` and an `or` in an
+/// Whether two filters are one to [`array_clauses`]: [`same_filter`], a composite's children
+/// compared as a set and as written, but an `array-contains` of null, NaN or an empty array the
+/// same filter on a field, and an `array-contains-any`'s values of them one value (as
+/// [`Class::ContainsNullish`]); with [`Atom::values`], those are values like others.
+fn same_clause(a: &Filter, b: &Filter, values: bool) -> bool {
+    let nullish = |v: &Value| {
+        !values
+            && (is_null(v)
+                || is_nan(v)
+                || matches!(&v.value_type, Some(ValueType::ArrayValue(array)) if array.values.is_empty()))
+    };
+    let same_value = |v: &Value, w: &Value| (nullish(v) && nullish(w)) || identical(v, w);
+    match (a, b) {
+        (
+            Filter::Compare {
+                field: fa,
+                op: oa @ (Op::ArrayContains | Op::ArrayContainsAny),
+                value: va,
+            },
+            Filter::Compare {
+                field: fb,
+                op: ob,
+                value: vb,
+            },
+        ) => {
+            fa == fb
+                && oa == ob
+                && if *oa == Op::ArrayContainsAny {
+                    let (a, b) = (array(va), array(vb));
+                    a.iter().all(|v| b.iter().any(|w| same_value(v, w)))
+                        && b.iter().all(|v| a.iter().any(|w| same_value(v, w)))
+                } else {
+                    same_value(va, vb)
+                }
+        }
+        (Filter::And(a), Filter::And(b)) | (Filter::Or(a), Filter::Or(b)) => {
+            a.iter()
+                .all(|f| b.iter().any(|g| same_clause(f, g, values)))
+                && b.iter()
+                    .all(|f| a.iter().any(|g| same_clause(f, g, values)))
+        }
+        _ => same_filter(a, b),
+    }
+}
+
+/// The filter as the official emulator normalizes it before counting disjunctions
+/// (`tools/oracle/queries.py`, #262; array-contains filters are counted as written,
+/// [`array_clauses`]): an `and` in an `and` and an `or` in an
 /// `or` flattened into it, a filter that is the same as one before it in its composite left
-/// out (an `in`, `not-in` or `array-contains-any` compares its values as a set), and a
+/// out ([`same_clause`]: an `in`, `not-in` or `array-contains-any` compares its values as a
+/// set, an `array-contains` of null, NaN or an empty array is one filter on a field), and a
 /// composite of one filter that filter.
-fn normalize(filter: &Filter) -> Filter {
+fn normalize(filter: &Filter, values: bool) -> Filter {
     let (children, and) = match filter {
         Filter::And(children) => (children, true),
         Filter::Or(children) => (children, false),
@@ -1761,12 +1833,12 @@ fn normalize(filter: &Filter) -> Filter {
     };
     let mut flat: Vec<Filter> = Vec::with_capacity(children.len());
     let mut push = |filter: Filter| {
-        if !flat.iter().any(|seen| same_filter(seen, &filter)) {
+        if !flat.iter().any(|seen| same_clause(seen, &filter, values)) {
             flat.push(filter);
         }
     };
     for child in children {
-        match normalize(child) {
+        match normalize(child, values) {
             Filter::And(grandchildren) if and => grandchildren.into_iter().for_each(&mut push),
             Filter::Or(grandchildren) if !and => grandchildren.into_iter().for_each(&mut push),
             other => push(other),

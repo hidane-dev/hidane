@@ -24,7 +24,7 @@
    "official_emulator": "1.22.0",
    "status": "verified",
    "evidence": [
-    "55,642 recorded answers of the official emulator v1.22.0 in 78 fixtures, replayed against hidane by cargo test",
+    "55,740 recorded answers of the official emulator v1.22.0 in 78 fixtures, replayed against hidane by cargo test",
     "62 comparisons of SDK transcripts with the official emulator v1.22.0's: 44 identical, 18 documented differences",
     "2 transcripts run under firebase-tools 15.33.0: export-import, functions-triggers"
    ]
@@ -927,11 +927,11 @@
  ],
  "parity": {
   "fixtures": 78,
-  "answers": 55642,
+  "answers": 55740,
   "levels": {
-   "full": 44286,
+   "full": 44383,
    "reasons": 4344,
-   "part": 1517,
+   "part": 1518,
    "status": 5197,
    "codes": 96,
    "none": 7,
