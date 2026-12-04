@@ -359,7 +359,9 @@ KNOWN_CASES = {
     "datastore_checks.json": [("D122", r"^query: a kind query with a key (?:NOT_EQUAL|NOT_IN)$")],
     "datastore_queries.json": [
         ("D123", r"^(?:start|end)Cursor of |^a cursor of another query"),
-        ("D122", r"^__(?:kind|namespace|property)__"),
+        # A metadata query with a property mask, which the official emulator reads in every
+        # namespace (`__kind__`), or finds nothing of (`__property__`).
+        ("D122", r"^__(?:kind|namespace|property)__|^a property mask of \w+, of __(?:kind|property)__$"),
         ("D121", r"^__key__ (?:>|!=) T/str$|order by b descending$|^project a and b$|^project v, every type$|"
                  r"^350 entities, from the end of the first batch$|array's entity values|^the rows of a sum|^sums where"),
     ],
