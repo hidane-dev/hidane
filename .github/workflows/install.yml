@@ -206,7 +206,7 @@ jobs:
       VERSION: ${{ needs.latest.outputs.version }}
       HIDANE: hidane
     steps:
-      - uses: cargo-bins/cargo-binstall@5885714d0a40a14b2535c6ffc051fd8e49aa9665 # v1.27.0
+      - uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
       # Only the archive named by [package.metadata.binstall]: no third-party build, no compiling.
       - name: Install
         env:
@@ -321,7 +321,7 @@ jobs:
       VERSION: ${{ needs.latest.outputs.version }}
       HIDANE: mise exec -- hidane
     steps:
-      - uses: jdx/mise-action@b44d12e7d0d8ee7461bb893e1b1993500433185b # v5.2.7
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
           install: false
           cache: false
