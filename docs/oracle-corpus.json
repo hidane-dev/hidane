@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:7844491e99f0a76191a7eaa98d56d251784573d331821d2eb3eb9d78589fe6a2",
+ "digest": "sha256:4590e6696af3c008ce93d2c1cc21820fe438f70195eb9c3f543df6b33b3e7930",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -17,12 +17,12 @@
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55758,
-  "bytes": 40093292,
+  "answers": 55786,
+  "bytes": 40126214,
   "levels": {
    "full": 44383,
    "reasons": 4345,
-   "part": 1525,
+   "part": 1553,
    "status": 5207,
    "codes": 96,
    "none": 7,
@@ -37,7 +37,7 @@
    "queries": {
     "fixtures": 9,
     "transcripts": 9,
-    "answers": 6205
+    "answers": 6233
    },
    "transactions": {
     "fixtures": 1,
@@ -89,7 +89,7 @@
    "v1.22.0": {
     "fixtures": 78,
     "transcripts": 60,
-    "answers": 55758
+    "answers": 55786
    }
   },
   "by_release_source": {
@@ -729,14 +729,14 @@
    },
    "recorded": {
     "first_recorded": "2026-10-15",
-    "last_changed": "2026-10-17"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 951151,
-   "sha256": "2d83936e0c8e69d1b46646d57727323bbf9449552e3439b9ae181e07b196a9d5",
-   "answers": 651,
+   "bytes": 984073,
+   "sha256": "669e5796ba7266e18e535be2ce94d0abf6259912143da6d5f4d36e19a6fe739d",
+   "answers": 679,
    "levels": {
     "full": 148,
-    "part": 503
+    "part": 531
    },
    "replayed_over": [
     "gRPC"
