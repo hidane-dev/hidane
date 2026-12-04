@@ -2091,12 +2091,88 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(set_aside(refused("maximum entity size is 1048576 bytes"), refused("entity is too big")), (True, ["D133"]))
         self.assertEqual(set_aside(refused("Too many indexed properties"), answer({"mutationResults": [{"version": "1"}]})),
                          (True, ["D133"]))
+        # No count of filters in production, and `-0.0` and `0.0` two values of an `in` (D107); an
+        # index of `__kind__` asked for (D122).
+        self.assertEqual(set_aside(refused("The query may not have more than 100 filters + sort orders + ancestor total. …"),
+                                   answer({"batch": {"entityResultType": "FULL"}})), (True, ["D107"]))
+        self.assertEqual(set_aside(answer({"batch": {"entityResultType": "FULL"}}), refused(
+            "Too many disjunctions after normalization. Result had 33 disjunctions which is more than the maximum of 30")),
+                         (True, ["D107"]))
+        self.assertEqual(set_aside(refused("Only ascending order on __key__ supported"), answer({"error": {
+            "code": 400, "status": "FAILED_PRECONDITION",
+            "message": "no matching index found. recommended index is:\n- kind: __kind__\n  properties:\n  - name: e0\n"}}, 400)),
+                         (True, ["D122"]))
+        self.assertEqual(set_aside(refused("ancestor queries on __kind__ not allowed"),
+                                   answer({"batch": {"entityResultType": "FULL"}})), (True, ["D122"]))
+        self.assertEqual(set_aside(refused("Projections are not supported for the kind: __kind__"), answer({"error": {
+            "code": 400, "status": "FAILED_PRECONDITION",
+            "message": "no matching index found. recommended index is:\n- kind: __kind__\n  properties:\n  - name: e0\n"}}, 400)),
+                         (True, ["D122"]))
+        # Production's statistics, which a query of no kind finds, and `__kind__` lists (D121).
+        statistics = [{"entity": {"key": {"path": [{"kind": "__Stat_Total__", "name": "total_entity_usage"}]}}},
+                      {"entity": {"key": {"path": [{"kind": "__kind__", "name": "__Stat_Kind__"}]}}},
+                      {"entity": {"key": {"path": [{"kind": "__kind__", "name": "__Stat_Kind__"},
+                                                   {"kind": "__property__", "name": "count"}]}}}]
+        self.assertEqual(set_aside(answer({"batch": {"entityResults": [{"entity": {"key": key}}]}}),
+                                   answer({"batch": {"entityResults": [{"entity": {"key": key}}] + statistics}})), (True, ["D121"]))
+        self.assertEqual(set_aside(answer({"batch": {"entityResultType": "KEY_ONLY"}}),
+                                   answer({"batch": {"entityResultType": "KEY_ONLY", "entityResults": statistics}})),
+                         (True, ["D121"]))
+        self.assertEqual(set_aside(answer({"batch": {"entityResults": statistics[:1]}}), answer({"batch": {"entityResults": []}})),
+                         (False, []))
+        # The default namespace `__namespace__` lists for them alone, given that it holds them.
+        default = {"batch": {"entityResults": [{"entity": {"key": {"path": [{"kind": "__namespace__", "id": "1"}]}}}]}}
+        known = set()
+        self.assertEqual(datastore.without_statistics(answer({"batch": {}}), answer(default), known, {"": 3})["body"],
+                         {"batch": {}})
+        self.assertEqual((known, datastore.without_statistics(answer({"batch": {}}), answer(default), set(), {"ns": 3})),
+                         ({"D121"}, answer(default)))
         # What the exceptions do not record stays: another entity, another error, the same answer.
         self.assertEqual(set_aside(answer({"found": [{"entity": {"key": key}}]}), answer({"found": [{"entity": {"key": other}}]})),
                          (False, []))
         self.assertEqual(set_aside(answer({"error": {"code": 500, "status": "UNKNOWN"}}, 500),
                                    answer({"error": {"code": 400, "status": "INVALID_ARGUMENT", "message": "x"}}, 400)), (False, []))
         self.assertEqual(set_aside(answer({"commitTime": "<time>"}), answer({"commitTime": "t"})), (True, []))
+
+    def test_an_aggregation_of_no_kind_counts_production_statistics(self):
+        def counted(request, theirs, ours, statistics):
+            known = set()
+            answer = datastore.counted(request, {"body": theirs}, {"body": ours}, statistics, known)
+            return answer["body"], sorted(known)
+
+        def counts(**values):
+            return {"batch": {"aggregationResults": [{"aggregateProperties": {
+                alias: {"integerValue": str(n)} for alias, n in values.items()}}]}}
+
+        of_no_kind = {"aggregationQuery": {"aggregations": [{"count": {}}, {"count": {"upTo": "3"}, "alias": "u"}]}}
+        # The namespace's three entities of statistics in a count, and up to the count's limit.
+        self.assertEqual(counted(of_no_kind, counts(property_1=401, u=1), counts(property_1=404, u=3), {"": 3}),
+                         (counts(property_1=401, u=1), ["D121"]))
+        # A GQL aggregation, the query read from production's answer, in a namespace of its own.
+        gql = {"gqlQuery": {"queryString": "SELECT COUNT(*)"}, "partitionId": {"namespaceId": "ns"}}
+        production = {**counts(property_1=2), "query": {"nestedQuery": {}, "aggregations": [{"count": {}}]}}
+        self.assertEqual(counted(gql, counts(property_1=0), production, {"ns": 2}),
+                         ({**counts(property_1=0), "query": production["query"]}, ["D121"]))
+        # Not of a kind's, nor of a namespace without statistics, nor by another number.
+        of_a_kind = {"aggregationQuery": {"nestedQuery": {"kind": [{"name": "K"}]}, "aggregations": [{"count": {}}]}}
+        self.assertEqual(counted(of_a_kind, counts(property_1=1), counts(property_1=4), {"": 3}), (counts(property_1=4), []))
+        self.assertEqual(counted(of_no_kind, counts(property_1=1), counts(property_1=4), {"ns": 3}), (counts(property_1=4), []))
+        self.assertEqual(counted(of_no_kind, counts(property_1=1), counts(property_1=3), {"": 3}), (counts(property_1=3), []))
+
+    def test_a_case_that_sends_what_production_did_not_hand_out_is_not_sent(self):
+        empty = {"status": 200, "contentType": "application/json", "body": json.dumps({"batch": {}})}
+        path = Path(self.dir.name) / "datastore.json"
+        path.write_text(json.dumps({"mode": "datastore-mode", "cases": [
+            {"name": "a cursor of another database's", "method": "POST", "path": "/v1/projects/{project}:runQuery",
+             "body": {"databaseId": "other", "query": {"kind": [{"name": "K"}]}}, "defines": {"c": "batch.endCursor"},
+             "outcome": empty},
+            {"name": "from that cursor", "method": "POST", "path": "/v1/projects/{project}:runQuery",
+             "body": {"query": {"kind": [{"name": "K"}], "startCursor": "<c>"}}, "outcome": empty}]}))
+        production = replay.Production(self.base, PROJECT, "a-token", 100)
+        production.datastore = datastore.Database(production, "ds", self.base)
+        result = replay.replay(production, str(path))
+        self.assertEqual((result["sent"], result["skipped"]),
+                         (0, {"another database's": 1, "what production did not hand out": 1}))
 
     def test_the_database_is_taken_out_of_production_messages(self):
         answer = {"error": {"message": 'no entity to update: app: "p"\npath <\n  Element {\n    type: "T"\n  }\n>\n'
