@@ -204,6 +204,25 @@ ALONE = [
         {"upsert": {"key": key("K", n + 1)}} for n in range(501)]}),
     ("500 mutations", "commit", {"mode": "NON_TRANSACTIONAL", "mutations": [
         {"upsert": {"key": key("K", n + 1)}} for n in range(500)]}),
+] + [
+    # A key's database: its ID's text is checked before the request's database is compared, and
+    # before the key's namespace and path; in a key value too.
+    (f"{name}, {what}", verb, body)
+    for what, k in [("an illegal database", key("K", "a", database="Bad!")),
+                    ("the default database's name", key("K", "a", database="(default)")),
+                    ("a database of 101 characters", key("K", "a", database="d" * 101)),
+                    ("an illegal database and namespace", key("K", "a", ns="Bad!", database="Bad?")),
+                    ("an illegal database and an empty path", {"partitionId": {"databaseId": "Bad!"}, "path": []}),
+                    ("an invalid project and an illegal database", key("K", "a", project="Bad", database="Bad!")),
+                    ("another database", key("K", "a", database="other"))]
+    for name, verb, body in [
+        ("an upsert of a key", "commit", {"mode": "NON_TRANSACTIONAL", "mutations": [{"upsert": {"key": k}}]}),
+        ("a delete of a key", "commit", {"mode": "NON_TRANSACTIONAL", "mutations": [{"delete": k}]}),
+        ("a key value", "commit", {"mode": "NON_TRANSACTIONAL", "mutations": [{"upsert": {
+            "key": key("K", "a"), "properties": {"v": {"keyValue": k}}}}]}),
+        ("a lookup of a key", "lookup", {"keys": [k]}),
+        ("an ID allocated for a key", "allocateIds", {"keys": [{**k, "path": [{"kind": "K"}]} if k["path"] else k]}),
+    ]
 ]
 
 # Values of their own, each the only property of an upsert: vectors, decimals, object IDs, users,
