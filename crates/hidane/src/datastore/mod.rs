@@ -604,6 +604,121 @@ enum Op {
     Upsert,
 }
 
+/// What a mutation is to the rules of [`check_same_entity`].
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Kind {
+    Insert,
+    Update,
+    Upsert,
+    Delete,
+}
+
+impl Kind {
+    fn name(self) -> &'static str {
+        match self {
+            Kind::Insert => "insert",
+            Kind::Update => "update",
+            Kind::Upsert => "upsert",
+            Kind::Delete => "delete",
+        }
+    }
+}
+
+/// The mutations so far of one entity, collapsed into one.
+struct Collapsed {
+    /// What the first mutation was.
+    first: Kind,
+    /// What the mutations so far are.
+    now: Kind,
+    /// The first mutation's version precondition: its base version, or its update time in
+    /// microseconds.
+    base: Option<i64>,
+}
+
+/// The official emulator's rules for a transaction's commit that writes one entity more than
+/// once (`tools/oracle/datastore_commit_checks.py`), those of a commit of Firestore's
+/// (`firestore::writes::check_sequences`) with base versions, checked before any mutation is
+/// applied. A later mutation's base version must be the first's version precondition
+/// ("Mutations for the same entity must have the same base version."); an insert cannot follow
+/// anything but a delete, nor an update a delete; a later update time must be the first's
+/// precondition too. What follows is checked against the mutations so far collapsed into one:
+/// anything then a delete is a delete, else an insert or an update when the first was one, else
+/// an upsert. Keys are compared as stored: an empty partition is the request's.
+fn check_same_entity(
+    mutations: &[hidane_proto::google::datastore::v1::Mutation],
+    checked: &[Checked],
+) -> Result<(), Status> {
+    let mut entities: HashMap<Located, Collapsed> = HashMap::new();
+    for (mutation, checked) in mutations.iter().zip(checked) {
+        let (kind, located, late) = match checked {
+            Checked::Write { op, key, late, .. } => {
+                let Some(located) = key.complete() else {
+                    continue;
+                };
+                let kind = match op {
+                    Op::Insert => Kind::Insert,
+                    Op::Update => Kind::Update,
+                    Op::Upsert => Kind::Upsert,
+                };
+                (kind, located, late)
+            }
+            Checked::Delete(located, late) => (Kind::Delete, located.clone(), late),
+        };
+        let version = late.required;
+        let Some(collapsed) = entities.get_mut(&located) else {
+            entities.insert(
+                located,
+                Collapsed {
+                    first: kind,
+                    now: kind,
+                    base: version,
+                },
+            );
+            continue;
+        };
+        let by_base_version = matches!(
+            mutation.conflict_detection_strategy,
+            Some(mutation::ConflictDetectionStrategy::BaseVersion(_))
+        );
+        if by_base_version && collapsed.base != version {
+            return Err(Status::invalid_argument(
+                "Mutations for the same entity must have the same base version.",
+            ));
+        }
+        let deleted = collapsed.now == Kind::Delete;
+        let refused = match kind {
+            Kind::Insert => !deleted,
+            Kind::Update => deleted,
+            Kind::Upsert | Kind::Delete => false,
+        };
+        if refused {
+            return Err(Status::invalid_argument(format!(
+                "Cannot {} then {} an entity in the same request.",
+                collapsed.now.name(),
+                kind.name()
+            )));
+        }
+        if let Some(version) = version
+            && collapsed.base != Some(version)
+        {
+            let base = collapsed.base.map_or_else(
+                || "null".to_owned(),
+                |base| format!("ExactVersion[exactBaseVersion={base}]"),
+            );
+            return Err(Status::invalid_argument(format!(
+                "Cannot collapse mutations with different version preconditions ({base} and \
+                 ExactVersion[exactBaseVersion={version}])"
+            )));
+        }
+        collapsed.now = match (kind, collapsed.first) {
+            (Kind::Delete, _) => Kind::Delete,
+            (_, first @ (Kind::Insert | Kind::Update)) => first,
+            _ => Kind::Upsert,
+        };
+    }
+    Ok(())
+}
+
 #[tonic::async_trait]
 impl Datastore for DatastoreService {
     async fn lookup(
@@ -752,6 +867,11 @@ impl Datastore for DatastoreService {
         // Each mutation's operation, key, properties, partition and mask, in order; what
         // `Late` keeps comes once they all are read.
         let mut checked = Vec::with_capacity(req.mutations.len());
+        // The complete keys as the mutations write them, partition and all, which a
+        // non-transactional commit's check of mutations affecting one entity compares: to the
+        // official emulator, a key with an empty `partitionId` and the same key without one are
+        // two entities, the default namespace named or not one.
+        let mut written = Vec::with_capacity(req.mutations.len());
         for mutation in &req.mutations {
             let (key, write) = match &mutation.operation {
                 None => return Err(Status::invalid_argument("Mutation is missing operation.")),
@@ -791,6 +911,9 @@ impl Datastore for DatastoreService {
                 values::check_paths(paths)?;
             }
             let late = Late::of(mutation, write.map(|(_, p)| (&checked_key, p)));
+            if write.is_none() || checked_key.complete().is_some() {
+                written.push(prost::Message::encode_to_vec(key));
+            }
             checked.push(match write {
                 None => Checked::Delete(checked_key.complete().expect("checked complete"), late),
                 Some((op, properties)) => {
@@ -815,7 +938,7 @@ impl Datastore for DatastoreService {
             .collect();
         if matches!(how, Commit::NonTransactional) {
             let mut seen = HashSet::new();
-            if !complete.iter().all(|located| seen.insert(located)) {
+            if !written.iter().all(|key| seen.insert(key)) {
                 return Err(Status::invalid_argument(
                     "A non-transactional commit may not contain multiple mutations affecting the same entity.",
                 ));
@@ -823,6 +946,11 @@ impl Datastore for DatastoreService {
         }
         if let Commit::Transactional(t) = &how {
             self.state.transactions.check_commit(&name, t, any)?;
+            if let Err(status) = check_same_entity(&req.mutations, &checked) {
+                // A commit refused so ends its transaction, as one whose mutations fail does.
+                let _ = self.state.transactions.rollback(&name, t);
+                return Err(status);
+            }
         }
         let targets: Vec<_> = complete.iter().map(keys::lock_path).collect();
         let owner = match how {

@@ -444,7 +444,9 @@ async fn commit_checks_come_in_the_official_emulators_order() {
                 .as_str()
                 .unwrap()
                 .replace("{project}", &project);
-            let body = expand(&step["body"].to_string()).replace("{tx}", &transaction);
+            let body = expand(&step["body"].to_string())
+                .replace("{tx}", &transaction)
+                .replace("{project}", &project);
             let answer = send(addr, "POST", &path, Some(&body), Some("application/json")).await;
             if path.ends_with(":beginTransaction") {
                 let begun: Json = serde_json::from_str(&answer.body).unwrap();
