@@ -289,9 +289,28 @@ fn partition_name(project: &str, database: &str) -> String {
     }
 }
 
+/// The text of `key`'s project ([`check_value_project`]), then of its database: as a namespace's
+/// ([`namespace_ok`]; `(default)` is not one), which the official emulator checks of every key
+/// before its namespace and path, and before it compares its database with the request's.
+pub fn check_partition_text(key: &Key) -> Result<(), Status> {
+    check_value_project(key)?;
+    let database = key
+        .partition_id
+        .as_ref()
+        .map_or("", |p| p.database_id.as_str());
+    if namespace_ok(database) {
+        return Ok(());
+    }
+    Err(Status::invalid_argument(format!(
+        "Illegal string \"{database}\" in database id."
+    )))
+}
+
 /// Whether `key` is in the request's database: a key that names a project or a database names
-/// both of the request's (an empty project is not the request's).
+/// both of the request's (an empty project is not the request's), its text checked first
+/// ([`check_partition_text`]).
 pub fn check_partition(key: &Key, database: &Database) -> Result<(), Status> {
+    check_partition_text(key)?;
     let Some(partition) = &key.partition_id else {
         return Ok(());
     };
@@ -308,8 +327,10 @@ pub fn check_partition(key: &Key, database: &Database) -> Result<(), Status> {
     Ok(())
 }
 
-/// Checks `key` but its partition's project and database: its namespace, then its path.
+/// Checks `key` but whether its partition is the request's: the text of its project and database
+/// ([`check_partition_text`]), its namespace, then its path.
 pub fn check_unpartitioned(key: &Key, rules: Rules, last: Last) -> Result<Checked, Status> {
+    check_partition_text(key)?;
     let namespace = key
         .partition_id
         .as_ref()

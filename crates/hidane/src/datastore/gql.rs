@@ -1547,47 +1547,58 @@ impl<'a> Parser<'a> {
         }
     }
 
-    /// `KEY(`'s partition: `PROJECT('…')` then `NAMESPACE('…')`, each with its `,`, when they
-    /// come; neither, the request's namespace.
+    /// `KEY(`'s partition: its dimensions, each a name and `(` with its `,`: `PROJECT('…')`
+    /// before `NAMESPACE('…')`, and `DATABASE('…')` anywhere, each at most once; another name is
+    /// refused as written, before what it holds is read. Without any, the request's namespace.
     fn key(&mut self) -> Result<Key, Status> {
         let mut partition = PartitionId::default();
-        let (mut project, mut namespace) = (false, false);
+        let (mut project, mut namespace, mut database) = (false, false, false);
         loop {
-            let function = match &self.peek()?.kind {
-                Kind::Name => self.peek()?.text.to_ascii_lowercase(),
-                _ => break,
-            };
-            if !matches!(function.as_str(), "project" | "namespace")
-                || !matches!(self.look(1)?.kind, Kind::Punct("("))
-            {
+            if self.peek()?.kind != Kind::Name || !matches!(self.look(1)?.kind, Kind::Punct("(")) {
                 break;
             }
-            self.next()?;
-            if function == "project" {
-                if project {
-                    return Err(invalid("A key may have at most one project."));
+            let written = self.peek()?.text.clone();
+            let function = written.to_ascii_lowercase();
+            match function.as_str() {
+                "project" => {
+                    if project {
+                        return Err(invalid("A key may have at most one project."));
+                    }
+                    if namespace {
+                        return Err(invalid("A key's project must precede its namespace."));
+                    }
+                    project = true;
                 }
-                if namespace {
-                    return Err(invalid("A key's project must precede its namespace."));
+                "namespace" => {
+                    if namespace {
+                        return Err(invalid("A key may have at most one namespace."));
+                    }
+                    namespace = true;
                 }
-                project = true;
-            } else {
-                if namespace {
-                    return Err(invalid("A key may have at most one namespace."));
+                "database" => {
+                    if database {
+                        return Err(invalid("A key may have at most one database."));
+                    }
+                    database = true;
                 }
-                namespace = true;
+                _ => {
+                    return Err(invalid(format!(
+                        "Unknown partition dimension \"{written}\"."
+                    )));
+                }
             }
+            self.next()?;
             self.next()?;
             let text = self.string()?;
             self.punct(")", &["\")\""])?;
             self.punct(",", &["\",\""])?;
-            if function == "project" {
-                partition.project_id = text;
-            } else {
-                partition.namespace_id = text;
+            match function.as_str() {
+                "project" => partition.project_id = text,
+                "namespace" => partition.namespace_id = text,
+                _ => partition.database_id = text,
             }
         }
-        if !project && !namespace {
+        if !project && !namespace && !database {
             partition.namespace_id = self.namespace.to_owned();
         }
         let mut path = Vec::new();
@@ -1635,8 +1646,10 @@ fn bad_project(value: &Value) -> bool {
     }
 }
 
-/// Checks the keys of `filter`'s operands in the order they came, each as an operand's is: its
-/// project, then its namespace and path.
+/// Checks `filter`'s property filters in the order they came, each as a query's checks read one
+/// ([`super::checks::entity_shape`]: an unindexed or a list operand is refused before the keys of
+/// a filter after it), and the keys of its operand as an operand's are: its project, then its
+/// database, namespace and path.
 fn check_keys(filter: Option<&Filter>) -> Result<(), Status> {
     fn value_keys(value: &Value) -> Result<(), Status> {
         match &value.value_type {
@@ -1660,6 +1673,10 @@ fn check_keys(filter: Option<&Filter>) -> Result<(), Status> {
             }
         }
         Some(FilterType::PropertyFilter(property)) => {
+            // Each filter's operand as a query's checks read it, its keys with it.
+            if let Some(filter) = filter {
+                super::checks::entity_shape(filter)?;
+            }
             if let Some(value) = &property.value {
                 value_keys(value)?;
             }
@@ -1998,8 +2015,8 @@ pub fn read(gql: &GqlQuery, namespace: &str, expect: Expect) -> Result<Read, Sta
                 return Err(Status::unknown(""));
             }
         }
-        // An entity query tells of an unused positional binding, then of its keys, in the
-        // order they came, then of a refusal.
+        // An entity query tells of an unused positional binding, then of its filters' operands
+        // and keys, in the order they came, then of a refusal.
         Read::Entities(query) => {
             if let Some(unused) = parser.bindings.used.iter().position(|used| !used) {
                 return Err(invalid(format!(

@@ -310,6 +310,27 @@ fn normalized_filters(query: &Query) -> Vec<PropertyFilter> {
         .collect()
 }
 
+/// The property filters among `all` as written, in order, an `IN` an equality for each value
+/// (as [`normalized`] reads one): as the queries of kinds and namespaces walk them.
+fn written_filters(all: &[(&Filter, bool)]) -> Vec<PropertyFilter> {
+    properties(all)
+        .flat_map(
+            |(property, _)| match (operator(property), value(property)) {
+                (Some(Operator::In), Some(ValueType::ArrayValue(array))) => array
+                    .values
+                    .iter()
+                    .map(|v| PropertyFilter {
+                        property: property.property.clone(),
+                        op: Operator::Equal as i32,
+                        value: Some(v.clone()),
+                    })
+                    .collect(),
+                _ => vec![property.clone()],
+            },
+        )
+        .collect()
+}
+
 /// The property filters among `all`, in order.
 fn properties<'a>(all: &[(&'a Filter, bool)]) -> impl Iterator<Item = (&'a PropertyFilter, bool)> {
     all.iter()
@@ -660,7 +681,7 @@ fn ancestors_alone(all: &[(&Filter, bool)]) -> Result<(), Status> {
 }
 
 /// A filter's own parts, as `RunQuery` checks them first.
-fn entity_shape(filter: &Filter) -> Result<(), Status> {
+pub(super) fn entity_shape(filter: &Filter) -> Result<(), Status> {
     match &filter.filter_type {
         None => Err(invalid("a filter must have exactly one of its fields set")),
         Some(FilterType::CompositeFilter(composite)) => {
@@ -908,7 +929,14 @@ fn entity_late(
         return Err(invalid(KINDLESS_ORDER));
     }
     projection(query)?;
-    for filter in &normalized_filters(query) {
+    // The queries of kinds and namespaces walk their filters as written, the others in
+    // disjunctive normal form (`tools/oracle/datastore_checks.py`).
+    let walked = if of_metadata {
+        written_filters(all)
+    } else {
+        normalized_filters(query)
+    };
+    for filter in &walked {
         if operator(filter) == Some(Operator::HasAncestor) {
             continue;
         }
@@ -1251,6 +1279,11 @@ fn aggregation_late(
             )));
         }
         if name(filter) == "__key__" {
+            for operand in operands(filter) {
+                if let ValueType::KeyValue(key) = operand {
+                    super::values::aggregation_database(key)?;
+                }
+            }
             key_operands(filter, namespace, database)?;
         }
         projected_equality(query, filter)?;
