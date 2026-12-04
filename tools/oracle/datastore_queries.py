@@ -410,6 +410,54 @@ for which in ("startCursor", "endCursor"):
                     ("__namespace__ under an ancestor", {"kind": kind("__namespace__"),
                                                          "filter": pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("P", "p1"), ns=XD)})})]:
         xc(f"{which} of D 'distinct on b' in {name}", dict(q, **{which: "<xd distinct on b>"}), ns=XD)
+# Which rows a cursor that errs at the rows it meets is compared with: those under the query's
+# ancestor, or of its kind whatever the rest of the filter.
+for source, target in (("t", "b descending, a"), ("b descending", "b, a")):
+    for name, f in [("under an ancestor not there", pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "none"), ns=XD)})),
+                    ("under d1", pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "d1"), ns=XD)})),
+                    ("under d2", pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "d2"), ns=XD)})),
+                    ("under d3", pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "d3"), ns=XD)})),
+                    ("under d2, in an AND", AND(pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "d2"), ns=XD)}))),
+                    ("b = 99", pf("b", "EQUAL", I(99))), ("b = 1", pf("b", "EQUAL", I(1))),
+                    ("the key = D/none", pf("__key__", "EQUAL", {"keyValue": key(("D", "none"), ns=XD)})),
+                    ("the key = d2", pf("__key__", "EQUAL", {"keyValue": key(("D", "d2"), ns=XD)}))]:
+        for which in ("startCursor", "endCursor"):
+            xc(f"{which} of D '{source}' in '{target}', {name}",
+               {"kind": D, "filter": f, "order": TARGETS_D[target], which: f"<xd {source}>"}, ns=XD)
+# The rows that err: d3 (b 2) for the first, d4 (b null) for the second.
+for source, target, filters in (
+        ("b descending", "b, a", [("b < 2", pf("b", "LESS_THAN", I(2))), ("b > 1", pf("b", "GREATER_THAN", I(1))),
+                                  ("b in [1, 99]", pf("b", "IN", ARR(I(1), I(99)))), ("b in [2, 99]", pf("b", "IN", ARR(I(2), I(99)))),
+                                  ("b != 2", pf("b", "NOT_EQUAL", I(2))), ("b != 1", pf("b", "NOT_EQUAL", I(1))),
+                                  ("b not in [1]", pf("b", "NOT_IN", ARR(I(1)))),
+                                  ("c = 5", pf("c", "EQUAL", I(5))), ("c = 6", pf("c", "EQUAL", I(6))),
+                                  ("a = 1", pf("a", "EQUAL", I(1))), ("a = 2", pf("a", "EQUAL", I(2))),
+                                  ("b = 1 or b = 99", OR(pf("b", "EQUAL", I(1)), pf("b", "EQUAL", I(99)))),
+                                  ("b = 1 or b = 2", OR(pf("b", "EQUAL", I(1)), pf("b", "EQUAL", I(2)))),
+                                  ("b > 1 and c = 5", AND(pf("b", "GREATER_THAN", I(1)), pf("c", "EQUAL", I(5))))]),
+        ("t", "b descending, a", [("b = null", pf("b", "EQUAL", NULL)), ("under d4", pf("__key__", "HAS_ANCESTOR", {"keyValue": key(("D", "d4"), ns=XD)})),
+                                  ("a = 3", pf("a", "EQUAL", I(3))), ("b < 2", pf("b", "LESS_THAN", I(2))),
+                                  ("b > 1", pf("b", "GREATER_THAN", I(1))), ("the key > d3", pf("__key__", "GREATER_THAN", {"keyValue": key(("D", "d3"), ns=XD)}))])):
+    for name, f in filters:
+        for which in ("startCursor", "endCursor"):
+            xc(f"{which} of D '{source}' in '{target}', {name}",
+               {"kind": D, "filter": f, "order": TARGETS_D[target], which: f"<xd {source}>"}, ns=XD)
+# Which checks of a cursor a filter that bounds a property to nothing comes before.
+for source, q in {"a then b": {"kind": D, "order": [asc("a"), asc("b")], "limit": 1},
+                  "DP by b": {"kind": kind("DP"), "order": [asc("b")], "limit": 1},
+                  "the key = d2": {"kind": D, "filter": pf("__key__", "EQUAL", {"keyValue": key(("D", "d2"), ns=XD)})}}.items():
+    xc(f"cursor source D: {source}", q, defines={f"xd {source}": "batch.endCursor"}, ns=XD)
+for source in ("a then b", "DP by b", "the key = d2"):
+    for name, f in [("b < null", pf("b", "LESS_THAN", NULL)), ("b > 5", pf("b", "GREATER_THAN", I(5))),
+                    ("b > 2 and b < 1", AND(pf("b", "GREATER_THAN", I(2)), pf("b", "LESS_THAN", I(1)))),
+                    ("b >= 1 and b < 1", AND(pf("b", "GREATER_THAN_OR_EQUAL", I(1)), pf("b", "LESS_THAN", I(1)))),
+                    ("b < null or c > 1", OR(pf("b", "LESS_THAN", NULL), pf("c", "GREATER_THAN", I(1)))),
+                    ("b < null or c < null", OR(pf("b", "LESS_THAN", NULL), pf("c", "LESS_THAN", NULL))),
+                    ("the key < d1 and > d4", AND(pf("__key__", "LESS_THAN", {"keyValue": key(("D", "d1"), ns=XD)}),
+                                                  pf("__key__", "GREATER_THAN", {"keyValue": key(("D", "d4"), ns=XD)}))),
+                    ("b = 1 and b = 2", AND(pf("b", "EQUAL", I(1)), pf("b", "EQUAL", I(2))))]:
+        for which in ("startCursor", "endCursor"):
+            xc(f"{which} of D '{source}' in {name}", {"kind": D, "filter": f, which: f"<xd {source}>"}, ns=XD)
 for which in ("startCursor", "endCursor"):
     xc(f"{which} of D 't descending' in 'key', b compared", {"kind": D, "order": [asc("__key__")],
        "filter": pf("b", "LESS_THAN", B(True)), which: "<xd t descending>"}, ns=XD)

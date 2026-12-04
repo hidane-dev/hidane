@@ -1040,10 +1040,9 @@ pub fn aggregation_query(
     }
     let all = filters(query.filter.as_ref());
     let mut ancestors = Vec::new();
-    for (filter, _) in &all {
-        nested_shape(filter, &mut ancestors)?;
+    if let Some(filter) = &query.filter {
+        shaped(filter, &mut ancestors)?;
     }
-    ancestors_alone(&all)?;
     cursors(query)?;
     read_time?;
     disjunctions(query)?;
@@ -1055,6 +1054,19 @@ pub fn aggregation_query(
         None,
         aggregation_late(aggregation, query, namespace, database, &all).err(),
     ))
+}
+
+/// The shapes of an aggregation's `filter` and of the filters in it, in turn ([`nested_shape`]):
+/// a disjunction of ancestors alone fails once its own are read, before the filters after it
+/// ([`ancestors_alone`], `tools/oracle/datastore_checks.py`).
+fn shaped<'a>(filter: &'a Filter, ancestors: &mut Vec<&'a Value>) -> Result<(), Status> {
+    nested_shape(filter, ancestors)?;
+    if let Some(FilterType::CompositeFilter(composite)) = &filter.filter_type {
+        for child in &composite.filters {
+            shaped(child, ancestors)?;
+        }
+    }
+    ancestors_alone(&[(filter, false)])
 }
 
 /// A filter of an aggregation's query, as its first checks see it.
