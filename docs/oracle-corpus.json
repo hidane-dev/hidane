@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:74d3293cb3c6b5397dcc1a284b6b95233c343f8bf7776031bfe6393e2e2d2062",
+ "digest": "sha256:d1ab65b8865e54fbc7957c47de01b24f3a898fed77d8f3908b7ff0bce6988ec7",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -17,10 +17,10 @@
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55325,
-  "bytes": 39661533,
+  "answers": 55460,
+  "bytes": 39827107,
   "levels": {
-   "full": 43969,
+   "full": 44104,
    "reasons": 4344,
    "part": 1517,
    "status": 5197,
@@ -82,14 +82,14 @@
    "datastore": {
     "fixtures": 13,
     "transcripts": 18,
-    "answers": 19175
+    "answers": 19310
    }
   },
   "by_release": {
    "v1.22.0": {
     "fixtures": 78,
     "transcripts": 60,
-    "answers": 55325
+    "answers": 55460
    }
   },
   "by_release_source": {
@@ -2637,13 +2637,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-17",
-    "last_changed": "2026-11-14"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 6775040,
-   "sha256": "b7779e8aec7737a664af2291bd8822a190dfd411279ee77090cfe9cdc24380eb",
-   "answers": 10651,
+   "bytes": 6780244,
+   "sha256": "008509d8ed229e04395e20d3b65de6e775c1abac79f53dfd9e5b0676e6859a6b",
+   "answers": 10659,
    "levels": {
-    "full": 10651
+    "full": 10659
    },
    "replayed_over": [
     "REST"
@@ -3044,13 +3044,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-17",
-    "last_changed": "2026-11-14"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 2953351,
-   "sha256": "9a37fb39e961772d24b0ebfcb10abcc643708ca7419e39173bcb9cc863331783",
-   "answers": 773,
+   "bytes": 3113721,
+   "sha256": "19f35a8304b98a466b5671ff9ace0ab24d8a850b0651f19d3adadebb31511b1b",
+   "answers": 900,
    "levels": {
-    "full": 773
+    "full": 900
    },
    "replayed_over": [
     "REST"

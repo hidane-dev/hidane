@@ -27809,6 +27809,7061 @@
    }
   },
   {
+   "name": "startCursor of D 't' in 'b descending, a', under an ancestor not there",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under an ancestor not there",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', under d1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d1"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under d1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d1"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', under d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', under d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d3\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"2\"\n          },\n          \"b\": {\n            \"integerValue\": \"2\"\n          },\n          \"c\": {\n            \"integerValue\": \"6\"\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', under d2, in an AND",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "HAS_ANCESTOR",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d2"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under d2, in an AND",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "HAS_ANCESTOR",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d2"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "99"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "99"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', b = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', b = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', the key = D/none",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', the key = D/none",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', the key = d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', the key = d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', under an ancestor not there",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', under an ancestor not there",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', under d1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d1"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', under d1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d1"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', under d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', under d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', under d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', under d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', under d2, in an AND",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "HAS_ANCESTOR",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d2"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', under d2, in an AND",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "HAS_ANCESTOR",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d2"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "99"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "99"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', the key = D/none",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', the key = D/none",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "none"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', the key = d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', the key = d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b < 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b < 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b in [1, 99]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "1"
+          },
+          {
+           "integerValue": "99"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b in [1, 99]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "1"
+          },
+          {
+           "integerValue": "99"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b in [2, 99]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "2"
+          },
+          {
+           "integerValue": "99"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b in [2, 99]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "2"
+          },
+          {
+           "integerValue": "99"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b != 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_EQUAL",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b != 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_EQUAL",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b != 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b != 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b not in [1]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "1"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b not in [1]",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "NOT_IN",
+       "value": {
+        "arrayValue": {
+         "values": [
+          {
+           "integerValue": "1"
+          }
+         ]
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', c = 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "c"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', c = 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "c"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', c = 6",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "c"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "6"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', c = 6",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "c"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "6"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', a = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', a = 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', a = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', a = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b = 1 or b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "99"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b = 1 or b = 99",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "99"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b = 1 or b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b = 1 or b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'b descending' in 'b, a', b > 1 and c = 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "5"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'b descending' in 'b, a', b > 1 and c = 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "5"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd b descending>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', b = null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', b = null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "EQUAL",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', under d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d4"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', under d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "HAS_ANCESTOR",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d4"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', a = 3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "3"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', a = 3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "a"
+       },
+       "op": "EQUAL",
+       "value": {
+        "integerValue": "3"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', b < 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', b < 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "integerValue": "2"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', b > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', b > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "1"
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 't' in 'b descending, a', the key > d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "startCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 't' in 'b descending, a', the key > d3",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d3"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     },
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       },
+       "direction": "DESCENDING"
+      },
+      {
+       "property": {
+        "name": "a"
+       }
+      }
+     ],
+     "endCursor": "<xd t>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":500,\"status\":\"UNKNOWN\"}}"
+   }
+  },
+  {
+   "name": "cursor source D: a then b",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "order": [
+      {
+       "property": {
+        "name": "a"
+       }
+      },
+      {
+       "property": {
+        "name": "b"
+       }
+      }
+     ],
+     "limit": 1
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "defines": {
+    "xd a then b": "batch.endCursor"
+   },
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"MORE_RESULTS_AFTER_LIMIT\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "cursor source D: DP by b",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "DP"
+      }
+     ],
+     "order": [
+      {
+       "property": {
+        "name": "b"
+       }
+      }
+     ],
+     "limit": 1
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "defines": {
+    "xd DP by b": "batch.endCursor"
+   },
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"DP\",\n            \"name\": \"p1\"\n          }]\n        },\n        \"properties\": {\n          \"b\": {\n            \"integerValue\": \"5\"\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "cursor source D: the key = d2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "__key__"
+       },
+       "op": "EQUAL",
+       "value": {
+        "keyValue": {
+         "path": [
+          {
+           "kind": "D",
+           "name": "d2"
+          }
+         ],
+         "partitionId": {
+          "namespaceId": "xd"
+         }
+        }
+       }
+      }
+     }
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "defines": {
+    "xd the key = d2": "batch.endCursor"
+   },
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"cursor does not match query\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"cursor does not match query\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }, {\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d3\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"2\"\n          },\n          \"b\": {\n            \"integerValue\": \"2\"\n          },\n          \"c\": {\n            \"integerValue\": \"6\"\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'a then b' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"cursor does not match query\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'a then b' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd a then b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"cursor does not match query\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'DP by b' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "endCursor of D 'DP by b' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd DP by b>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": "{\"error\":{\"code\":400,\"message\":\"The query kind is D but cursor.postfix_position.key kind is DP.\",\"status\":\"INVALID_ARGUMENT\"}}"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "LESS_THAN",
+       "value": {
+        "nullValue": null
+       }
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b > 5",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "propertyFilter": {
+       "property": {
+        "name": "b"
+       },
+       "op": "GREATER_THAN",
+       "value": {
+        "integerValue": "5"
+       }
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b > 2 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b >= 1 and b < 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "GREATER_THAN_OR_EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b < null or c > 1",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"entityResults\": [{\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d2\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"1\"\n          },\n          \"b\": {\n            \"integerValue\": \"1\"\n          },\n          \"c\": {\n            \"integerValue\": \"5\"\n          },\n          \"t\": {\n            \"arrayValue\": {\n              \"values\": [{\n                \"integerValue\": \"4\"\n              }]\n            }\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }, {\n      \"entity\": {\n        \"key\": {\n          \"partitionId\": {\n            \"projectId\": \"{project}\",\n            \"namespaceId\": \"xd\"\n          },\n          \"path\": [{\n            \"kind\": \"D\",\n            \"name\": \"d3\"\n          }]\n        },\n        \"properties\": {\n          \"a\": {\n            \"integerValue\": \"2\"\n          },\n          \"b\": {\n            \"integerValue\": \"2\"\n          },\n          \"c\": {\n            \"integerValue\": \"6\"\n          }\n        }\n      },\n      \"cursor\": \"<cursor>\",\n      \"version\": \"<version>\",\n      \"updateTime\": \"<time>\",\n      \"createTime\": \"<time>\"\n    }],\n    \"endCursor\": \"<cursor>\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b < null or c < null",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "OR",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "c"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "nullValue": null
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in the key < d1 and > d4",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "LESS_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d1"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "__key__"
+          },
+          "op": "GREATER_THAN",
+          "value": {
+           "keyValue": {
+            "path": [
+             {
+              "kind": "D",
+              "name": "d4"
+             }
+            ],
+            "partitionId": {
+             "namespaceId": "xd"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "startCursor of D 'the key = d2' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "startCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
+   "name": "endCursor of D 'the key = d2' in b = 1 and b = 2",
+   "method": "POST",
+   "path": "/v1/projects/{project}:runQuery",
+   "headers": {
+    "Content-Type": "application/json"
+   },
+   "body": {
+    "query": {
+     "kind": [
+      {
+       "name": "D"
+      }
+     ],
+     "filter": {
+      "compositeFilter": {
+       "op": "AND",
+       "filters": [
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "1"
+          }
+         }
+        },
+        {
+         "propertyFilter": {
+          "property": {
+           "name": "b"
+          },
+          "op": "EQUAL",
+          "value": {
+           "integerValue": "2"
+          }
+         }
+        }
+       ]
+      }
+     },
+     "endCursor": "<xd the key = d2>"
+    },
+    "partitionId": {
+     "namespaceId": "xd"
+    }
+   },
+   "compare": "exact",
+   "outcome": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\n  \"batch\": {\n    \"entityResultType\": \"FULL\",\n    \"moreResults\": \"NO_MORE_RESULTS\",\n    \"snapshotVersion\": \"<version>\",\n    \"readTime\": \"<time>\"\n  }\n}\n"
+   }
+  },
+  {
    "name": "startCursor of D 't descending' in 'key', b compared",
    "method": "POST",
    "path": "/v1/projects/{project}:runQuery",
