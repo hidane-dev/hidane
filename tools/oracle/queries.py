@@ -449,6 +449,47 @@ case("an equality twice in an and", q("p", where_=AND(OR(AND(ff("a", "EQUAL", i(
 case("one array-contains twice", q("p", where_=AND(ff("tags", "ARRAY_CONTAINS", s("red")), ff("tags", "ARRAY_CONTAINS", s("red")))))
 case("one array-contains-any twice, its values in another order", q("p", where_=AND(ff("tags", "ARRAY_CONTAINS_ANY", arr(s("red"), s("blue"))), ff("tags", "ARRAY_CONTAINS_ANY", arr(s("blue"), s("red"))))))
 case("an array-contains and an or holding it", q("p", where_=AND(ff("tags", "ARRAY_CONTAINS", s("red")), OR(ff("tags", "ARRAY_CONTAINS", s("red")), ff("b", "EQUAL", s("x"))))))
+# Array-contains filters are counted over the filter as written, not normalized: a child the
+# same as one before it in its composite is left out (a composite's children compared as a set),
+# but a composite is not flattened into its parent first, so a filter nested once and given
+# again counts twice. An array-contains of null, NaN or an empty array is one filter on a field,
+# and so are such values of an array-contains-any.
+AC_RED = ff("tags", "ARRAY_CONTAINS", s("red"))
+for label, where in [
+    ("an or of an array-contains, and the array-contains", AND(OR(AC_RED), AC_RED)),
+    ("an array-contains, and an or of it", AND(AC_RED, OR(AC_RED))),
+    ("an and of an array-contains, and the array-contains", AND(AND(AC_RED), AC_RED)),
+    ("an and of an array-contains and an equality, and the array-contains", AND(AND(AC_RED, ff("b", "EQUAL", i(1))), AC_RED)),
+    ("two ands holding one array-contains", AND(AND(AC_RED, ff("b", "EQUAL", i(1))), AND(AC_RED, ff("c", "EQUAL", i(1))))),
+    ("an or of an or of an array-contains, and the array-contains", AND(OR(OR(AC_RED)), AC_RED)),
+    ("an or of an or of an array-contains, and an or of it", AND(OR(OR(AC_RED)), OR(AC_RED))),
+    ("an and of an array-contains, then an or of an equality, then the array-contains", AND(AND(AC_RED, ff("b", "EQUAL", i(1))), OR(ff("c", "EQUAL", i(1))), AC_RED)),
+    ("an array-contains twice around an and", AND(AC_RED, AND(ff("b", "EQUAL", i(1)), ff("c", "EQUAL", i(1))), AC_RED)),
+    ("two ors of one array-contains", AND(OR(AC_RED), OR(AC_RED))),
+    ("two ands of one array-contains", AND(AND(AC_RED), AND(AC_RED))),
+    ("two ors holding an array-contains, in other orders", AND(OR(AC_RED, ff("b", "EQUAL", i(1))), OR(ff("b", "EQUAL", i(1)), AC_RED))),
+    ("two ors holding an array-contains, one with a nested or", AND(OR(AC_RED, OR(ff("b", "EQUAL", i(1)))), OR(AC_RED, ff("b", "EQUAL", i(1))))),
+    ("an or of two ands, one holding an or of the array-contains", OR(AND(AC_RED, ff("b", "EQUAL", i(1))), AND(AC_RED, OR(AC_RED)))),
+    ("array-contains NaN, an inequality, then array-contains null", AND(ff("tags", "ARRAY_CONTAINS", NAN), ff("a", "GREATER_THAN", i(0)), ff("tags", "ARRAY_CONTAINS", NULL))),
+    ("array-contains null, then NaN", AND(ff("tags", "ARRAY_CONTAINS", NULL), ff("tags", "ARRAY_CONTAINS", NAN))),
+    ("array-contains an empty array, then NaN", AND(ff("tags", "ARRAY_CONTAINS", arr()), ff("tags", "ARRAY_CONTAINS", NAN))),
+    ("array-contains NaN, then null on another field", AND(ff("tags", "ARRAY_CONTAINS", NAN), ff("t2", "ARRAY_CONTAINS", NULL))),
+    ("array-contains NaN, then an array of null", AND(ff("tags", "ARRAY_CONTAINS", NAN), ff("tags", "ARRAY_CONTAINS", arr(NULL)))),
+    ("array-contains null, then an empty map", AND(ff("tags", "ARRAY_CONTAINS", NULL), ff("tags", "ARRAY_CONTAINS", {"mapValue": {}}))),
+    ("array-contains NaN, null, then 1", AND(ff("tags", "ARRAY_CONTAINS", NAN), ff("tags", "ARRAY_CONTAINS", NULL), ff("tags", "ARRAY_CONTAINS", i(1)))),
+    ("array-contains-any [NaN], then [null]", AND(ff("tags", "ARRAY_CONTAINS_ANY", arr(NAN)), ff("tags", "ARRAY_CONTAINS_ANY", arr(NULL)))),
+    ("array-contains-any [NaN, 1], then [null, 1]", AND(ff("tags", "ARRAY_CONTAINS_ANY", arr(NAN, i(1))), ff("tags", "ARRAY_CONTAINS_ANY", arr(NULL, i(1))))),
+    ("array-contains-any [NaN, null], then [null]", AND(ff("tags", "ARRAY_CONTAINS_ANY", arr(NAN, NULL)), ff("tags", "ARRAY_CONTAINS_ANY", arr(NULL)))),
+    ("array-contains-any [NaN, 1], then [1]", AND(ff("tags", "ARRAY_CONTAINS_ANY", arr(NAN, i(1))), ff("tags", "ARRAY_CONTAINS_ANY", arr(i(1))))),
+    ("array-contains NaN, then array-contains-any [null]", AND(ff("tags", "ARRAY_CONTAINS", NAN), ff("tags", "ARRAY_CONTAINS_ANY", arr(NULL)))),
+    ("two ors of array-contains NaN and null", AND(OR(ff("tags", "ARRAY_CONTAINS", NAN), ff("b", "EQUAL", i(1))), OR(ff("tags", "ARRAY_CONTAINS", NULL), ff("b", "EQUAL", i(1))))),
+]:
+    case(label, q("p", where_=where))
+# The count comes before the orders: two array-contains on the key, one nested, then an order
+# after the key.
+case("array-contains-any on the key nested and again, ordered by the key then a field", q("p", where_=AND(
+    AND(ff("__name__", "ARRAY_CONTAINS_ANY", arr(ref("p/p2"))), uf("missing", "IS_NOT_NAN")), OR(uf("b", "IS_NAN")),
+    ff("__name__", "ARRAY_CONTAINS_ANY", arr(ref("p/p2")))), order=[asc("__name__"), desc("tags")], limit=2))
 
 # --- equality on __name__ next to inequalities (#74) -----------------------------------------
 # Refused unless __name__ has an inequality too; checked after the other filter checks, and
