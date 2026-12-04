@@ -544,6 +544,22 @@ AGGREGATION_PARTS = {
     "an ancestor and a disjunction without it": {"filter": composite("AND", ANCESTOR, composite(
         "OR", ANCESTOR, pf("a", "EQUAL", ONE)))},
     "a disjunction of the same ancestor alone": {"filter": composite("OR", ANCESTOR, ANCESTOR)},
+    # Where a disjunction of ancestors alone fails among the shapes of the filters around it.
+    "a disjunction of an ancestor alone, then a filter without an operator": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), {})},
+    "a filter without an operator, then a disjunction of an ancestor alone": {"filter": composite(
+        "AND", {}, composite("OR", ANCESTOR))},
+    "a disjunction of an ancestor of an empty path element alone, then a filter without an operator": {
+        "filter": composite("AND", composite("OR", pf("__key__", "HAS_ANCESTOR", {"keyValue": {"path": [{}]}})), {})},
+    "a disjunction of an ancestor alone, then a composite filter without an operator": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), composite(None, pf("a", "EQUAL", ONE)))},
+    "a disjunction of an ancestor alone, then a filter on an empty name": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), pf("", "EQUAL", ONE))},
+    "a disjunction of an ancestor and a filter without an operator": {"filter": composite("OR", ANCESTOR, {})},
+    "a disjunction of an ancestor alone in a disjunction, then a filter without an operator": {"filter": composite(
+        "OR", composite("OR", ANCESTOR), {})},
+    "a disjunction of an ancestor alone, then an ancestor that is not a key": {"filter": composite(
+        "AND", composite("OR", ANCESTOR), pf("__key__", "HAS_ANCESTOR", {"stringValue": "a"}))},
     "the key projected twice": {"projection": [prop("__key__"), prop("__key__")]},
     "a kind of four underscores": {"kind": [{"name": "____"}]},
     "a filter without a property": {"filter": {"propertyFilter": {"op": "EQUAL", "value": ONE}}},

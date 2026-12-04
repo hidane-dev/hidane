@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:35dd3e7969490ffc4ae5c6ac42ec9279bf45d02bad7ea8fe5bd38bcb0655317b",
+ "digest": "sha256:cb48091f29b73f3bd88f7bb5bcb954914cf6eab57ee8b6ac00f3eba4d91bb156",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -17,10 +17,10 @@
   "files": 138,
   "fixtures": 78,
   "transcripts": 60,
-  "answers": 55449,
-  "bytes": 39729828,
+  "answers": 55642,
+  "bytes": 39974660,
   "levels": {
-   "full": 44093,
+   "full": 44286,
    "reasons": 4344,
    "part": 1517,
    "status": 5197,
@@ -82,14 +82,14 @@
    "datastore": {
     "fixtures": 13,
     "transcripts": 18,
-    "answers": 19299
+    "answers": 19492
    }
   },
   "by_release": {
    "v1.22.0": {
     "fixtures": 78,
     "transcripts": 60,
-    "answers": 55449
+    "answers": 55642
    }
   },
   "by_release_source": {
@@ -2639,11 +2639,11 @@
     "first_recorded": "2026-10-17",
     "last_changed": "2026-12-05"
    },
-   "bytes": 6795611,
-   "sha256": "0a869a243c6baf436220ad6b501600e872e12676344d5b5012cedab175259c43",
-   "answers": 10685,
+   "bytes": 6800815,
+   "sha256": "db8b05b382be965fb4707b05919247b529bcf436dc150e57840e883c6ffd37a5",
+   "answers": 10693,
    "levels": {
-    "full": 10685
+    "full": 10693
    },
    "replayed_over": [
     "REST"
@@ -2675,11 +2675,11 @@
     "first_recorded": "2026-10-17",
     "last_changed": "2026-12-05"
    },
-   "bytes": 2637218,
-   "sha256": "47440257bf6b567161a4b3f047db1c74bdeb891b5c9875686484c206ce1f0c77",
-   "answers": 4534,
+   "bytes": 2716476,
+   "sha256": "f42269ca737668ddac4d54a63b60c3fe2a9bfdc77469793bf9fcd49112028423",
+   "answers": 4592,
    "levels": {
-    "full": 4534
+    "full": 4592
    },
    "replayed_over": [
     "REST"
@@ -3044,13 +3044,13 @@
    },
    "recorded": {
     "first_recorded": "2026-10-17",
-    "last_changed": "2026-11-14"
+    "last_changed": "2026-12-05"
    },
-   "bytes": 2953351,
-   "sha256": "9a37fb39e961772d24b0ebfcb10abcc643708ca7419e39173bcb9cc863331783",
-   "answers": 773,
+   "bytes": 3113721,
+   "sha256": "19f35a8304b98a466b5671ff9ace0ab24d8a850b0651f19d3adadebb31511b1b",
+   "answers": 900,
    "levels": {
-    "full": 773
+    "full": 900
    },
    "replayed_over": [
     "REST"

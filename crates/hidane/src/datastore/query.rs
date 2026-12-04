@@ -689,7 +689,8 @@ pub fn plan(query: &Query, database: &Database, namespace: &str) -> Result<Plan,
 /// A query's cursors, as the official emulator checks them once the query passed its other
 /// checks: each of the query's namespace and kind, not of a query that ordered by the key before
 /// a property, and with no more values than the query orders by (an aggregation's sums and
-/// averages ordering by their properties too, `read`), but in a query of kinds or namespaces.
+/// averages ordering by their properties too, `read`), but in a query of kinds or namespaces or
+/// one whose filter matches nothing.
 pub(super) fn cursors_match(query: &Query, namespace: &str, read: &[&str]) -> Result<(), Status> {
     let projection: Vec<String> = query
         .projection
@@ -735,8 +736,12 @@ pub(super) fn cursors_match(query: &Query, namespace: &str, read: &[&str]) -> Re
         if position.key_in_values {
             return Err(invalid("index data should not include primary key"));
         }
-        // The queries of kinds and namespaces read no cursor's values.
-        if position.values.len() > ordered && !matches!(kind, Some("__kind__" | "__namespace__")) {
+        // The queries of kinds and namespaces read no cursor's values, nor does a filter that
+        // bounds a property to nothing ([`no_range`]).
+        if position.values.len() > ordered
+            && !matches!(kind, Some("__kind__" | "__namespace__"))
+            && !cond.as_ref().is_some_and(no_range)
+        {
             return Err(invalid("cursor does not match query"));
         }
     }
@@ -1031,8 +1036,23 @@ fn rows<'a>(key: &'a Located, entity: &'a super::Stored, plan: &Plan) -> Vec<Row
         .collect()
 }
 
+/// Whether the official emulator reads `row` for `cond`, and so compares it with the query's
+/// cursors: whether it is under the filter's ancestor and meets its equalities (an `IN` a
+/// disjunct for each value, a disjunction any disjunct), the prefix of the index it scans. The
+/// inequalities hold of the rows it read, after it compared them
+/// (`tools/oracle/datastore_queries.py`).
+fn scanned(cond: &Cond, row: &Row<'_>, plan: &Plan) -> bool {
+    match cond {
+        Cond::And(children) => children.iter().all(|c| scanned(c, row, plan)),
+        Cond::Or(children) => children.iter().any(|c| scanned(c, row, plan)),
+        Cond::Prop { op, .. } | Cond::Key { op, .. } if !matches!(op, Op::Eq | Op::In) => true,
+        _ => matches(cond, row, plan),
+    }
+}
+
 /// The rows `plan` selects from `entities`, in order, past its cursors, before its offset and
-/// limit. Each row of the kind is compared with the cursors, the ones the filter leaves out too.
+/// limit. Each row of the kind the official emulator reads ([`scanned`]) is compared with the
+/// cursors, the ones the filter's inequalities leave out too.
 fn select<'a>(
     plan: &Plan,
     entities: &'a std::collections::BTreeMap<Located, super::Stored>,
@@ -1050,6 +1070,9 @@ fn select<'a>(
             _ => {}
         }
         for row in rows(key, entity, plan) {
+            if plan.cond.as_ref().is_some_and(|c| !scanned(c, &row, plan)) {
+                continue;
+            }
             for cursor in [&plan.start, &plan.end].into_iter().flatten() {
                 compare_position(&row, cursor, plan)?;
             }

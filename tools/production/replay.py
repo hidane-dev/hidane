@@ -358,10 +358,15 @@ KNOWN_CASES = {
     # A metadata query production fails on (500 INTERNAL).
     "datastore_checks.json": [("D122", r"^query: a kind query with a key (?:NOT_EQUAL|NOT_IN)$")],
     "datastore_queries.json": [
-        ("D123", r"^(?:start|end)Cursor of |^a cursor of another query"),
-        ("D122", r"^__(?:kind|namespace|property)__"),
+        ("D123", r"^(?:start|end)Cursor of |^a cursor of another query|^from the cursor of "),
+        # A metadata query with a property mask, which the official emulator reads in every
+        # namespace (`__kind__`), or finds nothing of (`__property__`).
+        ("D122", r"^__(?:kind|namespace|property)__|^a property mask of \w+, of __(?:kind|property)__$"),
+        # Results in the order of the index production reads, which an index of `__key__` and
+        # `a` makes the key's; ties of a descending order in key order.
         ("D121", r"^__key__ (?:>|!=) T/str$|order by b descending$|^project a and b$|^project v, every type$|"
-                 r"^350 entities, from the end of the first batch$|array's entity values|^the rows of a sum|^sums where"),
+                 r"^350 entities, from the end of the first batch$|array's entity values|^the rows of a sum|^sums where|"
+                 r"^project (?:__key__ and )?a$|^the key in p1 to p5, order by a descending$"),
     ],
     "datastore_gql.json": [("D121", r"^two properties$|^__key__ >$"), ("D122", r"^a reserved kind$")],
     # By step: reads at the times of a commit's mutations, which production gives in no order of

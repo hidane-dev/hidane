@@ -357,6 +357,12 @@ def look(*names):
     return ("lookup", {"keys": [key("K", n) for n in names]})
 
 
+def op_of(operation, name):
+    """A mutation of `K/<name>`: "an insert", "an update", "an upsert" or "a delete"."""
+    verb = operation.split()[-1]
+    return {"delete": key("K", name)} if verb == "delete" else {verb: {"key": key("K", name), "properties": {"x": ONE}}}
+
+
 # Requests in turn, in one project after `SEED`: how mutations apply, and base versions. `{tx}`
 # stands for the transaction the last `beginTransaction` began.
 SEQUENCES = [
@@ -390,6 +396,80 @@ SEQUENCES = [
         ("lookup", {"keys": [key("K", "b")], "readOptions": {"readTime": "1970-01-01T00:00:00Z"}}),
         ("lookup", {"keys": [key("K", "b")], "readOptions": {"readTime": "1970-01-01T00:00:00.000001Z"}}),
         ("lookup", {"keys": [key("K", "b")], "readOptions": {"readTime": "1969-12-31T23:59:59.999999Z"}})]),
+    # One entity's key written two ways: which keys a commit's check of mutations affecting one
+    # entity takes for the same, and how the mutations apply when it takes them for two.
+    ("a delete of a key with an empty partition, then an upsert of the key without one", [
+        nontx({"delete": {**key("K", "c"), "partitionId": {}}}, {"upsert": {"key": key("K", "c"), "properties": {"x": ONE}}}),
+        look("c")]),
+    ("an upsert of a key with an empty partition, then an insert of the key without one", [
+        nontx({"upsert": {"key": {**key("K", "e"), "partitionId": {}}}}, {"insert": {"key": key("K", "e")}}), look("e")]),
+    ("an upsert with an empty partition, an update of a key not there, an upsert without", [
+        nontx({"upsert": {"key": {**key("K", "k"), "partitionId": {}}}}, {"update": {"key": key("K", "nothing")}},
+              {"upsert": {"key": key("K", "k")}}), look("k")]),
+    ("keys naming the project, and not", [
+        nontx({"upsert": {"key": key("K", "g", project="{project}")}}, {"upsert": {"key": key("K", "g")}}), look("g")]),
+    ("keys naming the default namespace, and with an empty partition", [
+        nontx({"upsert": {"key": key("K", "h", ns="")}}, {"upsert": {"key": {**key("K", "h"), "partitionId": {}}}}),
+        look("h")]),
+    ("keys naming the default database, and with an empty partition", [
+        nontx({"upsert": {"key": key("K", "i", database="")}}, {"upsert": {"key": {**key("K", "i"), "partitionId": {}}}}),
+        look("i")]),
+    ("keys naming the project, with the default namespace and without", [
+        nontx({"upsert": {"key": key("K", "j", ns="", project="{project}")}},
+              {"upsert": {"key": key("K", "j", project="{project}")}}), look("j")]),
+    ("keys naming the project, and a namespace", [
+        nontx({"upsert": {"key": key("K", "l", ns="n", project="{project}")}}, {"upsert": {"key": key("K", "l", ns="n")}}),
+        ("lookup", {"keys": [key("K", "l", ns="n")]})]),
+    ("a key by ID with an empty partition, and without", [
+        nontx({"upsert": {"key": {**key("K", 7), "partitionId": {}}}}, {"delete": key("K", 7)}),
+        ("lookup", {"keys": [key("K", 7)]})]),
+    ("a key twice, with an empty partition both times", [
+        nontx({"upsert": {"key": {**key("K", "o"), "partitionId": {}}}}, {"upsert": {"key": {**key("K", "o"), "partitionId": {}}}}),
+        look("o")]),
+    ("a key with an empty partition and without, in a transaction", [
+        BEGIN, tx({"upsert": {"key": {**key("K", "p"), "partitionId": {}}}}, {"insert": {"key": key("K", "p")}}), look("p")]),
+    ("an insert twice in a transaction already committed", [
+        BEGIN, tx({"upsert": {"key": key("K", "r")}}), tx({"insert": {"key": key("K", "s")}}, {"insert": {"key": key("K", "s")}}),
+        look("r", "s")]),
+    ("a transaction after an insert twice in it", [
+        BEGIN, tx({"insert": {"key": key("K", "u")}}, {"insert": {"key": key("K", "u")}}), tx({"upsert": {"key": key("K", "u")}}),
+        look("u")]),
+    ("an insert twice in a transaction rolled back", [
+        BEGIN, ("rollback", {"transaction": "{tx}"}),
+        tx({"insert": {"key": key("K", "t")}}, {"insert": {"key": key("K", "t")}}), look("t")]),
+] + [
+    # Two mutations of one entity in a transaction, of one there (`K/b`) and of one not (`K/q`).
+    (f"in a transaction: {first}, then {then}, of an entity {where}", [
+        BEGIN, tx(op_of(first, name), op_of(then, name)), look(name)])
+    for name, where in (("b", "there"), ("q", "not there"))
+    for first, then in itertools.product(("an insert", "an update", "an upsert", "a delete"), repeat=2)
+] + [
+    # And with base versions and update times: which preconditions of one entity may differ.
+    (f"in a transaction: two upserts, {name}", [BEGIN, tx(*mutations), look("b")])
+    for name, mutations in (
+        ("a base version on the first", ({"upsert": {"key": key("K", "b")}, "baseVersion": "1"}, {"upsert": {"key": key("K", "b")}})),
+        ("a base version on the second", ({"upsert": {"key": key("K", "b")}}, {"upsert": {"key": key("K", "b")}, "baseVersion": "1"})),
+        ("the same base version on both", ({"upsert": {"key": key("K", "b")}, "baseVersion": "1"},
+                                           {"upsert": {"key": key("K", "b")}, "baseVersion": "1"})),
+        ("other base versions", ({"upsert": {"key": key("K", "b")}, "baseVersion": "1"},
+                                 {"upsert": {"key": key("K", "b")}, "baseVersion": "2"})),
+        ("base version 0 on the first", ({"upsert": {"key": key("K", "b")}, "baseVersion": "0"}, {"upsert": {"key": key("K", "b")}})),
+        ("an update time on the second", ({"upsert": {"key": key("K", "b")}},
+                                          {"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"})),
+        ("an update time on the first", ({"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"},
+                                         {"upsert": {"key": key("K", "b")}})),
+        ("the same update time on both", ({"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"},
+                                          {"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"})),
+        ("other update times", ({"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"},
+                                {"upsert": {"key": key("K", "b")}, "updateTime": "2002-01-01T00:00:00Z"})),
+        ("a base version, then an update time", ({"upsert": {"key": key("K", "b")}, "baseVersion": "1"},
+                                                 {"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"})),
+        ("an update time, then a base version", ({"upsert": {"key": key("K", "b")}, "updateTime": "2001-01-01T00:00:00Z"},
+                                                 {"upsert": {"key": key("K", "b")}, "baseVersion": "1"})),
+        ("an upsert, then an insert with another base version", ({"upsert": {"key": key("K", "b")}, "baseVersion": "1"},
+                                                                 {"insert": {"key": key("K", "b")}, "baseVersion": "2"})),
+    )
+] + [
     ("names of entity values", [
         nontx({"upsert": {"key": key("K", "a"), "properties": {"e": {"entityValue": {"properties": {
             "q" * 1498: ONE}}}}}}),
@@ -545,7 +625,7 @@ def main():
         transaction = None
         recorded_steps = []
         for verb, body in steps:
-            sent = json.loads(json.dumps(body).replace("{tx}", transaction or "{tx}"))
+            sent = json.loads(json.dumps(body).replace("{tx}", transaction or "{tx}").replace("{project}", project))
             status, ctype, text = call(project, verb, sent)
             if verb == "beginTransaction":
                 transaction = json.loads(text)["transaction"]
