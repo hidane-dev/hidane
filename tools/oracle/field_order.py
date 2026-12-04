@@ -259,5 +259,46 @@ case("masked update deleting inside one map and changing another field", "fo-del
     get("c/d"),
 ])
 
+
+def minimum(name, mask, written, *paths):
+    w = update(name, written, mask=mask)
+    w["updateTransforms"] = [{"fieldPath": p, "minimum": i(0)} for p in paths]
+    return w
+
+
+# A commit's writes to one document run in turn on what the one before left, its fields' order
+# included; only the whole commit is compared with the document before it. A field a mask sets
+# and a transform puts back still moves.
+case("one commit: new fields by transforms, then a mask and a transform put one back", "fo-commit-back", [
+    commit(update("c/d", fields(("a", i(1)), ("b", i(2)), ("c", i(3)))),
+           minimum("c/d", [], fields(), "y", "_"),
+           minimum("c/d", ["y"], fields(("y", i(7))), "y")),
+    get("c/d"),
+])
+case("one commit: new fields by transforms, then a mask sets one", "fo-commit-mask", [
+    commit(update("c/d", fields(("a", i(1)), ("b", i(2)), ("c", i(3)))),
+           minimum("c/d", [], fields(), "y", "_"),
+           update("c/d", fields(("y", i(7))), mask=["y"])),
+    get("c/d"),
+])
+case("one commit: a set, then the same values in another order", "fo-commit-reordered", [
+    commit(update("c/d", fields(("a", i(1)), ("b", i(2)), ("c", i(3)))),
+           update("c/d", fields(("c", i(3)), ("b", i(2)), ("a", i(1))))),
+    get("c/d"),
+])
+case("a commit that puts a field back and moves it, on a stored document", "fo-commit-stored", [
+    commit(update("c/d", fields(("a", i(1)), ("b", i(2)), ("c", i(3)))), minimum("c/d", [], fields(), "y", "_")),
+    get("c/d"),
+    commit(minimum("c/d", ["y"], fields(("y", i(7))), "y")),
+    get("c/d"),
+    commit(update("c/d", fields(("a", i(5))), mask=["a"]), update("c/d", fields(("a", i(1))), mask=["a"])),
+    get("c/d"),
+])
+case("one commit: a mask moves a field, then another sets a new one", "fo-commit-two-masks", [
+    commit(update("c/d", fields(("a", i(1)), ("b", i(2)), ("c", i(3))))),
+    commit(update("c/d", fields(("a", i(5))), mask=["a"]), update("c/d", fields(("a", i(1)), ("d", i(4))), mask=["a", "d"])),
+    get("c/d"),
+])
+
 json.dump(cases, sys.stdout, indent=1)
 print()

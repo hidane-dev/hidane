@@ -306,6 +306,17 @@ class Exceptions(unittest.TestCase):
         self.assertIsNone(rules.match("rules", another_error))
         another_statement = self.difference("message", unpassed, {**DENIAL, "message": "\nfalse for 'get' @ L6"})
         self.assertIsNone(rules.match("rules", another_statement))
+        # An upsert's create statement listed once, with an error, was evaluated in the first pass
+        # alone, without request.resource: its error stands for any reason (#552).
+        upsert = {**DENIAL, "message": "\nProperty query is undefined on object. for 'create' @ L6, "
+                  "evaluation error at L7:24 for 'update' @ L7, false for 'update' @ L7"}
+        create_alone = self.difference("message", upsert, {**DENIAL, "message": "\nFunction not found error: Name: [size]. "
+                                                               "for 'create' @ L6, false for 'update' @ L7"})
+        self.assertEqual(rules.match("rules", create_alone)["id"], "reasons")
+        create_twice = self.difference("message", {**DENIAL, "message": "\nNull value error. for 'create' @ L6, "
+                                                   "false for 'update' @ L7, false for 'create' @ L6"},
+                                       {**DENIAL, "message": "\nProperty n is undefined on object. for 'create' @ L6"})
+        self.assertIsNone(rules.match("rules", create_twice))
         wording = self.difference("message", {"status": 409, "message": "entity already exists: EntityRef[x]"},
                                   {"status": 409, "message": "Document already exists: projects/p"})
         self.assertEqual(rules.match("documents", wording)["id"], "wording")

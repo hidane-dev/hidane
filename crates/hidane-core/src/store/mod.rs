@@ -103,6 +103,16 @@ impl StoredDocument {
         };
         fields.len() == self.fields().len() && canonical(fields) == canonical(&self.fields())
     }
+
+    /// Whether the document holds exactly `fields` in their order, nested maps' included: what
+    /// it is stored as, byte for byte.
+    pub fn has_fields_in_order(&self, fields: &Fields) -> bool {
+        MapValue {
+            fields: fields.clone(),
+        }
+        .encode_to_vec()
+            == *self.encoded_fields
+    }
 }
 
 /// Whether `a` and `b` are the same value, bit for bit, as [`StoredDocument::has_fields`]

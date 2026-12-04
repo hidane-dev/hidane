@@ -633,6 +633,13 @@ fn store(
     if let Some(existing) = existing
         && existing.has_fields(&fields)
     {
+        // The same fields in another order are written all the same: a commit's writes to one
+        // document run in turn on what the one before left, its fields' order included, and
+        // only the whole commit is compared with the document before it ([`Touched::settle`],
+        // `tools/oracle/field_order.py`).
+        if !existing.has_fields_in_order(&fields) {
+            batch.set(path, fields);
+        }
         return WriteResult {
             update_time: Some(existing.update_time),
             transform_results,
