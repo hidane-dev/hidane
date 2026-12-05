@@ -1170,6 +1170,15 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual((result["sent"], result["same"]), (4, 3))
         self.assertEqual([d["name"] for d in result["differ"]], ["differs, step 1"])
         self.assertEqual(result["skipped"], {"evaluates rules": 1})
+        # A step the exceptions record is known, and the steps after it are still compared.
+        replay.KNOWN_STEPS["same_document_writes.json"] = [("D000", r"^differs, step 1$")]
+        self.addCleanup(replay.KNOWN_STEPS.pop, "same_document_writes.json")
+        result = replay.replay(replay.Production(self.base, PROJECT, "a-token", 100), str(path))
+        self.assertEqual((result["knownCases"], result["known"], result["differ"]), (1, {"D000": 1}, []))
+        recording["cases"][2]["steps"].append(step("GET", "projects/s-3/databases/(default)/documents/c/y", 200, {}))
+        path.write_text(json.dumps(recording))
+        result = replay.replay(replay.Production(self.base, PROJECT, "a-token", 100), str(path))
+        self.assertEqual([d["name"] for d in result["differ"]], ["differs, step 2"])
 
     def test_times_sent_follow_the_commits(self):
         official, production = ["2026-10-10T02:41:04.131568Z"], ["2026-10-18T05:00:00.000010Z"]
@@ -2018,6 +2027,19 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(datastore.compared({"body": {}}, {"status": 200, "body": {"batch": {"entityResults": [x, y]}}},
                                             {"status": 200, "body": {"batch": {"entityResults": [y, x]}}}, times, set(),
                                             {})[1]["body"], {"batch": {"entityResults": [y, x]}})
+        # Under a limit, which of them comes first is the order of the IDs too; not of a named key.
+        limited = {"body": {"query": {"kind": [{"name": "A"}], "limit": 1}}}
+        self.assertEqual(datastore.compared(limited, {"status": 200, "body": {"batch": {"entityResults": [x]}}},
+                                            {"status": 200, "body": {"batch": {"entityResults": [y]}}}, times, set(),
+                                            {"5": "8", "6": "7"})[1]["body"], {"batch": {"entityResults": [x]}})
+        named = {"entity": {"key": {"path": [{"kind": "A", "name": "a"}]}}}
+        self.assertEqual(datastore.compared(limited, {"status": 200, "body": {"batch": {"entityResults": [x]}}},
+                                            {"status": 200, "body": {"batch": {"entityResults": [named]}}}, times, set(),
+                                            {"5": "8", "6": "7"})[1]["body"], {"batch": {"entityResults": [named]}})
+        self.assertEqual(datastore.compared({"body": {"query": {"kind": [{"name": "A"}]}}},
+                                            {"status": 200, "body": {"batch": {"entityResults": [x]}}},
+                                            {"status": 200, "body": {"batch": {"entityResults": [y]}}}, times, set(),
+                                            {"5": "8", "6": "7"})[1]["body"], {"batch": {"entityResults": [y]}})
 
     def test_the_index_production_recommends_is_read(self):
         message = ("no matching index found. recommended index is:\n- kind: C\n  ancestor: yes\n  properties:\n"
@@ -2071,6 +2093,11 @@ class ReplayTest(unittest.TestCase):
         # Errors: of an unknown transaction (D124), and those of the Firestore API (D126).
         self.assertEqual(set_aside(answer({"error": {"code": 500, "status": "UNKNOWN"}}, 500),
                                    answer({"error": {"code": 400, "status": "INVALID_ARGUMENT", "message": "Invalid transaction."}}, 400)),
+                         (True, ["D124"]))
+        ended = "The referenced transaction has expired or is no longer valid."
+        self.assertEqual(set_aside(answer({"error": {"code": 409, "status": "ABORTED", "message": ended}}, 409),
+                                   answer({"error": {"code": 400, "status": "INVALID_ARGUMENT",
+                                                     "message": "Cannot insert then insert an entity in the same request."}}, 400)),
                          (True, ["D124"]))
         self.assertEqual(set_aside(answer("Not Found\n", 404), answer({"error": {
             "code": 400, "status": "FAILED_PRECONDITION", "message": "The Cloud Firestore API is not available for Firestore "

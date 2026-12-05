@@ -83,6 +83,24 @@
    "queryScope": "COLLECTION",
    "fields": [
     {
+     "fieldPath": "b",
+     "arrayConfig": "CONTAINS"
+    },
+    {
+     "fieldPath": "v",
+     "order": "ASCENDING"
+    },
+    {
+     "fieldPath": "__name__",
+     "order": "ASCENDING"
+    }
+   ]
+  },
+  {
+   "collectionGroup": "ints",
+   "queryScope": "COLLECTION",
+   "fields": [
+    {
      "fieldPath": "a",
      "order": "ASCENDING"
     },
@@ -454,6 +472,24 @@
     },
     {
      "fieldPath": "b",
+     "order": "ASCENDING"
+    },
+    {
+     "fieldPath": "__name__",
+     "order": "ASCENDING"
+    }
+   ]
+  },
+  {
+   "collectionGroup": "p",
+   "queryScope": "COLLECTION",
+   "fields": [
+    {
+     "fieldPath": "tags",
+     "arrayConfig": "CONTAINS"
+    },
+    {
+     "fieldPath": "a",
      "order": "ASCENDING"
     },
     {
