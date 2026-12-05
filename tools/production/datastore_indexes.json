@@ -51,6 +51,24 @@
      "direction": "asc"
     },
     {
+     "name": "b",
+     "direction": "asc"
+    },
+    {
+     "name": "a",
+     "direction": "asc"
+    }
+   ]
+  },
+  {
+   "kind": "D",
+   "ancestor": false,
+   "properties": [
+    {
+     "name": "b",
+     "direction": "asc"
+    },
+    {
      "name": "c",
      "direction": "asc"
     }
@@ -76,6 +94,24 @@
    "properties": [
     {
      "name": "c",
+     "direction": "asc"
+    },
+    {
+     "name": "a",
+     "direction": "asc"
+    }
+   ]
+  },
+  {
+   "kind": "D",
+   "ancestor": false,
+   "properties": [
+    {
+     "name": "c",
+     "direction": "asc"
+    },
+    {
+     "name": "b",
      "direction": "asc"
     },
     {
@@ -804,6 +840,34 @@
    "properties": [
     {
      "name": "n",
+     "direction": "asc"
+    }
+   ]
+  },
+  {
+   "kind": "D",
+   "ancestor": true,
+   "properties": [
+    {
+     "name": "b",
+     "direction": "asc"
+    },
+    {
+     "name": "a",
+     "direction": "asc"
+    }
+   ]
+  },
+  {
+   "kind": "D",
+   "ancestor": true,
+   "properties": [
+    {
+     "name": "b",
+     "direction": "desc"
+    },
+    {
+     "name": "a",
      "direction": "asc"
     }
    ]

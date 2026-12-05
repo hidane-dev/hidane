@@ -146,6 +146,10 @@ KNOWN_ERRORS = [
     ("D124", 409, "ABORTED", r"^Transaction lock timeout\.$",
      409, "ABORTED", r"^too much contention on these datastore entities\. please try again\.$"),
     ("D124", None, None, None, 400, "INVALID_ARGUMENT", r"^transaction required$"),
+    # Production refuses mutations of one entity that cannot go together before it looks at
+    # whether their transaction ended.
+    ("D124", 409, "ABORTED", TRANSACTION_ENDED,
+     400, "INVALID_ARGUMENT", r"^Cannot \w+ then \w+ an entity in the same request\.$"),
     # Production checks a transaction before the rest of a request.
     ("D124", None, None, r"", 400, "INVALID_ARGUMENT", r"^Invalid transaction\.$"),
     # Production stores arrays in arrays, and goes on to what else a request holds.
@@ -1099,7 +1103,8 @@ def compared(step, official, production, times, known, ids=None, statistics=None
 
     Results in key order whose keys have IDs production allocated (`ids`, the official
     emulator's to production's) come in the order of production's IDs: the same results in
-    another order are taken for the official emulator's."""
+    another order, or, of a query with a limit or an offset, as many others whose keys have such
+    IDs, are taken for the official emulator's."""
     body = step.get("body") if isinstance(step.get("body"), dict) else {}
     production = without_statistics(official, production, known, statistics)
     theirs, ours = official.get("body"), production.get("body")
@@ -1137,9 +1142,14 @@ def compared(step, official, production, times, known, ids=None, statistics=None
     if ids and isinstance(results, list) and isinstance(their_results, list) and results != their_results:
         def shown_key(result):
             return json.dumps(result, sort_keys=True)
-        moved = [r for r, o in zip(results, their_results) if r != o]
-        if sorted(map(shown_key, results)) == sorted(map(shown_key, their_results)) and all(
-                any(element.get("id") in ids for element in at(r, "entity.key.path") or []) for r in moved):
+        def allocated_id(result):
+            return any(element.get("id") in ids for element in at(result, "entity.key.path") or [])
+        pairs = [(r, o) for r, o in zip(results, their_results) if r != o]
+        query = body.get("query") or {}
+        # Which of those a limit or an offset keeps depends on the order of the IDs.
+        cut = ("limit" in query or "offset" in query) and len(results) == len(their_results)
+        if (sorted(map(shown_key, results)) == sorted(map(shown_key, their_results)) or cut) and all(
+                allocated_id(r) and (not cut or allocated_id(o)) for r, o in pairs):
             ours = {**ours, "batch": {**ours["batch"], "entityResults": their_results}}
     return official, {**production, "body": ours}
 

@@ -353,8 +353,18 @@ KNOWN_CASES = {
     "document_writes.json": [("D112", r"^batch get order$"), ("D111", r"^named database$"), ("D119", r"^nested array$")],
     "datastore_entities.json": [("D119", r"^write nested arrays$"), ("D120", r"^read after a property mask$")],
     # A read after writes whose base version or update time does not match, which production does
-    # not apply.
-    "datastore_commit_checks.json": [("D120", r"^sequence: a base version that does not match is written over, step 4$")],
+    # not apply, nor, in a transaction, the entity's mutations after them; mutations of one key
+    # written with an empty partition and without, which production makes one write of; a
+    # transaction production keeps open after a commit in it was refused.
+    "datastore_commit_checks.json": [
+        ("D120", r"^sequence: a base version that does not match is written over, step 4$|"
+                 r"^sequence: in a transaction: two upserts, (?:a base version on the first|the same base version on both|"
+                 r"base version 0 on the first|an update time on the first|the same update time on both), step 3$"),
+        ("D120", r"^sequence: (?:a delete of a key with an empty partition, then an upsert of the key without one, step 1|"
+                 r"an upsert of a key with an empty partition, then an insert of the key without one, step [12]|"
+                 r"a key by ID with an empty partition, and without, step 1)$"),
+        ("D124", r"^sequence: a transaction after an insert twice in it, step [34]$"),
+    ],
     # A metadata query production fails on (500 INTERNAL).
     "datastore_checks.json": [("D122", r"^query: a kind query with a key (?:NOT_EQUAL|NOT_IN)$")],
     "datastore_queries.json": [
@@ -368,7 +378,9 @@ KNOWN_CASES = {
                  r"^350 entities, from the end of the first batch$|array's entity values|^the rows of a sum|^sums where|"
                  r"^project (?:__key__ and )?a$|^the key in p1 to p5, order by a descending$"),
     ],
-    "datastore_gql.json": [("D121", r"^two properties$|^__key__ >$"), ("D122", r"^a reserved kind$")],
+    # Results in the order of the index production reads: a projection with no order in its
+    # property's order in some runs, in its keys' in others.
+    "datastore_gql.json": [("D121", r"^two properties$|^__key__ >$|^a projection$"), ("D122", r"^a reserved kind$")],
     # By step: reads at the times of a commit's mutations, which production gives in no order of
     # theirs; a refused commit whose other mutation production applied; the commit of a
     # read-only transaction.
@@ -421,6 +433,17 @@ KNOWN_CASES = {
                                     r"over 1500 bytes / "),
                            ("D030", r"^an array union of a vector with NaN / "), ("D102", r"^a transform path __name__ / "),
                            ("D119", r"^18 levels of maps holding a nested array / ")],
+}
+# Steps of a case of steps (`run_steps`) that differ as the parity exceptions record, by
+# `<case>, step <n>`; the steps after one are still compared.
+KNOWN_STEPS = {
+    "rules_list.json": [
+        # A list without a page size, whose limit the official emulator shows the rules as 30.
+        ("D135", r"^request\.query\.limit == null, step 41$"),
+        # A filter's integers and doubles, which production reads as numbers by value.
+        ("D138", r"^resource\.data\.n in \[1(?:, 2)?\], step 5$|^nulls: resource\.data\.n != 1, step 29$|"
+                 r"^n == 1\.5 and n == 2\.0: resource\.data\.n < 3, step 2$"),
+    ],
 }
 
 
@@ -1577,7 +1600,8 @@ def run_steps(production, case, own, result, loaded=None, deploy=None, prepared=
     path below the documents, with their fields). A read that began a transaction, of which the
     recording kept the transaction alone, is compared on whether production began one. A
     transaction production will not begin without credentials ends the case (D127). Answers the
-    first difference (the step's number, the official emulator's answer, production's),
+    first difference that is not a step's `KNOWN_STEPS` records (the step's number, the official
+    emulator's answer, production's),
     `NEEDS_AN_INDEX` if production asked for an index first (the index is kept, `asked`), or None,
     and the entries of the known differences seen."""
     project = production.project
@@ -1644,7 +1668,12 @@ def run_steps(production, case, own, result, loaded=None, deploy=None, prepared=
                 break
             verified_missing(step, official, answered, known)
         if first is None and not same_json(official, answered, known):
-            first = (n, official, answered)
+            about = [k for k, pattern in KNOWN_STEPS.get(result["fixture"], [])
+                     if re.search(pattern, f"{case['name']}, step {n}")]
+            if about:
+                known.add(about[0])
+            else:
+                first = (n, official, answered)
         elif first is None and result["fixture"] in ORDERED and order_difference(official, answered):
             known.add(ORDERED[result["fixture"]])
     about = [k for k, pattern in KNOWN_CASES.get(result["fixture"], []) if re.search(pattern, case["name"])]
