@@ -84,10 +84,11 @@
  {
   "name": "an outside write waits for the transaction that read the document",
   "ok": {
-   "order": [
-    "transaction",
-    "outside"
-   ],
+   "outside": "ok",
+   "outsideWaited": true,
+   "transaction": {
+    "attempts": 1
+   },
    "final": {
     "by": "outside"
    }

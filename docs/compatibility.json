@@ -49,7 +49,7 @@
  ],
  "oracle_corpus": {
   "where": "docs/oracle-corpus.json",
-  "digest": "sha256:4590e6696af3c008ce93d2c1cc21820fe438f70195eb9c3f543df6b33b3e7930",
+  "digest": "sha256:136f1c7090476f8b9f091ee1f29f8c729f065da56c9a091bff6e3bd5389c1235",
   "releases": [
    "1.22.0"
   ],
@@ -57,7 +57,7 @@
   "fixtures": 78,
   "transcripts": 60,
   "answers": 55786,
-  "bytes": 40126214
+  "bytes": 40126251
  },
  "replay": {
   "fixtures": 78,

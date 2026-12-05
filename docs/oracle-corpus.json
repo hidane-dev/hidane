@@ -4,7 +4,7 @@
  "description": "The official Cloud Firestore emulator's answers that hidane records, replays and compares: every recording, how it was made, the release it was made against, and how its answers are compared. See docs/oracle-corpus.md.",
  "schema_version": 1,
  "generated_by": "tools/oracle/corpus.py",
- "digest": "sha256:4590e6696af3c008ce93d2c1cc21820fe438f70195eb9c3f543df6b33b3e7930",
+ "digest": "sha256:136f1c7090476f8b9f091ee1f29f8c729f065da56c9a091bff6e3bd5389c1235",
  "releases": [
   {
    "product": "cloud-firestore-emulator",
@@ -18,7 +18,7 @@
   "fixtures": 78,
   "transcripts": 60,
   "answers": 55786,
-  "bytes": 40126214,
+  "bytes": 40126251,
   "levels": {
    "full": 44383,
    "reasons": 4345,
@@ -3896,10 +3896,10 @@
    },
    "recorded": {
     "first_recorded": "2026-10-10",
-    "last_changed": "2026-10-10"
+    "last_changed": "2026-12-06"
    },
-   "bytes": 1546,
-   "sha256": "c6d901a88f915c6c3c44670f69996a81588882525cdeb095773ade8820fd8b87",
+   "bytes": 1583,
+   "sha256": "0c2a552f6319decb83950c231b3c78a8c2c89fabe9a4a7856ac4a4614646b5ed",
    "compared_with": [
     {
      "path": "results/sdk-transactions-hidane.json",

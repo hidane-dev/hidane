@@ -625,7 +625,7 @@
    ],
    "not_exercised": [],
    "gaps": [],
-   "last_recorded": "2026-10-29",
+   "last_recorded": "2026-12-06",
    "tracking": null,
    "evidence": [
     {
@@ -853,16 +853,16 @@
      "official_emulator": "v1.22.0",
      "official_recorded": {
       "first_recorded": "2026-10-10",
-      "last_changed": "2026-10-10"
+      "last_changed": "2026-12-06"
      },
      "compared": [
       {
        "path": "results/sdk-transactions-hidane.json",
        "result": "identical",
-       "sha256": "c6d901a88f915c6c3c44670f69996a81588882525cdeb095773ade8820fd8b87",
+       "sha256": "0c2a552f6319decb83950c231b3c78a8c2c89fabe9a4a7856ac4a4614646b5ed",
        "recorded": {
         "first_recorded": "2026-10-10",
-        "last_changed": "2026-10-10"
+        "last_changed": "2026-12-06"
        }
       }
      ],
