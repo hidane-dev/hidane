@@ -14,11 +14,12 @@ Usage (from the repository root):
         release of a watched package (its watched one without a version), as `requested`.
 
 Only public metadata is read, never a page meant for people: npm's dist-tags and version
-documents, PyPI's JSON API, the Go module proxy, Maven Central's maven-metadata.xml, pub.dev's
-API, and the file firebase-tools pins its emulators in (src/emulator/downloadableEmulatorInfo.json)
-at the commit each of its releases was published from (`gitHead` in npm's version document), and
-on its default branch. Every string taken from them is checked against a strict pattern before it
-is used or written anywhere; one that does not match is reported as an error, not used.
+documents, PyPI's JSON API, the Go module proxy, Maven Central's maven-metadata.xml (deps.dev's
+package API when Maven Central refuses with 429), pub.dev's API, and the file firebase-tools
+pins its emulators in (src/emulator/downloadableEmulatorInfo.json) at the commit each of its
+releases was published from (`gitHead` in npm's version document), and on its default branch.
+Every string taken from them is checked against a strict pattern before it is used or written
+anywhere; one that does not match is reported as an error, not used.
 
 Each package is seen on three channels:
 - stable: the newest final release (no prerelease part);
@@ -286,7 +287,14 @@ def maven(coordinate, fetch):
     base = ("https://dl.google.com/dl/android/maven2" if coordinate in GOOGLE_MAVEN
             else "https://repo1.maven.org/maven2")
     url = f"{base}/{group.replace('.', '/')}/{artifact}/maven-metadata.xml"
-    text = fetch(url, "application/xml").decode("utf-8")
+    try:
+        text = fetch(url, "application/xml").decode("utf-8")
+    except urllib.error.HTTPError as err:
+        # Maven Central limits how often one address may ask, and refuses many runners with 429;
+        # deps.dev lists the versions it reads from Maven Central.
+        if err.code != 429 or coordinate in GOOGLE_MAVEN:
+            raise
+        return deps_dev_maven(coordinate, fetch)
     # A flat document: read the few elements needed with patterns rather than an XML parser.
     versions = re.findall(r"<version>\s*([^<\s]+)\s*</version>", text)
     latest = re.search(r"<latest>\s*([^<\s]+)\s*</latest>", text)
@@ -294,6 +302,21 @@ def maven(coordinate, fetch):
     if not versions:
         raise Stop(f"{url}: no versions")
     return from_list(versions, latest.group(1) if latest else None, url, "<latest>")
+
+
+def deps_dev_maven(coordinate, fetch):
+    """A Maven Central artifact's versions as deps.dev lists them, its default one as latest."""
+    url = f"https://api.deps.dev/v3/systems/maven/packages/{coordinate.replace(':', '%3A')}"
+    data = fetch_json(fetch, url)
+    try:
+        listed = [(v["versionKey"]["version"], v.get("isDefault") is True) for v in data["versions"]]
+    except (KeyError, TypeError, AttributeError):
+        raise Stop(f"{url}: no `versions`")
+    versions = [v for v, _ in listed if isinstance(v, str) and not v.upper().endswith("-SNAPSHOT")]
+    if not versions:
+        raise Stop(f"{url}: no versions")
+    default = [v for v, is_default in listed if is_default and isinstance(v, str)]
+    return from_list(versions, default[0] if len(default) == 1 else None, url, "deps.dev's default")
 
 
 def pub(name, fetch):
