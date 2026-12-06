@@ -374,10 +374,13 @@
    "topic": null,
    "kind": "more-correct",
    "official": "`replace()` with a replacement Java's regular expressions refuse (`$` alone, a group that does not exist, a trailing `\\`) answers `500 UNKNOWN`",
-   "firestore": null,
+   "firestore": "Since 2026-12-05 it denies, as hidane does; it failed with `500` before, as the official emulator does (#82)",
    "hidane": "An evaluation error, `Invalid replacement string: <replacement>.`, which denies unless `&&` or `\\|\\|` absorbs it",
    "reason": "Bug (an internal error)",
-   "references": [],
+   "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/47581487044",
+    "hidane-dev/hidane#82"
+   ],
    "pinned_by": [
     "crates/hidane-rules/tests/library.rs::evaluation_matches_the_official_emulator"
    ]
@@ -1620,12 +1623,13 @@
    "area": "rest",
    "topic": "Error messages",
    "kind": "bug-for-bug",
-   "official": "A missing document: `Document (<name>) not found.` A body that does not parse: `Payload isn't valid for request.` Rolling back an unknown transaction: `Transaction is invalid or expired.` A numeric transform of a value that is not a number: `Input must be int64 or double.` A read time older than the versions kept: `FAILED_PRECONDITION` \"The requested 'read_time' is too old.\" An error has a `code`, a `message` and a `status`, nothing else",
-   "firestore": "`Document \"<name>\" not found.`; `Invalid JSON payload received.` and where the parser stopped (`Expected : between key:value pair.`, the text and a caret); `Invalid transaction.`; `Input must be a number.`; a read time before the database was created: `INVALID_ARGUMENT` \"The requested 'read_time' cannot be before database creation time.\" A body that does not fit the request's message names the field (`Invalid value at 'document.fields[0].value.string_value' (TYPE_STRING), 1`) and adds `details` (`google.rpc.BadRequest` field violations)",
+   "official": "A missing document: `Document (<name>) not found.` A body that does not parse: `Payload isn't valid for request.` Rolling back an unknown transaction: `Transaction is invalid or expired.` A numeric transform of a value that is not a number: `Input must be int64 or double.` A base version or update time that does not match: \"the stored version (<stored>) does not match the required base version (<required>)\" A read time older than the versions kept: `FAILED_PRECONDITION` \"The requested 'read_time' is too old.\" An error has a `code`, a `message` and a `status`, nothing else",
+   "firestore": "`Document \"<name>\" not found.`; `Invalid JSON payload received.` and where the parser stopped (`Expected : between key:value pair.`, the text and a caret); `Invalid transaction.`; `Input must be a number.`; since 2026-12-05, \"the stored version does not match the required base version\", naming neither version; a read time before the database was created: `INVALID_ARGUMENT` \"The requested 'read_time' cannot be before database creation time.\" A body that does not fit the request's message names the field (`Invalid value at 'document.fields[0].value.string_value' (TYPE_STRING), 1`) and adds `details` (`google.rpc.BadRequest` field violations)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82). The status codes are the same; clients read those, not the wording",
    "references": [
     "https://github.com/hidane-dev/hidane/actions/runs/39089145449",
+    "https://github.com/hidane-dev/hidane/actions/runs/47581487044",
     "hidane-dev/hidane#82"
    ],
    "pinned_by": [
@@ -1851,7 +1855,7 @@
    "topic": "The version of a deleted document",
    "kind": "bug-for-bug",
    "official": "A deleted document's version is the time of its delete. A precondition of version 0 (an `updateTime` of the epoch) fails, `FAILED_PRECONDITION` \"the stored version (<the delete's time>) does not match the required base version (0)\"; one of the delete's time holds, so an update then answers `NOT_FOUND` \"no entity to update …\" and a delete succeeds",
-   "firestore": "A deleted document has version 0, as one that never existed: a precondition of version 0 holds, and one of the delete's time fails, `FAILED_PRECONDITION` \"the stored version (0) does not match the required base version (<the delete's time>)\"",
+   "firestore": "A deleted document has version 0, as one that never existed: a precondition of version 0 holds, and one of the delete's time fails, `FAILED_PRECONDITION` \"the stored version (0) does not match the required base version (<the delete's time>)\" (since 2026-12-05 without the versions, D097)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82)",
    "references": [
@@ -2183,11 +2187,12 @@
    "topic": "Datastore mode: what a request may hold",
    "kind": "bug-for-bug",
    "official": "Refused: an empty `reserveIds` (`FAILED_PRECONDITION` \"List of Ids to reserve cannot be empty.\"), an eventual read (\"Firestore emulator does not support eventual consistency options.\"), an order on a property twice (\"order by clause cannot contain duplicate fields a\"). Taken: a key value that names a project which does not exist. Failing with `500` `UNKNOWN` and no message: a key of an invalid project (`Bad`), a negative limit or offset, or a sum, of an aggregation without a kind in a new transaction, a query without a kind in a new transaction, an ancestor alone in a disjunction. A projection of the key and a property without a kind: \"kind is required for all orders except __key__ ascending\". A GQL `DATETIME` out of a timestamp's range, after 9999-12-31 UTC or before 0001-01-03 (earlier dates are read two days early): `500` `UNKNOWN`, no message. Of a GQL query's problems, a `__key__` filter's value that is not a key is named before a projection of a property with an equality filter, and that before a key filter of another namespace. A string of meaning 32 or 34 (a BSON decimal or object ID) is refused, \"Value type DECIMAL128 is not allowed\" (`OBJECT_ID`); a point whose latitude is NaN or out of range, or whose longitude is NaN, is taken as an aggregation's operand, and refused as a query's. A key in a message is printed `EntityRef[partitionRef=…, path=/Task/a]` (\"entity already exists\") (`tools/oracle/datastore_entities.py`, `tools/oracle/datastore_queries.py`, `tools/oracle/datastore_gql_errors.py`)",
-   "firestore": "Each of the three is taken. A key value naming a project that does not exist is refused, `INVALID_ARGUMENT` \"The project <id> does not exist.\", as is the invalid project. A negative limit or offset: \"limit is negative\", \"offset is negative\"; the sum and the projection: \"Unable to plan or invalidate query.\"; the query without a kind is served; the ancestor alone in a disjunction is `500` `INTERNAL` \"An internal error occurred.\". The `DATETIME`: `INVALID_ARGUMENT` \"Timestamp is not valid. See proto definition for valid values. Seconds (…) must be in range [-62,135,596,800, +253,402,300,799]. …\", the same dates out of range. The projection is named before the key's value, and the namespace before the projection. Those strings are stored as they are; the point is refused as both (\"Geo point latitude is not a number.\", \"Geo point latitude outside permitted range …\", \"Geo point longitude is not a number.\"); a key operand of another database: \"The project  does not exist.\", naming none. An order on a property twice, taken, leaves the request's other faults to be named. A key in a message is printed as protobuf text (#82)",
+   "firestore": "Each of the three is taken. A key value naming a project that does not exist is refused, `INVALID_ARGUMENT` \"The project <id> does not exist.\", as is the invalid project (since 2026-12-05 \"\\\"Bad\\\" is an invalid project id.\"). A negative limit or offset: \"limit is negative\", \"offset is negative\" (since 2026-12-05 \"Limit must be non-negative.\", \"Offset must be non-negative.\"); the sum and the projection: \"Unable to plan or invalidate query.\"; the query without a kind is served; the ancestor alone in a disjunction is `500` `INTERNAL` \"An internal error occurred.\", and since 2026-12-05 `400` `INVALID_ARGUMENT` \"All disjunctions must have a common and unique ancestor constraint.\", as is an ancestor in a disjunction the emulator serves (`(__key__ HAS ANCESTOR KEY(K, 'a') AND x = 1) OR y = 2`). The `DATETIME`: `INVALID_ARGUMENT` \"Timestamp is not valid. See proto definition for valid values. Seconds (…) must be in range [-62,135,596,800, +253,402,300,799]. …\", the same dates out of range. The projection is named before the key's value, and the namespace before the projection. Those strings are stored as they are; the point is refused as both (\"Geo point latitude is not a number.\", \"Geo point latitude outside permitted range …\", \"Geo point longitude is not a number.\"); a key operand of another database: \"The project  does not exist.\", naming none. An order on a property twice, taken, leaves the request's other faults to be named. A key in a message is printed as protobuf text. Since 2026-12-05 production also refuses, among its own checks (D131), what the emulator serves or fails on: an entity, an array or a vector as a filter's operand (\"An entity value is not allowed\", \"A list value is not allowed\"), a value whose meaning does not fit its type (\"Value \\\"a\\\" has a meaning 1 which does not match string_value field.\", \"Indexed value has meaning 22.\"), and `NOT_IN` with `IN` and two `NOT_EQUAL` (\"Only a single 'NOT_EQUAL' or 'NOT_IN' is allowed per query.\") (#82)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82)",
    "references": [
     "https://github.com/hidane-dev/hidane/actions/runs/41286937863",
+    "https://github.com/hidane-dev/hidane/actions/runs/47581487044",
     "hidane-dev/hidane#82",
     "tools/oracle/datastore_checks.py",
     "tools/oracle/datastore_commit_checks.py",
@@ -2303,10 +2308,11 @@
    "topic": "Datastore mode: which fault of a request is reported",
    "kind": "bug-for-bug",
    "official": "Of a query's faults, its number of disjunctions (\"Too many disjunctions after normalization. …\") and a filter or an order without a kind (\"kind is required for …\") are named before what the query holds; a new read-only transaction's read time (finer than a microsecond, or at the epoch) after the query; a reserved name projected or grouped by after the query's orders and filters. Of a commit's, a mutation that finds nothing to update before a later mutation's own, and an update at base version zero before an insert at a base version above it, either before a later mutation's resolution strategy without a detection strategy (`tools/oracle/datastore_checks.py`, `tools/oracle/datastore_commit_checks.py`)",
-   "firestore": "The other way: a new read-only transaction's read time first (\"timestamp cannot have more than microseconds precision\", \"Only timestamps past epoch are supported.\"), then a reserved name projected or grouped by (\"projections are not supported for the property: __x__\", \"Group by is not supported for the property: __key__\"), then what the query holds, and its disjunctions and its kind after that. Each mutation's own faults (\"cannot set a conflict resolution strategy if no detection strategy was set\") before what is stored, a resolution strategy without a detection strategy before an earlier mutation's insert at a base version above zero or update at zero, and an insert's base version above zero before an update's of zero (#82)",
+   "firestore": "The other way: a new read-only transaction's read time first (\"timestamp cannot have more than microseconds precision\", \"Only timestamps past epoch are supported.\"), then a reserved name projected or grouped by (\"projections are not supported for the property: __x__\", \"Group by is not supported for the property: __key__\"), then what the query holds, and its disjunctions and its kind after that. Each mutation's own faults (\"cannot set a conflict resolution strategy if no detection strategy was set\") before what is stored, a resolution strategy without a detection strategy before an earlier mutation's insert at a base version above zero or update at zero, and an insert's base version above zero before an update's of zero. Since 2026-12-05 production checks a request's names, keys and values, the shape of its filters, and a query's limit and offset before the rest, in its own words: \"The kind is the empty string.\", \"The property.name is the empty string.\", \"The value \\\"a\\\" does not contain a value.\", \"a filter must have exactly one of its fields set\", \"a composite filter must specify an operator\", \"A list value is not allowed\", \"Limit must be non-negative.\", \"Illegal string \\\"Bad!\\\" in database id.\", \"Key path id is invalid. Must not be zero.\" (#82)",
    "hidane": "As the official emulator",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82). A request with one fault is refused for it on both",
    "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/47581487044",
     "hidane-dev/hidane#82",
     "tools/oracle/datastore_checks.py",
     "tools/oracle/datastore_commit_checks.py"
@@ -2433,19 +2439,22 @@
    "id": "D138",
    "table": "production",
    "area": "rules",
-   "topic": "Numbers of a list's filters",
+   "topic": "Integers and doubles in rules",
    "kind": "bug-for-bug",
-   "official": "A list's rules read an integer and a double of a filter as values of two types: under `resource.data.n in [1]`, a filter `n == 1.0` is denied; under `resource.data.n != 1`, filters `n == 1` and `n == 1.0` together match nothing and are let through; a double's bounds against an integer in the rules (`n == 1.5` and `n == 2.0` under `resource.data.n < 3`) are an evaluation error, `403` `PERMISSION_DENIED` (`tools/oracle/rules_list.py`)",
-   "firestore": "Numbers by value: `n == 1.0` is let through under `resource.data.n in [1]` and `resource.data.n in [1, 2]`, `n == 1` and `n == 1.0` together are denied under `resource.data.n != 1`, and `n == 1.5` and `n == 2.0` together are let through under `resource.data.n < 3` (#82)",
+   "official": "A list's rules read an integer and a double of a filter as values of two types: under `resource.data.n in [1]`, a filter `n == 1.0` is denied; under `resource.data.n != 1`, filters `n == 1` and `n == 1.0` together match nothing and are let through; a double's bounds against an integer in the rules (`n == 1.5` and `n == 2.0` under `resource.data.n < 3`) are an evaluation error, `403` `PERMISSION_DENIED`. An evaluation's `in`, `hasAll` and `removeAll` tell them apart too: `1 in [1.0]`, `[1, 2].hasAll([1.0])` and `[1, 2].removeAll([1.0]) == [2]` are false (`tools/oracle/rules_list.py`, `tools/oracle/rules_eval.py`)",
+   "firestore": "Numbers by value: `n == 1.0` is let through under `resource.data.n in [1]` and `resource.data.n in [1, 2]`, `n == 1` and `n == 1.0` together are denied under `resource.data.n != 1`, and `n == 1.5` and `n == 2.0` together are let through under `resource.data.n < 3`; since 2026-12-05, `1 in [1.0]`, `1.0 in [1]`, `[1, 2].hasAll([1.0])` and `[1, 2].removeAll([1.0]) == [2]` are true (#82)",
    "hidane": "As the official emulator: integers and doubles apart",
    "reason": "Follow the emulator. Seen by the Production parity workflow (#82) on two nights a week apart, the rules released again and given 60 s before a third try. Where the rules compare with a double (`resource.data.n < 3.0`), both answer alike",
    "references": [
     "https://github.com/hidane-dev/hidane/actions/runs/47450656890",
+    "https://github.com/hidane-dev/hidane/actions/runs/47581487044",
     "hidane-dev/hidane#82",
-    "tools/oracle/rules_list.py"
+    "tools/oracle/rules_list.py",
+    "tools/oracle/rules_eval.py"
    ],
    "pinned_by": [
-    "crates/hidane/tests/rules_server.rs::lists_are_decided_by_their_filters"
+    "crates/hidane/tests/rules_server.rs::lists_are_decided_by_their_filters",
+    "crates/hidane-rules/tests/library.rs::evaluation_matches_the_official_emulator"
    ]
   }
  ],

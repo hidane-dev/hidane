@@ -662,6 +662,11 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(known({"status": 403, "error": "PERMISSION_DENIED", "message": "No matching allow statements"},
                                {"status": 403, "error": "PERMISSION_DENIED", "message": "Missing or insufficient permissions."}),
                          {"D118"})
+        # A base version that does not match, whose versions production has not named since 2026-12-05.
+        self.assertEqual(known({"status": 400, "error": "FAILED_PRECONDITION",
+                                "message": "the stored version (0) does not match the required base version (1)"},
+                               {"status": 400, "error": "FAILED_PRECONDITION",
+                                "message": "the stored version does not match the required base version"}), {"D097"})
         self.assertEqual(known({"status": "FAILED_PRECONDITION", "message": "Only a single array-contains clause is allowed in a query"},
                                {"status": "INVALID_ARGUMENT", "message": "A maximum of 1 'ARRAY_CONTAINS' filter is allowed per disjunction."}),
                          {"D106"})
@@ -1049,13 +1054,15 @@ class ReplayTest(unittest.TestCase):
             {"name": "a batch", "condition": "true", "writes": [], "outcome": "allow"},
             # The Rules API has no `debug()` (D113).
             {"name": "debug", "condition": "debug(true)", "outcome": "allow"},
+            # A case about a difference an entry records, by its name (D138).
+            {"name": "in/6", "condition": "false", "outcome": "allow"},
         ]}
         path = Path(self.dir.name) / "rules_eval.json"
         path.write_text(json.dumps(recording))
         production = replay.Production(self.base, PROJECT, "a-token", 100, rules=self.base)
         result = replay.replay(production, str(path))
-        self.assertEqual((result["sent"], result["same"]), (6, 4))
-        self.assertEqual((result["knownCases"], result["known"]), (1, {"D113": 1}))
+        self.assertEqual((result["sent"], result["same"]), (7, 4))
+        self.assertEqual((result["knownCases"], result["known"]), (2, {"D113": 1, "D138": 1}))
         self.assertEqual([d["name"] for d in result["differ"]], ["differs"])
         self.assertEqual(result["differ"][0]["difference"], '$.outcome: "allow", production "deny"')
         self.assertEqual(result["skipped"], {"reads the document, the request or other documents": 1,
@@ -2118,6 +2125,15 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(set_aside(refused("maximum entity size is 1048576 bytes"), refused("entity is too big")), (True, ["D133"]))
         self.assertEqual(set_aside(refused("Too many indexed properties"), answer({"mutationResults": [{"version": "1"}]})),
                          (True, ["D133"]))
+        # Production's own checks since 2026-12-05: named before the emulator's faults (D131), and
+        # refusing what the emulator fails on or serves (D125).
+        self.assertEqual(set_aside(refused("Missing filter operator."), refused("a filter must have exactly one of its fields set")),
+                         (True, ["D131"]))
+        self.assertEqual(set_aside(answer({"error": {"code": 500, "status": "UNKNOWN"}}, 500), refused("Limit must be non-negative.")),
+                         (True, ["D125"]))
+        self.assertEqual(set_aside(answer({"batch": {"entityResultType": "FULL"}}),
+                                   refused("All disjunctions must have a common and unique ancestor constraint.")), (True, ["D125"]))
+        self.assertEqual(set_aside(refused("Missing filter operator."), refused("Missing operator.")), (False, []))
         # No count of filters in production, and `-0.0` and `0.0` two values of an `in` (D107); an
         # index of `__kind__` asked for (D122).
         self.assertEqual(set_aside(refused("The query may not have more than 100 filters + sort orders + ancestor total. …"),

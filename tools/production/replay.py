@@ -291,6 +291,9 @@ KNOWN_MESSAGES = [
     ("D097", r"^Payload isn't valid for request\.$", r"^Invalid (?:JSON payload received\.|value at |value \(oneof\))"),
     ("D097", r"^Transaction is invalid or expired\.$", r"^Invalid transaction\.$"),
     ("D097", r"^Input must be int64 or double\.$", r"^Input must be a number\.$"),
+    # Production has named neither version since 2026-12-05.
+    ("D097", r"^the stored version \(\S+\) does not match the required base version \(\S+\)$",
+     r"^the stored version does not match the required base version$"),
     ("D064", r"^entity already exists: ", r"^Document already exists: "),
     ("D064", r"^no entity to update: ", r"^No document to update: "),
     ("D106", r"^Only a single array-contains clause is allowed in a query$",
@@ -418,6 +421,9 @@ KNOWN_CASES = {
     "base_versions.json": [("D066", r"^REST patch"), ("D109", r"version 0, deleted document|the deleted version"),
                            ("D110", r"past the stored version|then a document that is missing"),
                            ("D111", r"named database")],
+    # Since 2026-12-05, production compares an integer and a double in a list by value (D138), and
+    # denies on a replacement Java's regular expressions refuse, which the emulator fails on (D021).
+    "rules_eval.json": [("D138", r"^(?:in/[67]|lists/1[13])$"), ("D021", r"^strings/4[0-2]$")],
     # A condition of a long chain of members, which production fails on (500 INTERNAL).
     "rules_expressions.json": [("D134", r"^order: a chain of 99[56] members on a map$")],
     # A list without a page size, whose limit the official emulator shows the rules as 30,
@@ -545,18 +551,24 @@ def tally(result, official, answered, entry, name=None, known=()):
     aside); or different, with `entry()` saying how."""
     known = set(known)
     if not same_json(official, answered, known):
-        about = [k for k, pattern in KNOWN_CASES.get(result.get("fixture"), []) if name and re.search(pattern, name)]
-        if about:
-            result["knownCases"] += 1
-            result["known"][about[0]] = result["known"].get(about[0], 0) + 1
-            return
-        result["differ"].append(entry())
+        if not (name and known_case(result, name)):
+            result["differ"].append(entry())
     elif known:
         result["knownCases"] += 1
         for k in known:
             result["known"][k] = result["known"].get(k, 0) + 1
     else:
         result["same"] += 1
+
+
+def known_case(result, name):
+    """Whether `KNOWN_CASES` names a case of the recording; if it does, the case counts as known,
+    by the first entry that names it."""
+    about = [k for k, pattern in KNOWN_CASES.get(result.get("fixture"), []) if re.search(pattern, name)]
+    if about:
+        result["knownCases"] += 1
+        result["known"][about[0]] = result["known"].get(about[0], 0) + 1
+    return bool(about)
 
 
 def difference(official, answered):
@@ -1219,7 +1231,7 @@ def replay_rules(production, recording, result):
     `rooms/r1` with no `auth`, and its outcome and warnings are compared. A denial's message is
     the emulator's own and is not; nor are batches of writes, and conditions that read the
     document, the request or other documents (`READS`). A case that shows a difference
-    `KNOWN_RULES` records counts as known. With rules deployed (`--deploy-rules`), the conditions
+    `KNOWN_RULES` records, or that `KNOWN_CASES` names, counts as known. With rules deployed (`--deploy-rules`), the conditions
     that read are sent instead (`replay_rules_deployed`)."""
     if production.release is not None:
         replay_rules_deployed(production, recording, result)
@@ -1250,7 +1262,7 @@ def replay_rules(production, recording, result):
         answered = rules_outcome(status, mask(text, production.project))
         if same_json(official, answered):
             result["same"] += 1
-        elif not known_rules(result, source, text):
+        elif not known_rules(result, source, text) and not known_case(result, case["name"]):
             result["differ"].append({"name": case["name"], "method": "POST", "path": "/v1/projects/{project}:test",
                                      "difference": first_difference(official, answered) or "the outcome",
                                      "official": {"status": outcome, **official},
