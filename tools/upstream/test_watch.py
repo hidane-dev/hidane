@@ -323,6 +323,41 @@ class Detect(unittest.TestCase):
             watch.maven("com.google.firebase:firebase-admin", fetch)
         self.assertTrue(fetch.asked[-1].startswith("https://repo1.maven.org/maven2/com/google/firebase/"))
 
+    def test_maven_reads_deps_dev_when_maven_central_refuses(self):
+        central = ("https://repo1.maven.org/maven2/com/google/cloud/google-cloud-firestore/"
+                   "maven-metadata.xml")
+        deps_dev = ("https://api.deps.dev/v3/systems/maven/packages/"
+                    "com.google.cloud%3Agoogle-cloud-firestore")
+        refused = urllib.error.HTTPError(central, 429, "Too Many Requests", {}, None)
+        listed = {"versions": [
+            {"versionKey": {"version": "3.53.0"}},
+            {"versionKey": {"version": "3.54.0"}, "isDefault": True},
+            {"versionKey": {"version": "3.55.0-rc1"}},
+            {"versionKey": {"version": "3.55.0-SNAPSHOT"}},
+        ]}
+        fetch = Fetch({central: refused, deps_dev: listed})
+        versions, _ = watch.maven("com.google.cloud:google-cloud-firestore", fetch)
+        self.assertEqual(versions, {watch.STABLE: "3.54.0", watch.PRERELEASE: "3.55.0-rc1"})
+        self.assertEqual(fetch.asked, [central, deps_dev])
+        # Another refusal is not worked around, nor is a 429 from Google's Maven repository.
+        fetch = Fetch({central: urllib.error.HTTPError(central, 503, "Unavailable", {}, None),
+                       deps_dev: listed})
+        with self.assertRaises(urllib.error.HTTPError):
+            watch.maven("com.google.cloud:google-cloud-firestore", fetch)
+        google = ("https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-firestore/"
+                  "maven-metadata.xml")
+        fetch = Fetch({google: urllib.error.HTTPError(google, 429, "Too Many Requests", {}, None)})
+        with self.assertRaises(urllib.error.HTTPError):
+            watch.maven("com.google.firebase:firebase-firestore", fetch)
+        self.assertEqual(fetch.asked, [google])
+        # What deps.dev answers is checked like any registry's.
+        for bad in ({}, {"versions": [{"versionKey": {}}]}, {"versions": ["3.54.0"]},
+                    {"versions": [{"versionKey": {"version": "3.53.0"}},
+                                  {"versionKey": {"version": "3.54.0 x"}, "isDefault": True}]}):
+            with self.assertRaises(watch.Stop):
+                watch.maven("com.google.cloud:google-cloud-firestore",
+                            Fetch({central: refused, deps_dev: bad}))
+
     def test_swiftpm_reads_the_repository_releases(self):
         base = "https://api.github.com/repos/firebase/firebase-ios-sdk/releases"
         fetch = Fetch({
