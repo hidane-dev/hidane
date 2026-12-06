@@ -69,19 +69,25 @@ await step('create of an existing document', async () => {
   } catch (e) { return { code: e.code }; }
 });
 await step('an outside write waits for the transaction that read the document', async () => {
-  const order = [];
+  // Which of the two answers arrives first is a race once the commit lets the outside write
+  // through (the official emulator answers either first), so, as the Go, Python and Java
+  // harnesses do, this records whether the outside write waited and which write came last.
   let release;
   const reading = new Promise((r) => { release = r; });
-  const txn = db.runTransaction(async (tx) => {
+  const txn = attempts(async (tx) => {
     await tx.get(c.doc('w'));
     release();
     await sleep(500);
     tx.set(c.doc('w'), { by: 'transaction' });
-  }).then(() => order.push('transaction'));
+  });
   await reading;
-  const outside = c.doc('w').set({ by: 'outside' }).then(() => order.push('outside'), (e) => order.push(`outside failed ${e.code}`));
-  await Promise.all([txn, outside]);
-  return { order, final: (await c.doc('w').get()).data() };
+  const start = Date.now();
+  let waited;
+  const outside = c.doc('w').set({ by: 'outside' })
+    .then(() => 'ok', (e) => ({ code: e.code }))
+    .finally(() => { waited = Date.now() - start; });
+  const [result, transaction] = await Promise.all([outside, txn]);
+  return { outside: result, outsideWaited: waited > 300, transaction, final: (await c.doc('w').get()).data() };
 });
 await step('an outside write gives up after the lock timeout', async () => {
   let release;
@@ -99,12 +105,16 @@ await step('an outside write gives up after the lock timeout', async () => {
 });
 await step('two transactions increment the same counter', async () => {
   await c.doc('counter').set({ n: 0 });
-  const inc = () => attempts(async (tx) => {
+  // Both read the counter, then commit 300 ms apart, as in the Go, Python and Java harnesses:
+  // each commit waits for the other's lock, the first wait times out after 2 s and ends the
+  // deadlock, one transaction is retried. (Commits at the same instant can both time out, which
+  // makes the number of attempts depend on the SDK's backoff.)
+  const inc = (delay) => attempts(async (tx) => {
     const n = (await tx.get(c.doc('counter'))).get('n');
-    await sleep(100);
+    await sleep(delay);
     tx.update(c.doc('counter'), { n: n + 1 });
   });
-  const runs = await Promise.all([inc(), inc()]);
+  const runs = await Promise.all([inc(100), inc(400)]);
   return { totalAttempts: runs.reduce((a, r) => a + r.attempts, 0), final: (await c.doc('counter').get()).data() };
 });
 

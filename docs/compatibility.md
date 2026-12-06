@@ -27,7 +27,7 @@ firebase-tools that launches it and the official emulator it is compared with.
 
 | Evidence | What the results show | Where |
 |---|---|---|
-| Oracle corpus | 138 recordings of the official emulator 1.22.0 (78 fixtures, 60 official transcripts), `sha256:4590e6696af3…` | [oracle-corpus.md](oracle-corpus.md) |
+| Oracle corpus | 138 recordings of the official emulator 1.22.0 (78 fixtures, 60 official transcripts), `sha256:136f1c709047…` | [oracle-corpus.md](oracle-corpus.md) |
 | Record and replay | 55,786 recorded answers in 78 fixtures, replayed by `cargo test` on every pull request and push to main: 44,383 in full, 4,345 decision and reasons, 1,553 in part, 5,207 status only, 96 without messages, 7 not compared, 195 intentionally different | [parity.md](parity.md) |
 | SDK transcripts | 62 comparisons of 60 transcript pairs: 44 identical, 18 documented differences | [parity.md](parity.md) |
 | SDK certification | 20 clients and tools: 18 verified, 0 partially verified, 2 not verified | [sdk-certification.md](sdk-certification.md) |
