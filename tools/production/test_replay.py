@@ -2129,6 +2129,8 @@ class ReplayTest(unittest.TestCase):
         # refusing what the emulator fails on or serves (D125).
         self.assertEqual(set_aside(refused("Missing filter operator."), refused("a filter must have exactly one of its fields set")),
                          (True, ["D131"]))
+        self.assertEqual(set_aside(refused("Legacy user value property email has unexpected meaning 1."),
+                                   refused('The user entity property "email" has a meaning.')), (True, ["D131"]))
         self.assertEqual(set_aside(answer({"error": {"code": 500, "status": "UNKNOWN"}}, 500), refused("Limit must be non-negative.")),
                          (True, ["D125"]))
         self.assertEqual(set_aside(answer({"batch": {"entityResultType": "FULL"}}),

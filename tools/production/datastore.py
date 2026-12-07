@@ -145,7 +145,7 @@ CHECKED = (r'^(?:The (?:kind|property\.name) is the empty string\.|The property\
            r'|Value "[^"]*" has a meaning -?\d+ which does not match \w+ field\.|(?:Unexpected|Unknown) value meaning -?\d+\.'
            r'|Indexed value has meaning -?\d+\.|An? \w+ value is not allowed|Unsupported value type: \w+'
            r'|list_value cannot contain a Value containing another list_value\.'
-           r'|The (?:regex|request timestamp|user) entity (?:has a key|property "[^"]*" is indexed|is missing required property "[^"]*")\.'
+           r'|The (?:regex|request timestamp|user) entity (?:has a key|property "[^"]*" (?:is indexed|has a meaning)|is missing required property "[^"]*")\.'
            r'|a (?:filter|composite filter|property filter) must (?:have exactly one of its fields set|specify an operator)'
            r'|a filter value must be indexed|All disjunctions must have a common and unique ancestor constraint\.'
            r"|Only a single 'NOT_EQUAL' or 'NOT_IN' is allowed per query\.|'NOT_IN' cannot be used in the same query with 'IN' or 'OR'\."
