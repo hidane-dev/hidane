@@ -61,6 +61,19 @@ def repository(tmp, pinned="1.22.0"):
     return root
 
 
+# What `mvn -q -B compile` printed for google-cloud-firestore 3.54.0, published to Maven Central
+# before its dependencies were (shortened).
+UNRESOLVED = """\
+[ERROR] Failed to execute goal on project sdk-java: Could not resolve dependencies for project dev.hidane.oracle:sdk-java:jar:0
+[ERROR] dependency: com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0 (compile)
+[ERROR] \tCould not find artifact com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0 in central (https://repo.maven.apache.org/maven2)
+[ERROR] \tCould not find artifact com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0 in maven-central (https://repo1.maven.org/maven2)
+[ERROR] dependency: com.google.api:api-common:jar:2.75.0 (compile)
+[ERROR] \tCould not find artifact com.google.api:api-common:jar:2.75.0 in central (https://repo.maven.apache.org/maven2)
+[ERROR] -> [Help 1]
+"""
+
+
 def commit_pair(root, transcript, official, hidane, pinned="1.22.0"):
     (root / "results" / f"{transcript}-official-v{pinned}.json").write_text(json.dumps(official))
     (root / "results" / f"{transcript}-hidane.json").write_text(json.dumps(hidane))
@@ -285,6 +298,75 @@ class Run(unittest.TestCase):
                                         self.hidane, self.work, self.out, self.root, fails)
         self.assertEqual((result["prepared"], result["units"]), (False, []))
         self.assertIn("go get", result["error"])
+        self.assertNotIn("unpublished", result)
+
+    def java_release(self, log, published="2026-12-05T01:53:17Z"):
+        def fails(harness, name, version, work, logs, watched, root):
+            (logs / sdk_canary.MAVEN_LOG).write_text(log)
+            raise sdk_canary.Stop("preparing the harness: `mvn -q -B compile` failed")
+        asked = []
+
+        def when(name, version):
+            asked.append((name, version))
+            return published
+        result = sdk_canary.run_release("maven:com.google.cloud:google-cloud-firestore@3.54.0",
+                                        self.official, self.hidane, self.work, self.out, self.root,
+                                        fails, when)
+        return result, asked
+
+    def test_a_java_release_whose_dependencies_are_not_published(self):
+        result, asked = self.java_release(UNRESOLVED)
+        self.assertEqual((result["prepared"], result["units"]), (False, []))
+        self.assertEqual(result["unpublished"], {
+            "missing": ["com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0",
+                        "com.google.api:api-common:jar:2.75.0"],
+            "since": "2026-12-05T01:53:17Z"})
+        self.assertEqual(asked, [("com.google.cloud:google-cloud-firestore", "3.54.0")])
+
+    def test_a_java_release_that_fails_otherwise(self):
+        for log in ("[ERROR] COMPILATION ERROR :\n[ERROR] cannot find symbol\n",
+                    UNRESOLVED + "[ERROR] \tCould not transfer artifact com.google.api:gax:jar:2.92.0"
+                                 " from/to central: status code: 429\n",
+                    "[ERROR] Could not resolve dependencies for project x: no artifact named\n"):
+            with self.subTest(log=log[:40]):
+                result, asked = self.java_release(log)
+                self.assertIsNone(result["unpublished"])
+                self.assertEqual(asked, [])
+        # Nor when Maven Central does not say when it published the release.
+        self.assertIsNone(self.java_release(UNRESOLVED, published=None)[0]["unpublished"])
+
+    def test_when_maven_central_published_a_release(self):
+        class Answer:
+            def __init__(self, modified):
+                self.headers = {"Last-Modified": modified} if modified else {}
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+        asked = []
+
+        def answers(modified):
+            def urlopen(request, timeout):
+                asked.append((request.get_method(), request.full_url))
+                if isinstance(modified, Exception):
+                    raise modified
+                return Answer(modified)
+            return urlopen
+        original = sdk_canary.urllib.request.urlopen
+        self.addCleanup(setattr, sdk_canary.urllib.request, "urlopen", original)
+        sdk_canary.urllib.request.urlopen = answers("Sat, 05 Dec 2026 01:53:17 GMT")
+        self.assertEqual(sdk_canary.maven_published("com.google.cloud:google-cloud-firestore",
+                                                    "3.54.0"), "2026-12-05T01:53:17Z")
+        self.assertEqual(asked, [("HEAD", "https://repo1.maven.org/maven2/com/google/cloud/"
+                                  "google-cloud-firestore/3.54.0/google-cloud-firestore-3.54.0.pom")])
+        for modified in (None, "not a date", "Sat, 05 Dec 2026 01:53:17",
+                         sdk_canary.urllib.error.URLError("down")):
+            with self.subTest(modified=modified):
+                sdk_canary.urllib.request.urlopen = answers(modified)
+                self.assertIsNone(sdk_canary.maven_published(
+                    "com.google.cloud:google-cloud-firestore", "3.54.0"))
 
 
 if __name__ == "__main__":

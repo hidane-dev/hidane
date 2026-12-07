@@ -11,6 +11,9 @@ Usage (from the repository root; the Upstream workflow's sdk jobs run it):
         harness (a section, or a script) once on a freshly started official emulator (the pinned
         jar) and once on a freshly started hidane, and compares the two transcripts with the
         committed pair in results/. Writes sdk.json, the transcripts and the logs to --out.
+        A Java release that Maven cannot install because it finds none of some of its own
+        dependencies gets `unpublished` in sdk.json: those, and when Maven Central published the
+        release (canary.py waits for them for a while).
 
 A unit is `identical` when both emulators give the same transcript, and `documented` when every
 difference is one the verified release shows too: in the committed pair (results/ and
@@ -28,6 +31,7 @@ at their verified versions (tools/upstream/watch.json). Stdlib only.
 """
 
 import argparse
+import email.utils
 import json
 import os
 import re
@@ -37,6 +41,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -64,6 +69,13 @@ DEPENDENCY_PLUGIN = "org.apache.maven.plugins:maven-dependency-plugin:3.11.0"
 JAVA_MAIN = "dev.hidane.oracle.SdkTranscript"
 POM_VERSION = re.compile(
     r"(<artifactId>google-cloud-firestore</artifactId>\s*<version>)[^<]+(</version>)")
+
+# A Java release whose own dependencies are not on Maven Central yet: Maven found none of them
+# (a 404), and nothing else failed. The report waits for them for a while (canary.WAIT_DAYS).
+MAVEN_CENTRAL = "https://repo1.maven.org/maven2"
+MAVEN_MISSING = re.compile(
+    r"Could not find artifact ([A-Za-z0-9_.-]{1,100}(?::[A-Za-z0-9_.-]{1,100}){2,4}) in ")
+MAVEN_LOG = "prepare-mvn-compile.log"
 
 IDENTICAL, DOCUMENTED, DIFFERENT, UNSTABLE, ERROR = (
     "identical", "documented", "different", "unstable", "error")
@@ -347,7 +359,45 @@ class Control:
         return self.command
 
 
-def run_release(key, official, hidane, work, out, root=ROOT, prepare_harness=prepare):
+def missing_dependencies(log):
+    """The artifacts Maven could not find, when they are all that failed its dependency
+    resolution; None otherwise (a download that failed, a compile error, anything else)."""
+    if "Could not resolve dependencies" not in log or "Could not transfer" in log:
+        return None
+    return sorted(set(MAVEN_MISSING.findall(log))) or None
+
+
+def maven_published(name, version):
+    """When Maven Central published the release (its pom's Last-Modified), as
+    `YYYY-MM-DDTHH:MM:SSZ`; None when that cannot be read."""
+    group, _, artifact = name.partition(":")
+    url = (f"{MAVEN_CENTRAL}/{group.replace('.', '/')}/{artifact}/{version}/"
+           f"{artifact}-{version}.pom")
+    request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": watch.USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=30) as response:
+            modified = response.headers.get("Last-Modified")
+        when = email.utils.parsedate_to_datetime(modified)
+    except (urllib.error.URLError, TimeoutError, TypeError, ValueError):
+        return None
+    if when.tzinfo is None:
+        return None
+    return when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def unpublished(name, version, logs, published=maven_published):
+    """What a Java release that could not be installed waits for: its dependencies Maven could
+    not find, and when the release was published; None when it failed for another reason."""
+    log = logs / MAVEN_LOG
+    if not log.is_file():
+        return None
+    missing = missing_dependencies(log.read_text(encoding="utf-8", errors="replace"))
+    since = published(name, version) if missing else None
+    return {"missing": missing, "since": since} if since else None
+
+
+def run_release(key, official, hidane, work, out, root=ROOT, prepare_harness=prepare,
+                published=maven_published):
     """Runs every unit of the release's harness on both emulators; the result for sdk.json."""
     ecosystem, name, version = parse_key(key)
     harness = HARNESSES[f"{ecosystem}:{name}"]
@@ -367,6 +417,8 @@ def run_release(key, official, hidane, work, out, root=ROOT, prepare_harness=pre
         command = prepare_harness(harness, name, version, work / "release", logs, watched, root)
     except (Stop, OSError) as err:
         result["error"] = str(err) if isinstance(err, Stop) else type(err).__name__
+        if harness == "java":
+            result["unpublished"] = unpublished(name, version, logs, published)
         return result
     result["prepared"] = True
     control = None
