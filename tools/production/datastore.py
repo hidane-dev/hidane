@@ -137,6 +137,20 @@ FIRESTORE_API = r"^The Cloud Firestore API is not available for Firestore in Dat
 # transaction's read time, and a reserved name projected or grouped by.
 READ_TIME = r"^(?:timestamp cannot have more than microseconds precision|Only timestamps past epoch are supported\.)$"
 RESERVED = r"^(?:projections are|Group by is) not supported for the property: __"
+# What production has checked of a request first since 2026-12-05, in its own words: its names,
+# keys and values, the shape of its filters, and a query's limit and offset (D131). It refuses so
+# some requests the official emulator serves or fails on (500) too (D125).
+CHECKED = (r'^(?:The (?:kind|property\.name) is the empty string\.|The property\.name is longer than \d+ bytes\.'
+           r'|The value "[^"]*" does not contain a value\.|The value of property "[^"]*" is longer than \d+ bytes\.'
+           r'|Value "[^"]*" has a meaning -?\d+ which does not match \w+ field\.|(?:Unexpected|Unknown) value meaning -?\d+\.'
+           r'|Indexed value has meaning -?\d+\.|An? \w+ value is not allowed|Unsupported value type: \w+'
+           r'|list_value cannot contain a Value containing another list_value\.'
+           r'|The (?:regex|request timestamp|user) entity (?:has a key|property "[^"]*" (?:is indexed|has a meaning)|is missing required property "[^"]*")\.'
+           r'|a (?:filter|composite filter|property filter) must (?:have exactly one of its fields set|specify an operator)'
+           r'|a filter value must be indexed|All disjunctions must have a common and unique ancestor constraint\.'
+           r"|Only a single 'NOT_EQUAL' or 'NOT_IN' is allowed per query\.|'NOT_IN' cannot be used in the same query with 'IN' or 'OR'\."
+           r'|(?:Limit|Offset) must be non-negative\.|"[^"]*" is an invalid project id\.|Illegal string "[^"]*" in (?:namespace|database) id\.'
+           r'|Key path is empty\.|Key path element must not be incomplete: \[.*\]|Key path id is invalid\. Must not be zero\.)$')
 KNOWN_ERRORS = [
     ("D124", 500, "UNKNOWN", None, 400, "INVALID_ARGUMENT", r"^Invalid transaction\.$"),
     ("D124", 400, "INVALID_ARGUMENT", r"^non-transaction commit cannot specify a transaction$",
@@ -210,6 +224,10 @@ KNOWN_ERRORS = [
     # Production counts no filters, and has `-0.0` and `0.0` in an `in` as two values.
     ("D107", 400, "INVALID_ARGUMENT", r"^The query may not have more than 100 filters", None, None, None),
     ("D107", None, None, None, 400, "INVALID_ARGUMENT", r"^Too many disjunctions after normalization\."),
+    # Production's own checks, before the faults the official emulator names, fails on or lets by.
+    ("D131", 400, "INVALID_ARGUMENT", r"", 400, "INVALID_ARGUMENT", CHECKED),
+    ("D125", 500, "UNKNOWN", None, 400, "INVALID_ARGUMENT", CHECKED),
+    ("D125", 200, None, None, 400, "INVALID_ARGUMENT", CHECKED),
 ]
 
 
