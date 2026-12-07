@@ -27,7 +27,7 @@ import subprocess
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -56,6 +56,13 @@ IDENTICAL, DIFFERENT, UNSTABLE, ERROR, MISSING = (
 RESULTS = (IDENTICAL, DIFFERENT, UNSTABLE, ERROR)
 # A release's verdict.
 SAME, DIFFERS, INCONCLUSIVE, NOT_RUN = "same", "different", "inconclusive", "not-run"
+# A release that could not be installed because its own dependencies are not published yet
+# (sdk_canary.py's `unpublished`): not checked, but not failed either, for WAIT_DAYS after the
+# release; then inconclusive.
+WAITING = "waiting"
+WAIT_DAYS = 7
+TIME = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")
+COORDINATE = re.compile(r"[A-Za-z0-9_.-]{1,100}(?::[A-Za-z0-9_.-]{1,100}){2,4}")
 
 
 class Stop(Exception):
@@ -244,9 +251,30 @@ SDK_UNIT_RESULTS = (sdk_canary.IDENTICAL, sdk_canary.DOCUMENTED, sdk_canary.DIFF
                     sdk_canary.UNSTABLE, sdk_canary.ERROR)
 
 
-def sdk_entry(sdk, artifacts):
-    """One new SDK or tool release: what its harness gave on both emulators, or why it was not
-    run."""
+def waiting_for(data, now):
+    """(the dependencies, when the release was published, until when the report waits) for a
+    release that could not be installed only because its dependencies are not published yet;
+    None when it failed for another reason, or the data is not that."""
+    unpublished = data.get("unpublished")
+    if not isinstance(unpublished, dict):
+        return None
+    missing, since = unpublished.get("missing"), unpublished.get("since")
+    if not (isinstance(missing, list) and missing and len(missing) <= 100
+            and all(watch.valid(COORDINATE, m) for m in missing) and watch.valid(TIME, since)):
+        return None
+    published = datetime.strptime(since, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return missing, published, published + timedelta(days=WAIT_DAYS)
+
+
+def missing_list(missing):
+    shown = ", ".join(f"`{m}`" for m in missing[:3])
+    return shown + (f" and {len(missing) - 3} more" if len(missing) > 3 else "")
+
+
+def sdk_entry(sdk, artifacts, now=None):
+    """One new SDK or tool release: what its harness gave on both emulators, why it was not run,
+    or what it waits for."""
+    now = now or datetime.now(timezone.utc)
     entry = {k: sdk[k] for k in ("key", "ecosystem", "name", "version", "channel", "verified")}
     ident = f"{sdk['ecosystem']}:{sdk['name']}"
     if not sdk["verified"]:
@@ -270,8 +298,23 @@ def sdk_entry(sdk, artifacts):
         entry.update(result=INCONCLUSIVE, reason=f"the {harness} harness left no result")
         return entry
     if not data.get("prepared"):
-        entry.update(result=INCONCLUSIVE, reason=f"the {harness} harness could not install it: "
-                     f"{watch.shown(str(data.get('error')))}")
+        waits = waiting_for(data, now)
+        if waits and now < waits[2]:
+            missing, published, until = waits
+            entry.update(result=WAITING, reason=f"the {harness} harness could not install it: "
+                         f"{len(missing)} of its dependencies are not published yet "
+                         f"({missing_list(missing)}); the release was published "
+                         f"{published:%Y-%m-%d}, and the canary waits for them until "
+                         f"{until:%Y-%m-%d}")
+        elif waits:
+            missing, published, _ = waits
+            entry.update(result=INCONCLUSIVE, reason=f"the {harness} harness could not install "
+                         f"it: {len(missing)} of its dependencies are still not published "
+                         f"({missing_list(missing)}), {(now - published).days} days after the "
+                         "release")
+        else:
+            entry.update(result=INCONCLUSIVE, reason=f"the {harness} harness could not install "
+                         f"it: {watch.shown(str(data.get('error')))}")
         return entry
     for unit in data.get("units", []):
         result = unit.get("result")
@@ -344,10 +387,10 @@ def finding_for_sdk(entry, url):
     return {"key": entry["key"], "title": title, "body": "\n".join(body) + "\n"}
 
 
-def report(upstream, artifacts, root=ROOT):
+def report(upstream, artifacts, root=ROOT, now=None):
     emulators, sdks = watch.canary_inputs(upstream)
     entries = [emulator_entry(c, artifacts, root) for c in emulators]
-    sdk_entries = [sdk_entry(s, artifacts) for s in sdks]
+    sdk_entries = [sdk_entry(s, artifacts, now) for s in sdks]
     url = run_url()
     findings = [finding_for_emulator(e, upstream, url) for e in entries if e["verdict"] == DIFFERS]
     findings += [finding_for_sdk(e, url) for e in sdk_entries if e["result"] == DIFFERS]
@@ -360,8 +403,15 @@ def report(upstream, artifacts, root=ROOT):
         "emulators": entries,
         "sdks": sdk_entries,
         "findings": findings,
+        # Every release checked to the end; a run that is not saves nothing, and the next one
+        # tries again (the workflow's cache).
         "conclusive": all(e["verdict"] != INCONCLUSIVE for e in entries)
-        and all(e["result"] != INCONCLUSIVE for e in sdk_entries),
+        and all(e["result"] not in (INCONCLUSIVE, WAITING) for e in sdk_entries),
+        # Not checked yet, because their own dependencies are not published: the run warns
+        # rather than fails, unless something else could not be checked.
+        "waiting": [e["key"] for e in sdk_entries if e["result"] == WAITING],
+        "unchecked": [e["key"] for e in entries if e["verdict"] == INCONCLUSIVE]
+        + [e["key"] for e in sdk_entries if e["result"] == INCONCLUSIVE],
     }
 
 
@@ -455,6 +505,11 @@ def summary(data):
             lines.append(f"| {sdk['ecosystem']}: `{sdk['name']}` | `{sdk['version']}` | "
                          f"{sdk['channel']} | {sdk['result']}: {sdk['reason']} |")
         lines.append("")
+        if data["waiting"]:
+            lines += [f"Waiting: {len(data['waiting'])} release(s) could not be installed because "
+                      "their own dependencies are not published yet. The run warns rather than "
+                      f"fails while they wait, up to {WAIT_DAYS} days after the release; it saves "
+                      "nothing, and the next run tries again.", ""]
         for sdk in data["sdks"]:
             if sdk.get("units"):
                 lines += [f"#### {sdk['name']} {sdk['version']}: {sdk['result']}", "",
@@ -572,6 +627,8 @@ def write_outputs(path, data):
     with open(path, "a", encoding="utf-8") as f:
         f.write(f"findings={len(data['findings'])}\n")
         f.write(f"conclusive={'true' if data['conclusive'] else 'false'}\n")
+        waiting = bool(data["waiting"]) and not data["unchecked"]
+        f.write(f"waiting={'true' if waiting else 'false'}\n")
 
 
 def main(argv=None):

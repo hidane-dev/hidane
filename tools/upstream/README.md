@@ -109,7 +109,8 @@ For each new official emulator jar, whichever channel pins it:
      recordings: a finding, which gets an issue;
    - **inconclusive**: something could not be checked (a recorder or the build failed, a
      difference was not confirmed, or hidane's tests fail with the committed fixtures too). The
-     job fails, and the next run tries again.
+     job fails, and the next run tries again; but a new SDK release that waits for its own
+     dependencies to be published only warns, for a while (below).
 
    New SDK and tool releases are listed with what the canary ran for each (below).
 
@@ -141,7 +142,13 @@ same unexplained differences come back (a finding, which gets an issue), **unsta
 not. A harness that fails, or prints something that is not JSON, is an **error**. The report also says when the SDK's own transcript on the official emulator changed from
 the committed one: its transcripts need recording again before moving to it. The release's verdict
 is **same** (every unit identical or documented), **different** or **inconclusive**, as for an
-emulator.
+emulator, or **waiting**: a Java release that could not be installed only because Maven could not
+find some of its own dependencies (a release published to Maven Central before them, as
+google-cloud-firestore 3.54.0 was on 2026-12-05). The report names them and when the release was
+published (its pom's `Last-Modified` there). For 7 days after that the job warns instead of
+failing; it saves nothing, so the next run tries again, and from then on the release is
+**inconclusive**. A dependency that could not be downloaded, a compile error, or anything else
+the harness fails on is **inconclusive** at once.
 
 Not run, with the reason in the report: firebase-tools' CLI (`hidane exec`, exports; the jar a
 new firebase-tools release pins is checked as above when it is a new jar), firebase-functions

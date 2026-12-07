@@ -346,8 +346,14 @@ jobs:
         with:
           path: ${{ runner.temp }}/report/compatibility-report.json
           key: upstream-canary-${{ needs.detect.outputs.fingerprint }}
+      # A release whose own dependencies are not published yet (canary.py's `waiting`) warns for
+      # a while instead; it is not saved above either, so the next run tries it again.
+      - name: Warn when a release waits for its dependencies
+        if: ${{ steps.report.outputs.conclusive != 'true' && steps.report.outputs.waiting == 'true' }}
+        run: |
+          echo "::warning title=Compatibility canary::A release waits for its own dependencies to be published; see the job summary"
       - name: Fail when something could not be checked
-        if: ${{ steps.report.outputs.conclusive != 'true' }}
+        if: ${{ steps.report.outputs.conclusive != 'true' && steps.report.outputs.waiting != 'true' }}
         run: |
           echo "::error title=Compatibility canary::A release could not be checked to the end; see the job summary"
           exit 1
