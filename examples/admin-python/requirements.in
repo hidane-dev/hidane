@@ -1,2 +1,2 @@
-google-cloud-firestore==2.34.1
+google-cloud-firestore==2.34.2
 pytest==9.2.0
