@@ -101,7 +101,7 @@ jobs:
         uses: hidane-dev/setup-hidane@97f59bf4893a4ee993fc1ee5ff235258ece75eb0 # v1.1.0
         with:
           version: ${{ env.PUBLISHED_VERSION }}
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -144,7 +144,7 @@ jobs:
       - *source-download
       - *source-path
       - *published
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -174,7 +174,7 @@ jobs:
       - *source-download
       - *source-path
       - *published
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -280,7 +280,7 @@ jobs:
           steps='explode(.) | [.jobs[env(JOB)].steps[] | select(.id != "same-steps") | ((.uses // "") | sub("@.*"; "")) + (.run // "")]'
           diff -u <(JOB='test' yq -o=json "$steps" examples/github-actions/firestore-tests.yml) \
             <(JOB=github-actions yq -o=json "$steps" .github/workflows/examples.yml)
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
