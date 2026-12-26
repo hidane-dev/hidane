@@ -12,20 +12,27 @@ emulator v1.22.0; the numbers are in [`results/official-v1.22.0-baseline.md`](..
 > [section 3](#3-writes-slow-down-while-a-listener-is-attached),
 > [#50](https://github.com/hidane-dev/hidane/issues/50)).
 
-## 1. You need Java 21 to run a local database
+## 1. You need Java 25 to run a local database
 
-- firebase-tools 15.0.0 (2025-12-10) removed support for Java older than 21:
-  "[BREAKING] Removed support for running emulators with Java versions prior to 21."
+- firebase-tools 16.0.0 (2026-12-16) removed support for Java older than 25:
+  "[BREAKING] Removed support for running emulators with Java versions prior to 25."
+  ([release notes](https://github.com/firebase/firebase-tools/releases/tag/v16.0.0),
+  [`MIN_SUPPORTED_JAVA_MAJOR_VERSION = 25`](https://github.com/firebase/firebase-tools/blob/f8e90e8f259a1df846f4ac15cabab50fa59d41a7/src/emulator/commandUtils.ts#L709)).
+  It came a year after firebase-tools 15.0.0 (2025-12-10) had removed support for Java older
+  than 21
   ([release notes](https://github.com/firebase/firebase-tools/releases/tag/v15.0.0),
   [`MIN_SUPPORTED_JAVA_MAJOR_VERSION = 21`](https://github.com/firebase/firebase-tools/blob/c21c22df54cccc968a067cb6e0cdd23ff3f27c3c/src/emulator/commandUtils.ts#L593-L595),
   deprecation warning introduced in [#9254](https://github.com/firebase/firebase-tools/pull/9254)).
-- The jar itself is compiled to class-file version 65 (= Java 21), so even running it directly
-  needs a JRE 21+ (`results/official-v1.22.0-baseline.md`).
+- The jar itself needs it too. v1.22.0, which firebase-tools 15 runs, is compiled to class-file
+  version 65 (= Java 21) (`results/official-v1.22.0-baseline.md`). v1.23.0, which firebase-tools
+  16 runs, is compiled to 69 (= Java 25): on Java 21 it stops with `UnsupportedClassVersionError`
+  ([#610](https://github.com/hidane-dev/hidane/pull/610)). So even running it directly needs a
+  JRE 25+.
 - The official install guide still says "Java JDK version 11 or higher"
   ([install_and_configure](https://firebase.google.com/docs/emulator-suite/install_and_configure),
   as of 2026-10-06), which is one reason people hit the requirement by surprise.
 - `firebase-tools` only looks at the `java` on `PATH` (`JAVA_HOME` is ignored), so a machine with
-  several JDKs can fail even when a Java 21 is installed.
+  several JDKs can fail even when a Java 25 is installed.
 
 Related reports: [#3871](https://github.com/firebase/firebase-tools/issues/3871),
 [#2521](https://github.com/firebase/firebase-tools/issues/2521),

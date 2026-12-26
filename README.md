@@ -91,7 +91,7 @@ it hurt everyday local development and CI (details and raw logs: [`docs/why.md`]
 
 | | Official emulator v1.22.0 | hidane v0.7.0 |
 |---|---|---|
-| Runtime | Java 21 or newer ([required since firebase-tools 15.0.0](https://github.com/firebase/firebase-tools/releases/tag/v15.0.0)) | none, single binary |
+| Runtime | Java 25 or newer ([required since firebase-tools 16.0.0](https://github.com/firebase/firebase-tools/releases/tag/v16.0.0); 21 or newer [since 15.0.0](https://github.com/firebase/firebase-tools/releases/tag/v15.0.0)) | none, single binary |
 | Time until the port accepts | 851 ms | 2.1 ms |
 | Resident memory, idle | 148 MiB | 9.9 MiB |
 | Resident memory after 1,000 documents | 272 MiB | 13.0 MiB |

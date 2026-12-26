@@ -92,7 +92,8 @@ problem in the project. The report prepares that comparison without running it. 
 lists the project's commands that start the Firestore emulator through firebase-tools (from its
 workflows, npm scripts and shell scripts), which use the official emulator as they are and hidane
 after `hidane exec --`, and says whether the official emulator can run on this machine (it needs
-Java 21 or newer) and which versions firebase-tools has cached. Please run the steps both ways and
+Java 25 or newer under firebase-tools 16, 21 or newer under 15) and which versions firebase-tools
+has cached. Please run the steps both ways and
 say in the issue what each did: exit codes, errors, results.
 
 The report does not run them itself, on purpose: it would run your tests twice, with whatever
@@ -115,5 +116,5 @@ by `schema` ([versioning.md](versioning.md#json-output)); every string in it has
 | `official_emulator_cache` | `dir`, `listed` (the directory could be listed), `firestore` (versions, oldest first), `others` (`emulator` and `version` of each) |
 | `environment` | `name` and `value` of each variable shown |
 | `project` | `path` (always `<project>`), `firebase_json` (`file`, `content`, `error` of each), `firebaserc` (`file` and its `projects`: `alias` and `project` of each), `doctor` (a `hidane.doctor/1` report, [migrating.md](migrating.md#json)) |
-| `comparison` | `compared` (always `false`), `commands` (`file`, `line`, `command`, `under_hidane` of each), `java_for_official` |
+| `comparison` | `compared` (always `false`), `commands` (`file`, `line`, `command`, `under_hidane` of each), `java_for_official` (a Java it starts on was found), `java_for_official_min` (the lowest it starts on: 25 when a firebase-tools found is 16 or newer, or none is found; 21 otherwise) |
 | `redacted` | How many values of each kind were replaced: `project-id`, `app-id`, `email`, `api-key`, `token`, `private-key`, `url-credentials`, `secret`, `project-path`, `home-path`, `temp-path`, `host`, `host-name`, `user-name` |

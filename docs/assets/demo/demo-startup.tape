@@ -1,10 +1,10 @@
 # The README's start-up demo: each emulator on its own. `ready` starts it, prints how long its port
 # took to accept a connection, and stops it. The official emulator is the jar firebase-tools
-# downloaded, run by Java 21.
+# downloaded, run by Java 25.
 #
 # The Demo workflow (.github/workflows/demo.yml) records it on a GitHub-hosted runner and uploads
 # demo-startup.gif, which goes to docs/assets/demo-startup.gif. To record it elsewhere (Linux,
-# bash 5): run `npm ci` here, put Java 21, hidane and node_modules/.bin on PATH, run
+# bash 5): run `npm ci` here, put Java 25, hidane and node_modules/.bin on PATH, run
 # `firebase emulators:exec true` once so that the emulator's jar is downloaded, then
 # `vhs demo-startup.tape` on a quiet machine.
 

@@ -1,15 +1,15 @@
 //! Running hidane where firebase-tools expects the official emulator (ADR 0006).
 //!
 //! firebase-tools starts the Firestore emulator as `java <-D options> -jar <jar> <flags>`, after
-//! checking that `java -version` reports 21 or newer. `hidane exec -- <command>` runs a command
-//! with a directory first on its `PATH` in which `java` is this binary, and with
-//! `FIRESTORE_EMULATOR_BINARY_PATH` naming a placeholder there, so firebase-tools downloads no
-//! jar. Invoked as `java`, hidane then:
+//! checking that `java -version` reports 25 or newer (21 before firebase-tools 16.0.0).
+//! `hidane exec -- <command>` runs a command with a directory first on its `PATH` in which
+//! `java` is this binary, and with `FIRESTORE_EMULATOR_BINARY_PATH` naming a placeholder there,
+//! so firebase-tools downloads no jar. Invoked as `java`, hidane then:
 //!
 //! - serves the emulator itself when the jar is that placeholder (or the official jar), with
 //!   the flags after the jar;
-//! - answers `-version` with the real Java's answer when one of 21 or newer is installed, and
-//!   with a Java 21 version line otherwise, so the check passes without a JDK;
+//! - answers `-version` with the real Java's answer when one of 25 or newer is installed, and
+//!   with a Java 25 version line otherwise, so the check passes without a JDK;
 //! - hands anything else (the other emulators' jars) to the next `java` on `PATH`.
 //!
 //! The user's own `PATH` is not touched, and the directory is removed when the command ends.

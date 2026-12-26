@@ -89,8 +89,12 @@ pub struct Comparison {
     /// The project's commands that start the Firestore emulator through firebase-tools: as
     /// written they use the official emulator, after `hidane exec --` hidane.
     pub commands: Vec<ProjectCommand>,
-    /// A Java of version 21 or newer, which the official emulator needs, was found.
+    /// A Java the official emulator starts on, of version `java_for_official_min` or newer, was
+    /// found.
     pub java_for_official: bool,
+    /// The lowest Java the official emulator starts on under the firebase-tools found
+    /// ([`java_for_official_min`]).
+    pub java_for_official_min: u32,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -303,6 +307,12 @@ fn seed(r: &mut Redactor, input: &Input, tree: &dyn Tree, scan: &project::Report
 
 fn assemble(input: &Input, tree: &dyn Tree, scan: &project::Report, r: &mut Redactor) -> Report {
     let java = java(input, r);
+    let firebase_tools = FirebaseTools {
+        on_path: input.firebase_on_path,
+        path_version: input.firebase_tools.as_deref().map(|v| r.text(v)),
+        installed: installed(tree, scan, r),
+    };
+    let java_for_official_min = java_for_official_min(&firebase_tools);
     let comparison = Comparison {
         compared: false,
         commands: scan
@@ -317,13 +327,14 @@ fn assemble(input: &Input, tree: &dyn Tree, scan: &project::Report, r: &mut Reda
                 under_hidane: c.under_hidane,
             })
             .collect(),
-        // Under `hidane exec`, its java answers for a real one of 21 or newer, and otherwise
-        // with a line of its own.
-        java_for_official: java.major.is_some_and(|m| m >= 21)
+        // Under `hidane exec`, its java answers for a real one new enough for firebase-tools, and
+        // otherwise with a line of its own.
+        java_for_official: java.major.is_some_and(|m| m >= java_for_official_min)
             && !java
                 .version
                 .as_deref()
                 .is_some_and(|v| v.contains("(hidane")),
+        java_for_official_min,
     };
     Report {
         schema: SCHEMA,
@@ -339,11 +350,7 @@ fn assemble(input: &Input, tree: &dyn Tree, scan: &project::Report, r: &mut Reda
         tools: Tools {
             java,
             node: input.node.as_deref().map(|v| r.text(v)),
-            firebase_tools: FirebaseTools {
-                on_path: input.firebase_on_path,
-                path_version: input.firebase_tools.as_deref().map(|v| r.text(v)),
-                installed: installed(tree, scan, r),
-            },
+            firebase_tools,
         },
         official_emulator_cache: cache(input, r),
         environment: environment(&input.env, r),
@@ -430,6 +437,24 @@ pub fn java_major(output: &str) -> Option<u32> {
             .parse()
             .ok(),
         major => Some(major),
+    }
+}
+
+/// The lowest Java the official emulator starts on under these firebase-tools: 21 since
+/// firebase-tools 15.0.0, and 25 since 16.0.0, whose Firestore emulator (v1.23.0) does not load
+/// on less. 25 when one of them is 16 or newer, or none is found (a new install is the newest).
+pub fn java_for_official_min(tools: &FirebaseTools) -> u32 {
+    let mut majors = tools
+        .installed
+        .iter()
+        .map(|i| i.version.as_str())
+        .chain(tools.path_version.as_deref())
+        .filter_map(|v| v.split('.').next()?.parse::<u32>().ok())
+        .peekable();
+    if majors.peek().is_none() || majors.any(|m| m >= 16) {
+        25
+    } else {
+        21
     }
 }
 
@@ -1078,6 +1103,50 @@ mod tests {
             },
             &mut Redactor::new(),
         )
+    }
+
+    #[test]
+    fn java_for_official_follows_firebase_tools() {
+        let tools = |path: Option<&str>, installed: &[&str]| FirebaseTools {
+            on_path: path.is_some(),
+            path_version: path.map(str::to_owned),
+            installed: installed
+                .iter()
+                .map(|v| Installed {
+                    file: "<project>/node_modules/firebase-tools/package.json".into(),
+                    version: (*v).into(),
+                })
+                .collect(),
+        };
+        assert_eq!(java_for_official_min(&tools(Some("15.33.0"), &[])), 21);
+        assert_eq!(java_for_official_min(&tools(None, &["15.35.0"])), 21);
+        assert_eq!(java_for_official_min(&tools(Some("16.0.1"), &[])), 25);
+        assert_eq!(
+            java_for_official_min(&tools(Some("15.33.0"), &["16.0.0"])),
+            25
+        );
+        assert_eq!(java_for_official_min(&tools(None, &[])), 25);
+
+        // Java 21 runs firebase-tools 15's emulator, and not 16's.
+        let java = Some("openjdk version \"21.0.5\" 2024-10-15 LTS\n".to_owned());
+        for (version, found, min) in [("15.33.0", true, 21), ("16.0.1", false, 25)] {
+            let input = Input {
+                java: java.clone(),
+                firebase_on_path: true,
+                firebase_tools: Some(version.into()),
+                ..Input::default()
+            };
+            let report = build(&input, &Memory::new());
+            assert_eq!(report.comparison.java_for_official, found, "{version}");
+            assert_eq!(report.comparison.java_for_official_min, min, "{version}");
+            let md = render::markdown(&report);
+            assert!(
+                md.contains(&format!(
+                    "The official emulator needs Java {min} or newer: "
+                )),
+                "{md}"
+            );
+        }
     }
 
     #[test]
