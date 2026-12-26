@@ -9,7 +9,7 @@
   "differences": "https://github.com/hidane-dev/hidane/blob/main/docs/parity-exceptions.md"
  },
  "hidane": {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "series": "0.7.x"
  },
  "official_emulator": {

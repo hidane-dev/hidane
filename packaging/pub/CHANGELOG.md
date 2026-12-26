@@ -1,3 +1,7 @@
+## 0.7.1
+
+- Downloads hidane 0.7.1.
+
 ## 0.7.0
 
 - Downloads hidane 0.7.0.
