@@ -2135,6 +2135,23 @@ class ReplayTest(unittest.TestCase):
                          (True, ["D125"]))
         self.assertEqual(set_aside(answer({"batch": {"entityResultType": "FULL"}}),
                                    refused("All disjunctions must have a common and unique ancestor constraint.")), (True, ["D125"]))
+        # More of them, seen in aggregations: an empty composite filter named before the rest, and a
+        # legacy value's or a list's properties and meanings in production's words (D131); an
+        # integer of meaning 7, which the emulator serves (D125); and an update at base version
+        # zero named before an insert above zero that comes first (D131).
+        self.assertEqual(set_aside(refused("multiple kinds not supported"),
+                                   refused("A composite filter must have at least one sub-filter.")), (True, ["D131"]))
+        self.assertEqual(set_aside(refused("Legacy user value property user_id is not a string."),
+                                   refused('The user entity property "user_id" is the wrong type.')), (True, ["D131"]))
+        self.assertEqual(set_aside(refused("Regex value contains unexpected property x."),
+                                   refused('The regex entity property "x" is not allowed.')), (True, ["D131"]))
+        self.assertEqual(set_aside(refused('Meaning "14" is not valid for type "ARRAY".'),
+                                   refused("A Value containing a list_value cannot specify a meaning.")), (True, ["D131"]))
+        self.assertEqual(set_aside(answer({"batch": {"aggregationResults": []}}), refused(
+            "A timestamp in range [0001-01-01T00:00:00Z, 9999-12-31T23:59:59.999999Z] must be stored as a timestamp value.")),
+                         (True, ["D125"]))
+        self.assertEqual(set_aside(refused("Cannot insert an entity with a base version greater than zero: app: x"),
+                                   refused("Cannot update an entity with a base version set to zero: app: x")), (True, ["D131"]))
         self.assertEqual(set_aside(refused("Missing filter operator."), refused("Missing operator.")), (False, []))
         # No count of filters in production, and `-0.0` and `0.0` two values of an `in` (D107); an
         # index of `__kind__` asked for (D122).

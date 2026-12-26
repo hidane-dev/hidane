@@ -749,9 +749,9 @@
    }
   },
   "production": {
-   "count": 56,
+   "count": 57,
    "by_kind": {
-    "bug-for-bug": 53,
+    "bug-for-bug": 54,
     "more-correct": 3
    }
   }
