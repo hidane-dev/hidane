@@ -227,8 +227,9 @@ CI replays the fixtures without Java. To run the official emulator on a runner, 
 action `.github/actions/official-emulator` downloads its jar from the URL firebase-tools uses
 (`https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v<version>.jar`),
 checks the jar's SHA-256, caches it with `actions/cache` (outside the workspace, so it is never
-committed), sets up Temurin 21 with `actions/setup-java` (leaving `JAVA_HOME` and `PATH` as they
-were), starts the emulator with `-Duser.language=en -Duser.country=US` and waits until `GET /`
+committed), sets up Temurin with `actions/setup-java` (leaving `JAVA_HOME` and `PATH` as they
+were; 21 for v1.22.0 and older, 25 from v1.23.0 on, which does not load on 21, unless
+`java-version` says otherwise), starts the emulator with `-Duser.language=en -Duser.country=US` and waits until `GET /`
 answers, for two minutes at most (on `ubuntu-24.04` it answers 1 to 4 seconds after `java`
 starts, and in the drift jobs below its resident memory peaks at about 280 to 360 MiB).
 Without a `version` it runs the one in `.github/actions/official-emulator/pinned.sh`, which the
