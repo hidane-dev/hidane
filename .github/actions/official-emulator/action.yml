@@ -39,9 +39,12 @@ inputs:
     required: false
     default: ""
   java-version:
-    description: The Temurin version to run it with.
+    description: >-
+      The Temurin version to run it with. Empty for the one the emulator's version needs: 25 from
+      v1.23.0 on (its jar needs Java 25, and so does firebase-tools 16.0.0, which brought it), 21
+      before (hidane's fixtures were recorded from v1.22.0 on 21).
     required: false
-    default: "21"
+    default: ""
   timeout:
     description: How many seconds to wait for the emulator to answer before failing.
     required: false
@@ -86,6 +89,7 @@ runs:
         VERSION: ${{ inputs.version }}
         SHA256: ${{ inputs.sha256 }}
         PORT: ${{ inputs.port }}
+        JAVA_VERSION: ${{ inputs.java-version }}
       run: |
         . "$GITHUB_ACTION_PATH/pinned.sh"
         if [[ -z "$VERSION" && -z "$SHA256" ]]; then
@@ -96,8 +100,19 @@ runs:
           echo "::error title=Official emulator::Give a version (1.22.0) with its jar's SHA-256 (64 hexadecimal digits in lowercase), or neither"
           exit 1
         fi
+        if [[ -z "$JAVA_VERSION" ]]; then
+          # v1.23.0's jar does not load on Java 21 (UnsupportedClassVersionError, class file
+          # version 69.0); firebase-tools 16.0.0 needs Java 25 for it.
+          IFS=. read -r major minor _ <<< "$VERSION"
+          if ((10#$major > 1 || (10#$major == 1 && 10#${minor:-0} >= 23))); then
+            JAVA_VERSION=25
+          else
+            JAVA_VERSION=21
+          fi
+        fi
         {
           echo "version=$VERSION"
+          echo "java-version=$JAVA_VERSION"
           echo "sha256=$SHA256"
           echo "url=https://storage.googleapis.com/firebase-preview-drop/emulator/cloud-firestore-emulator-v$VERSION.jar"
           # Where firebase-tools keeps it too, outside the workspace.
@@ -133,7 +148,7 @@ runs:
       uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
       with:
         distribution: temurin
-        java-version: ${{ inputs.java-version }}
+        java-version: ${{ steps.resolve.outputs.java-version }}
         set-default: false
         overwrite-settings: false
 
