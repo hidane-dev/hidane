@@ -32,3 +32,6 @@ tonic-prost-build.workspace = true
 [features]
 # Generate gRPC clients too (used by hidane's integration tests).
 client = ["tonic/channel"]
+
+[lints]
+workspace = true
