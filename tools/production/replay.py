@@ -370,6 +370,9 @@ KNOWN_CASES = {
     ],
     # A metadata query production fails on (500 INTERNAL).
     "datastore_checks.json": [("D122", r"^query: a kind query with a key (?:NOT_EQUAL|NOT_IN)$")],
+    # A recursive call or a call cycle, which production reports alone, and the call of a function
+    # whose parameter is named twice, each of whose arguments production checks.
+    "rules_warnings.json": [("D139", r"^types/function rules/(?:3|4|7|13)$")],
     "datastore_queries.json": [
         ("D123", r"^(?:start|end)Cursor of |^a cursor of another query|^from the cursor of "),
         # A metadata query with a property mask, which the official emulator reads in every

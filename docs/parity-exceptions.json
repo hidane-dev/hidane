@@ -2459,6 +2459,25 @@
     "crates/hidane/tests/rules_server.rs::lists_are_decided_by_their_filters",
     "crates/hidane-rules/tests/library.rs::evaluation_matches_the_official_emulator"
    ]
+  },
+  {
+   "id": "D139",
+   "table": "production",
+   "area": "rules",
+   "topic": "Which errors a ruleset that does not compile reports",
+   "kind": "bug-for-bug",
+   "official": "A recursive call or a call cycle is reported with the type errors after it: `function f(x) { return f(x).size() == 1 && x; }` called as `f(1)` gives \"L5:16 Recursive call is not allowed.\" and \"L6:24 Invalid type. Received one of [int]. Expected one of [bool].\". A function whose parameter is named twice (`function f(x, x)`) has its call's first argument checked: \"L5:21 Variable x is already defined.\" and an error at `L6:24` (`tools/oracle/rules_warnings.py`)",
+   "firestore": "Since 2026-12-13 (not on 2026-12-11), the recursive call or the call cycle is reported alone, and each argument of the call is checked, an error at `L6:24` and one at `L6:27` (#82)",
+   "hidane": "As the official emulator",
+   "reason": "Follow the emulator. Seen by the Production parity workflow (#82) every night since. Such a ruleset does not compile on either; only the list of its errors differs",
+   "references": [
+    "https://github.com/hidane-dev/hidane/actions/runs/49078879309",
+    "hidane-dev/hidane#82",
+    "tools/oracle/rules_warnings.py"
+   ],
+   "pinned_by": [
+    "crates/hidane-rules/tests/warnings.rs::warnings_are_the_official_emulators"
+   ]
   }
  ],
  "retired": [
