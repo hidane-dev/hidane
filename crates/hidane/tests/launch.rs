@@ -61,7 +61,8 @@ const PROBE: &str = "java -Duser.language=en -Dfile.encoding=UTF-8 -version";
 fn the_version_probe_passes_without_a_jdk() {
     let (code, out) = exec(&path_dir("no-java", None), PROBE);
     assert_eq!(code, 0, "{out}");
-    assert!(out.contains(r#"version "21"#), "{out}");
+    // firebase-tools 16 refuses to start the Firestore emulator on a Java older than 25.
+    assert!(out.contains(r#"version "25"#), "{out}");
 }
 
 #[test]
@@ -77,15 +78,16 @@ fn a_recent_java_answers_the_probe_itself_and_an_old_one_does_not() {
             r#"openjdk version "25.0.1" -Duser.language=en -Dfile.encoding=UTF-8 -version"#
         )
     );
-    let (code, out) = exec(
-        &path_dir("java17", Some(r#"openjdk version "17.0.9""#)),
-        PROBE,
-    );
-    assert_eq!(code, 0, "{out}");
-    assert!(
-        out.contains(r#"version "21""#) && !out.contains("17.0.9"),
-        "{out}"
-    );
+    // Older than firebase-tools 16 accepts: hidane answers for it, as it does without a Java.
+    for (name, version) in [("java17", "17.0.9"), ("java21", "21.0.9")] {
+        let line = format!(r#"openjdk version "{version}""#);
+        let (code, out) = exec(&path_dir(name, Some(line.as_str())), PROBE);
+        assert_eq!(code, 0, "{out}");
+        assert!(
+            out.contains(r#"version "25""#) && !out.contains(version),
+            "{out}"
+        );
+    }
 }
 
 /// Like a version manager's shim (mise, asdf) with no Java behind it: it runs the first `java`
@@ -109,7 +111,7 @@ fn a_version_manager_shim_does_not_send_the_probe_round_in_circles() {
     let (code, out) = exec(&version_manager_dir("manager-probe"), PROBE);
     assert_eq!(code, 0, "{out}");
     assert!(
-        out.contains(r#"version "21""#) && !out.contains("looped"),
+        out.contains(r#"version "25""#) && !out.contains("looped"),
         "{out}"
     );
     let (code, out) = exec(
