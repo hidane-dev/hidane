@@ -423,9 +423,7 @@ impl WriteBatch for MemoryBatch<'_> {
 
     fn set(&mut self, path: &ResourcePath, fields: Fields) {
         let now = ReadTime(self.commit_time).to_timestamp();
-        let create_time = self
-            .get(path)
-            .map_or_else(|| now, |existing| existing.create_time);
+        let create_time = self.get(path).map_or(now, |existing| existing.create_time);
         let key = encode_path(path.segments());
         let shared = self.shared_path(&key, path);
         let document = StoredDocument::new(Arc::clone(&shared), fields, create_time, now);
