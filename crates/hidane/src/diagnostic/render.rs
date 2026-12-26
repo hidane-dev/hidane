@@ -214,7 +214,8 @@ fn comparison(
     }
     let cached = &report.official_emulator_cache.firestore;
     out.push(plain(&format!(
-        "The official emulator needs Java 21 or newer: {}. firebase-tools {}.",
+        "The official emulator needs Java {} or newer: {}. firebase-tools {}.",
+        c.java_for_official_min,
         if c.java_for_official {
             "found here"
         } else {

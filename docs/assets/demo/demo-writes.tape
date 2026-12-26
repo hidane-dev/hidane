@@ -1,10 +1,10 @@
 # The README's write demo: 100,000 documents written in commits of 500 through firebase-admin, to
 # the official emulator, then to hidane. `write` starts the emulator, runs write.mjs against it and
-# stops it. The official emulator is the jar firebase-tools downloaded, run by Java 21.
+# stops it. The official emulator is the jar firebase-tools downloaded, run by Java 25.
 #
 # The Demo workflow (.github/workflows/demo.yml) records it on a GitHub-hosted runner and uploads
 # demo-writes.gif, which goes to docs/assets/demo-writes.gif. To record it elsewhere (Linux,
-# bash 5): run `npm ci` here, put Java 21, hidane and node_modules/.bin on PATH, run
+# bash 5): run `npm ci` here, put Java 25, hidane and node_modules/.bin on PATH, run
 # `firebase emulators:exec true` once so that the emulator's jar is downloaded, then
 # `vhs demo-writes.tape` on a quiet machine.
 

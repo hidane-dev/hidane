@@ -3,7 +3,7 @@
 #
 # The Demo workflow (.github/workflows/demo.yml) records it on a GitHub-hosted runner and uploads
 # demo.gif, which goes to docs/assets/demo.gif. To record it elsewhere (Linux, bash 5): run
-# `npm ci` here, put hidane and node_modules/.bin on PATH and Java 21 as $JAVA_HOME/bin, with no
+# `npm ci` here, put hidane and node_modules/.bin on PATH and Java 25 as $JAVA_HOME/bin, with no
 # other Java on PATH, run the last command once with Java, then `vhs demo.tape`. The tape takes
 # $JAVA_HOME/bin off PATH before it starts.
 
