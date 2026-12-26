@@ -58,8 +58,9 @@ Invoked as `java`, hidane:
 - serves the emulator itself when the jar is its placeholder or an official
   `cloud-firestore-emulator-*.jar`, with the flags that follow it (JVM options before `-jar` are
   dropped);
-- answers `-version` with the real Java's output when a Java 21 or newer is on `PATH`, and with a
-  Java 21 version line otherwise;
+- answers `-version` with the real Java's output when a Java 25 or newer is on `PATH`, and with a
+  Java 25 version line otherwise (21 until firebase-tools 16.0.0, which refuses to start the
+  Firestore emulator on a Java older than 25);
 - execs the next `java` on `PATH` for anything else, or exits 127 explaining that only the
   Firestore emulator is served.
 
@@ -85,6 +86,7 @@ waits for a first release.
 - firebase-tools prints "Env variable override detected. Using firestore emulator at …" and
   "Firestore Emulator UI websocket is running on …"; hidane serves that port, the feed of the
   Emulator UI's request monitor (#69).
-- Projects that also run the Database, Storage or Pub/Sub emulators still need a Java for those.
+- Projects that also run the Database, Storage or Pub/Sub emulators still need a Java for those
+  (25 or newer with firebase-tools 16).
 - On Windows the shim is a copy of the binary named `java.exe`; it is not verified yet.
 - Distribution channels (#77, #78) install the same binary; `hidane exec` needs nothing else.

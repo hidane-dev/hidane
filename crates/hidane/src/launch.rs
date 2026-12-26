@@ -27,7 +27,10 @@ const SHIM_DIR_ENV: &str = "HIDANE_SHIM_DIR";
 /// Set on the `java` the shim runs. A version manager's `java` shim (mise, asdf, jenv) can run
 /// the first `java` on `PATH`, which is hidane's again; then the shim must not go round again.
 const CALLED_BACK_ENV: &str = "HIDANE_JAVA_SHIM_CALLED";
-const MIN_JAVA: u32 = 21;
+/// The lowest Java firebase-tools starts a JVM emulator with: 21 since firebase-tools 15.0.0, 25
+/// since 16.0.0, which refuses to start the Firestore emulator on less. The shim passes on the
+/// answer of a real Java this new, and otherwise answers this version itself, which both accept.
+const MIN_JAVA: u32 = 25;
 
 /// What a run of this binary is.
 pub enum Mode {
