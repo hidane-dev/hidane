@@ -8,9 +8,11 @@ import json
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
 import canary
+import sdk_canary
 import watch
 
 SHA = "a" * 64
@@ -342,6 +344,94 @@ class Report(unittest.TestCase):
                 self.assertEqual(data["sdks"][0]["result"], "inconclusive")
                 self.assertFalse(data["conclusive"])
                 self.assertEqual(data["findings"], [])
+
+    def java_report(self, sdk_json, now):
+        key = "maven:com.google.cloud:google-cloud-firestore@3.54.0"
+        out = self.tree.artifacts / sdk_canary.slug(key)
+        out.mkdir(parents=True)
+        (out / "sdk.json").write_text(json.dumps(dict({"key": key}, **sdk_json)))
+        packages = [{"id": "maven:com.google.cloud:google-cloud-firestore", "ecosystem": "maven",
+                     "name": "com.google.cloud:google-cloud-firestore", "watched": "3.49.0",
+                     "verified": True, "new": [{"channel": "stable", "version": "3.54.0"}]}]
+        data = canary.report(upstream(packages=packages), self.tree.artifacts, self.tree.root,
+                             now=datetime(*now, tzinfo=timezone.utc))
+        json.dumps(data)
+        outputs = Path(self.tree.root) / "outputs"
+        outputs.unlink(missing_ok=True)
+        canary.write_outputs(outputs, data)
+        return data, dict(line.split("=", 1) for line in outputs.read_text().splitlines())
+
+    UNPUBLISHED = {"prepared": False, "error": "preparing the harness: `mvn -q -B compile` failed",
+                   "unpublished": {"missing": [
+                       "com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0",
+                       "com.google.api:api-common:jar:2.75.0", "com.google.api:gax:jar:2.92.0",
+                       "com.google.api:gax-grpc:jar:2.92.0"], "since": "2026-12-05T01:53:17Z"}}
+
+    def test_sdk_waiting_for_its_dependencies(self):
+        data, outputs = self.java_report(self.UNPUBLISHED, (2026, 12, 7, 14, 40))
+        [sdk] = data["sdks"]
+        self.assertEqual(sdk["result"], "waiting")
+        self.assertIn("4 of its dependencies are not published yet "
+                      "(`com.google.api.grpc:proto-google-cloud-firestore-v1:jar:3.54.0`, "
+                      "`com.google.api:api-common:jar:2.75.0`, `com.google.api:gax:jar:2.92.0` "
+                      "and 1 more)", sdk["reason"])
+        self.assertIn("published 2026-12-05, and the canary waits for them until 2026-12-12",
+                      sdk["reason"])
+        self.assertEqual((data["conclusive"], data["waiting"], data["unchecked"]),
+                         (False, ["maven:com.google.cloud:google-cloud-firestore@3.54.0"], []))
+        self.assertEqual(data["findings"], [])
+        # It warns, saves nothing (not conclusive), and the next run tries again.
+        self.assertEqual(outputs, {"findings": "0", "conclusive": "false", "waiting": "true"})
+        self.assertIn("Waiting: 1 release(s) could not be installed", canary.summary(data))
+
+    def test_sdk_waiting_too_long(self):
+        data, outputs = self.java_report(self.UNPUBLISHED, (2026, 12, 12, 1, 53, 17))
+        [sdk] = data["sdks"]
+        self.assertEqual(sdk["result"], "inconclusive")
+        self.assertIn("still not published", sdk["reason"])
+        self.assertIn("7 days after the release", sdk["reason"])
+        self.assertEqual((data["waiting"], data["unchecked"]),
+                         ([], ["maven:com.google.cloud:google-cloud-firestore@3.54.0"]))
+        self.assertEqual(outputs, {"findings": "0", "conclusive": "false", "waiting": "false"})
+
+    def test_sdk_waiting_is_only_what_it_says(self):
+        bad = [{"missing": [], "since": "2026-12-05T01:53:17Z"},
+               {"missing": ["x; rm -rf /"], "since": "2026-12-05T01:53:17Z"},
+               {"missing": ["com.google.api:gax:jar:2.92.0"], "since": "yesterday"},
+               {"missing": ["com.google.api:gax:jar:2.92.0"]}, None, "unpublished"]
+        for unpublished in bad:
+            with self.subTest(unpublished=unpublished):
+                tree = Tree()
+                self.addCleanup(tree.close)
+                self.tree = tree
+                data, outputs = self.java_report(dict(self.UNPUBLISHED, unpublished=unpublished),
+                                                 (2026, 12, 7))
+                self.assertEqual(data["sdks"][0]["result"], "inconclusive")
+                self.assertEqual(outputs["waiting"], "false")
+
+    def test_waiting_does_not_hide_what_could_not_be_checked(self):
+        key = "go:cloud.google.com/go/firestore@1.27.0"
+        out = self.tree.artifacts / sdk_canary.slug(key)
+        out.mkdir(parents=True)
+        (out / "sdk.json").write_text(json.dumps({"key": key, "prepared": False,
+                                                  "error": "go get failed"}))
+        packages = [{"id": "go:cloud.google.com/go/firestore", "ecosystem": "go",
+                     "name": "cloud.google.com/go/firestore", "watched": "1.26.0",
+                     "verified": True, "new": [{"channel": "stable", "version": "1.27.0"}]}]
+        key = "maven:com.google.cloud:google-cloud-firestore@3.54.0"
+        out = self.tree.artifacts / sdk_canary.slug(key)
+        out.mkdir(parents=True)
+        (out / "sdk.json").write_text(json.dumps(dict({"key": key}, **self.UNPUBLISHED)))
+        packages.append({"id": "maven:com.google.cloud:google-cloud-firestore",
+                         "ecosystem": "maven", "name": "com.google.cloud:google-cloud-firestore",
+                         "watched": "3.49.0", "verified": True,
+                         "new": [{"channel": "stable", "version": "3.54.0"}]})
+        data = canary.report(upstream(packages=packages), self.tree.artifacts, self.tree.root,
+                             now=datetime(2026, 12, 7, tzinfo=timezone.utc))
+        self.assertEqual([s["result"] for s in data["sdks"]], ["inconclusive", "waiting"])
+        outputs = Path(self.tree.root) / "outputs"
+        canary.write_outputs(outputs, data)
+        self.assertIn("waiting=false", outputs.read_text())
 
     def test_marker(self):
         self.assertEqual(canary.marker("npm:@google-cloud/firestore@9.4.0"),
