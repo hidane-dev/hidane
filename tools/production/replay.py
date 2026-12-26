@@ -448,7 +448,8 @@ KNOWN_STEPS = {
         ("D135", r"^request\.query\.limit == null, step 41$"),
         # A filter's integers and doubles, which production reads as numbers by value.
         ("D138", r"^resource\.data\.n in \[1(?:, 2)?\], step 5$|^nulls: resource\.data\.n != 1, step 29$|"
-                 r"^n == 1\.5 and n == 2\.0: resource\.data\.n < 3, step 2$"),
+                 r"^n == 1\.5 and n == 2\.0: resource\.data\.n (?:< 3|== 2), step 2$|"
+                 r"^n >= 1\.5: resource\.data\.n (?:> 1|!= 1), step 2$"),
     ],
 }
 

@@ -145,9 +145,11 @@ CHECKED = (r'^(?:The (?:kind|property\.name) is the empty string\.|The property\
            r'|Value "[^"]*" has a meaning -?\d+ which does not match \w+ field\.|(?:Unexpected|Unknown) value meaning -?\d+\.'
            r'|Indexed value has meaning -?\d+\.|An? \w+ value is not allowed|Unsupported value type: \w+'
            r'|list_value cannot contain a Value containing another list_value\.'
-           r'|The (?:regex|request timestamp|user) entity (?:has a key|property "[^"]*" (?:is indexed|has a meaning)|is missing required property "[^"]*")\.'
+           r'|The (?:regex|request timestamp|user) entity (?:has a key|property "[^"]*" (?:is indexed|has a meaning|is the wrong type|is not allowed)'
+           r'|is missing required property "[^"]*")\.|A Value containing a list_value cannot specify a meaning\.'
+           r'|A timestamp in range \[0001-01-01T00:00:00Z, 9999-12-31T23:59:59\.999999Z\] must be stored as a timestamp value\.'
            r'|a (?:filter|composite filter|property filter) must (?:have exactly one of its fields set|specify an operator)'
-           r'|a filter value must be indexed|All disjunctions must have a common and unique ancestor constraint\.'
+           r'|A composite filter must have at least one sub-filter\.|a filter value must be indexed|All disjunctions must have a common and unique ancestor constraint\.'
            r"|Only a single 'NOT_EQUAL' or 'NOT_IN' is allowed per query\.|'NOT_IN' cannot be used in the same query with 'IN' or 'OR'\."
            r'|(?:Limit|Offset) must be non-negative\.|"[^"]*" is an invalid project id\.|Illegal string "[^"]*" in (?:namespace|database) id\.'
            r'|Key path is empty\.|Key path element must not be incomplete: \[.*\]|Key path id is invalid\. Must not be zero\.)$')
@@ -174,6 +176,10 @@ KNOWN_ERRORS = [
     ("D131", 404, "NOT_FOUND", r"^no entity to update: ", 400, "INVALID_ARGUMENT", r""),
     ("D131", 400, "INVALID_ARGUMENT", r"^Cannot update an entity with a base version set to zero: ",
      400, "INVALID_ARGUMENT", r"^Cannot insert an entity with a base version greater than zero: "),
+    # Since 2026-12-05 production names an update at base version zero before an insert above zero
+    # that comes first in the commit.
+    ("D131", 400, "INVALID_ARGUMENT", r"^Cannot insert an entity with a base version greater than zero: ",
+     400, "INVALID_ARGUMENT", r"^Cannot update an entity with a base version set to zero: "),
     ("D131", 400, "INVALID_ARGUMENT", r"^Cannot (?:insert|update) an entity with a base version ",
      400, "INVALID_ARGUMENT", r"^cannot set a conflict resolution strategy if no detection strategy was set$"),
     ("D122", 400, "INVALID_ARGUMENT", r"^Key filter on __kind__ is invalid \(must be a key for __kind__\)", 200, None, None),
