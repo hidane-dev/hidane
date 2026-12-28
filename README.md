@@ -147,7 +147,7 @@ compared with the official emulator's (`results/`); the version of each client t
 was compared and the evidence are in the
 [SDK certification matrix](docs/sdk-certification.md), generated from those results:
 
-| Client | Transport | In v0.7.0 |
+| Client | Transport | In v0.7.1 |
 |---|---|---|
 | firebase-admin (Node) / `@google-cloud/firestore` | gRPC | verified: documents, queries, aggregations, vector search, transactions, listeners |
 | firebase-js-sdk in Node | gRPC | verified: documents and writes, queries, aggregations, transactions, listeners, offline and resume |
