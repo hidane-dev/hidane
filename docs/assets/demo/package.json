@@ -12,8 +12,8 @@
     "test": "node --test --test-reporter=spec"
   },
   "devDependencies": {
-    "firebase-admin": "14.5.0",
-    "firebase-tools": "15.35.0"
+    "firebase-admin": "14.7.0",
+    "firebase-tools": "16.0.1"
   },
   "overrides": {
     "gaxios": {
